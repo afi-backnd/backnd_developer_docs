@@ -125,6 +125,10 @@ public async Task<bool> TradeItems(long myItemId, string myUserId, long theirIte
 | `TotalAffectedRows` | `int` | 영향받은 총 행 수 |
 | `Message` | `string` | 결과 메시지 |
 | `Error` | `string` | 에러 메시지 (실패 시) |
+| `ReadBandwidthMB` | `double` | 트랜잭션이 사용한 읽기(Read) 사용량. 단위는 MiB이며, 실패했거나 서버 응답에 값이 없으면 `0` |
+| `WriteBandwidthMB` | `double` | 트랜잭션이 사용한 쓰기(Write) 사용량. 단위는 MiB이며, 실패했거나 서버 응답에 값이 없으면 `0` |
+
+`ReadBandwidthMB`, `WriteBandwidthMB`는 `com.backnd.database` 0.0.19 이상에서 사용할 수 있습니다. 자세한 내용은 [요청 사용량 확인](./04-query.md#요청-사용량-확인)을 참고하세요.
 
 ```csharp
 var result = await DBClient.Transaction()
@@ -134,7 +138,7 @@ var result = await DBClient.Transaction()
 
 if (result.Success)
 {
-    Debug.Log($"성공! {result.OperationCount}개 작업, {result.TotalAffectedRows}행 변경");
+    Debug.Log($"성공! {result.OperationCount}개 작업, {result.TotalAffectedRows}행 변경, 쓰기 사용량: {result.WriteBandwidthMB} MiB");
 }
 else
 {
@@ -160,7 +164,7 @@ var result = await DBClient.Transaction()
 ## 제한사항
 
 :::warning 트랜잭션 제한
-- **최대 작업 수**: 트랜잭션당 최대 **10개** 작업까지 지원됩니다.
+- **최대 작업 수**: 트랜잭션당 최대 **100개** 작업까지 지원됩니다.
 - **지원 작업**: INSERT, UPDATE, DELETE만 지원됩니다. SELECT는 트랜잭션에 포함할 수 없습니다.
 - **WHERE 조건**:
   - `Delete()`: 반드시 `Where()` 조건이 필요합니다.

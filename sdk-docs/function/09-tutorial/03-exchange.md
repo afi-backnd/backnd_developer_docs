@@ -731,6 +731,8 @@ backend debug --data open
 
 ## 5. 서버에 배포하기
 
+배포하려면 뒤끝 콘솔 계정으로 로그인되어 있어야 합니다. 아직 로그인하지 않았다면 `backend login`을 먼저 실행합니다. [콘솔 로그인](/sdk-docs/function/cli/login)  
+
 ```powershell
 backend deploy
 ```

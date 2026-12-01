@@ -9,6 +9,10 @@ SyncVar, Command, RPC 외에 직접 네트워크 메시지를 정의할 수 있�
 
 ## 예시: 캐릭터 생성
 
+:::tip
+로그인할 때 이미 정해진 캐릭터 정보(코스튬, 성별 등)로 바로 그리려면 커스텀 메시지 없이 [인증과 중복 로그인](../../advanced/authentication#접속한-캐릭터-그리기)의 방법을 쓰세요. 이 예시는 접속한 뒤 캐릭터 생성 화면에서 고른 값으로 플레이어를 만드는 경우입니다.
+:::
+
 ### 1. 메시지 정의
 
 ```csharp
@@ -29,9 +33,6 @@ public class GameNetworkManager : NetworkManager
     public GameObject magePrefab;
     public GameObject archerPrefab;
 
-    // 클라이언트별 캐릭터 정보 저장
-    private Dictionary<NetworkConnection, CreateCharacterMessage> pendingCharacters = new Dictionary<NetworkConnection, CreateCharacterMessage>();
-
     public override void OnStartServer()
     {
         base.OnStartServer();
@@ -40,21 +41,12 @@ public class GameNetworkManager : NetworkManager
 
     void OnCreateCharacter(NetworkConnectionToClient conn, CreateCharacterMessage msg)
     {
-        // 캐릭터 정보 저장 후 플레이어 스폰 요청
-        pendingCharacters[conn] = msg;
-        NetworkServer.AddPlayerForConnection(conn, null);
-    }
-
-    public override void OnServerAddPlayer(NetworkConnectionToClient conn)
-    {
-        if (!pendingCharacters.TryGetValue(conn, out var charData))
+        if (conn.identity != null)
         {
-            base.OnServerAddPlayer(conn);
             return;
         }
 
-        // 직업별 프리팹 선택
-        GameObject prefab = charData.classId switch
+        GameObject prefab = msg.classId switch
         {
             1 => warriorPrefab,
             2 => magePrefab,
@@ -63,14 +55,17 @@ public class GameNetworkManager : NetworkManager
         };
 
         Transform startPos = GetStartPosition();
-        GameObject player = Instantiate(prefab, startPos.position, startPos.rotation);
-        player.GetComponent<Player>().playerName = charData.characterName;
+        GameObject player = startPos != null ? Instantiate(prefab, startPos.position, startPos.rotation) : Instantiate(prefab);
+        player.GetComponent<Player>().playerName = msg.characterName;
 
         NetworkServer.AddPlayerForConnection(conn, player);
-        pendingCharacters.Remove(conn);
     }
 }
 ```
+
+- 직업별 프리팹은 NetworkManager의 **Registered Spawnable Prefabs**에 등록합니다.
+- `playerName`은 SyncVar입니다. `AddPlayerForConnection`을 호출하기 전에 채워야 모든 클라이언트가 캐릭터를 스폰할 때 같은 값을 받습니다.
+- 클라이언트가 보낸 값이므로 이름 길이 같은 값의 범위를 서버에서 검사하세요.
 
 ### 3. 클라이언트 - 캐릭터 생성 UI
 
@@ -88,6 +83,8 @@ public class CharacterCreateUI : MonoBehaviour
     }
 }
 ```
+
+NetworkManager의 **Auto Create Player**는 끄세요. 켜 두면 접속하자마자 기본 플레이어가 만들어져, 이 메시지로 캐릭터를 만들 수 없습니다.
 
 ## 서버 → 클라이언트 전송
 

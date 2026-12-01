@@ -64,7 +64,7 @@ curl -fsSL https://developer.thebackend.io/sdk/BackendFunction/live/install.sh |
 
 ### 설치 확인하기
 
-설치가 끝나면 **새 PowerShell 창**(Mac은 **새 터미널 창**)을 열고 아래 명령을 실행합니다. `backend 1.1.1`처럼 버전이 표시되면 설치된 것입니다.
+설치가 끝나면 **새 PowerShell 창**(Mac은 **새 터미널 창**)을 열고 아래 명령을 실행합니다. `backend 1.2.0`처럼 버전이 표시되면 설치된 것입니다.
 
 ```shell
 backend --version
@@ -82,8 +82,9 @@ backend --version
 2. `backend config`로 인증 정보를 등록합니다. 처음 한 번만 하면 됩니다. [인증 정보 등록](/sdk-docs/function/cli/setting)
 3. 프로젝트를 만듭니다. Windows: [Visual Studio Code](/sdk-docs/function/work-in-windows/visual-studio-code/create) / [Visual Studio](/sdk-docs/function/work-in-windows/visual-studio/create), Mac: [Visual Studio Code](/sdk-docs/function/work-in-ios/visual-studio-code/create)
 4. 내 PC에서 함수를 실행해 결과를 확인합니다. [로컬 실행](/sdk-docs/function/cli/debug)
-5. 함수를 서버에 배포합니다. [배포](/sdk-docs/function/cli/deploy)
-6. 유니티에서 배포한 함수를 호출합니다. [뒤끝펑션 호출](/sdk-docs/backend/base/function/execute-function)
+5. `backend login`으로 뒤끝 콘솔 계정에 로그인합니다. 로그인은 한동안 유지되며, 만료되면 다시 실행합니다. [콘솔 로그인](/sdk-docs/function/cli/login)
+6. 함수를 서버에 배포합니다. [배포](/sdk-docs/function/cli/deploy)
+7. 유니티에서 배포한 함수를 호출합니다. [뒤끝펑션 호출](/sdk-docs/backend/base/function/execute-function)
 
 처음부터 끝까지 한 번에 따라 해 보려면 [에코 함수 튜토리얼](/sdk-docs/function/tutorial/echo-function)을 진행해 주세요.  
 
@@ -98,7 +99,7 @@ backend --version
 backend config
 ```
 
-`Function auth key` 질문에만 뒤끝 콘솔에서 복사한 인증키를 붙여 넣고(화면에는 표시되지 않습니다), 나머지 질문은 Enter를 누릅니다. 클라이언트 앱 ID 등을 입력하지 않았으므로 `Skipping test-user login: ...`이 표시되고, 이어서 `Saved profile 'default'.`와 저장 요약이 표시되면 등록이 끝난 것입니다. 등록한 인증 정보는 이후에 만드는 프로젝트에서도 그대로 사용합니다.  
+`Function auth key` 질문에만 뒤끝 콘솔에서 복사한 인증키를 붙여 넣고(값 대신 글자 수만큼 `*`가 표시됩니다), 나머지 질문은 Enter를 누릅니다. 클라이언트 앱 ID 등을 입력하지 않았으므로 `Skipping test-user login: ...`이 표시되고, 이어서 `Saved profile 'default'.`와 저장 요약이 표시되면 등록이 끝난 것입니다. 등록한 인증 정보는 이후에 만드는 프로젝트에서도 그대로 사용합니다.  
   
 함수에서 뒤끝 기능(게임 정보 저장, 영수증 검증 등)을 호출하고 이를 내 PC에서 테스트 계정으로 실행(`backend debug --user`)하거나 `backend invoke`로 호출하려면, 클라이언트 앱 ID, 시그니처 키, 패키지 이름도 입력하고 테스트 계정으로 로그인합니다. 자세한 내용은 [인증 정보 등록](/sdk-docs/function/cli/setting) 문서를 참고해 주세요.  
 
@@ -131,7 +132,15 @@ backend debug
 }
 ```
 
-**5. 서버에 배포하기**
+**5. 콘솔 로그인하기** (로그인이 없거나 만료되었을 때)
+
+```shell
+backend login
+```
+
+브라우저에서 뒤끝 콘솔 로그인 화면이 열리면 프로젝트를 만든 콘솔 계정으로 로그인합니다. 터미널에 `Logged in to the BACKND console`이 표시되면 끝난 것입니다. 배포와 삭제는 로그인한 상태에서만 실행할 수 있습니다. 자세한 내용은 [콘솔 로그인](/sdk-docs/function/cli/login) 문서를 참고해 주세요.  
+
+**6. 서버에 배포하기**
 
 ```shell
 backend deploy

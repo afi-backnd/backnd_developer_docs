@@ -203,9 +203,11 @@ IReadOnlyCollection<ulong> invites = NetworkClient.Party.PendingInvites;
 파티원과 함께 인스턴스 던전에 입장할 수 있습니다.
 
 ```csharp
-// 파티원 모두 같은 인스턴스에 입장
+// 파티장만 호출할 수 있고, 파티원이 모두 같은 씬에 있어야 합니다
 NetworkClient.Party.LoadNetworkScene("Dungeon01");
 ```
+
+다른 파티원과 함께 입장하려면 파티장이 호출해야 하고, 파티원이 모두 접속 중이며 같은 장면(같은 NetworkScene 인스턴스 또는 모두 NetworkScene 밖)에 있어야 합니다. 조건이 하나라도 맞지 않으면 아무도 입장하지 않습니다.
 
 :::note 던전 퇴장 후 파티 정리
 인스턴스 던전 입장 후 파티 정보를 유지할지, 정리할지는 게임 정책마다 다를 수 있어 자동으로 파티를 정리하지 않습니다. 게임 정책에 맞게 파티 탈퇴 코드를 작성하세요.

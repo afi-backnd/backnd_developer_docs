@@ -27,13 +27,13 @@ public class Territory : BaseModel
     [Column]
     public string OccupyingGuildName { get; set; }
 
-    [Column(NotNull = true, Default = "NOW()")]
+    [Column(NotNull = true, DefaultValue = "NOW()")]
     public DateTime OccupiedAt { get; set; } = DateTime.Now;
 
-    [Column(NotNull = true, Default = "0")]
+    [Column(NotNull = true, DefaultValue = "0")]
     public int DefenseScore { get; set; }
 
-    [Column(NotNull = true, Default = "false")]
+    [Column(NotNull = true, DefaultValue = "false")]
     public bool IsDisputed { get; set; }
 }
 
@@ -63,13 +63,17 @@ Debug.Log($"삽입 완료: {result.AffectedRows}행 영향");
 | `LastInsertId` | `object` | 자동 증가된 PrimaryKey 값 (AUTO_INCREMENT 사용 시) |
 | `Operation` | `string` | 실행된 작업 타입 ("INSERT") |
 | `Message` | `string` | 결과 메시지 |
+| `ReadBandwidthMB` | `double` | 이 요청이 사용한 읽기(Read) 사용량. 단위는 MiB이며, 서버 응답에 값이 없으면 `0` |
+| `WriteBandwidthMB` | `double` | 이 요청이 사용한 쓰기(Write) 사용량. 단위는 MiB이며, 서버 응답에 값이 없으면 `0` |
+
+`ReadBandwidthMB`, `WriteBandwidthMB`는 `com.backnd.database` 0.0.19 이상에서 사용할 수 있습니다. 자세한 내용은 [요청 사용량 확인](./04-query.md#요청-사용량-확인)을 참고하세요.
 
 ```csharp
 var result = await DBClient.From<Territory>().Insert(territory);
 
 if (result.AffectedRows > 0)
 {
-    Debug.Log($"삽입 성공! ID: {result.LastInsertId}");
+    Debug.Log($"삽입 성공! ID: {result.LastInsertId}, 쓰기 사용량: {result.WriteBandwidthMB} MiB");
 }
 ```
 

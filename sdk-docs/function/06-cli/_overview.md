@@ -8,6 +8,7 @@
 | 파일 | 설명 |
 |---|---|
 | [01-backend-cli.md](./01-backend-cli.md) | Backend CLI |
+| [02-login.md](./02-login.md) | 콘솔 로그인 |
 | [02-setting.md](./02-setting.md) | 인증 정보 등록 |
 | [03-build.md](./03-build.md) | 빌드 |
 | [04-deploy.md](./04-deploy.md) | 배포 |

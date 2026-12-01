@@ -36,7 +36,7 @@
 - [02-install/](./sdk-docs/chat/02-install/): 설치 유의사항
 
 ### 뒤끝펑션 (sdk-docs/function/)
-엔진: Unity | 문서 46개
+엔진: Unity | 문서 47개
 서버리스 커스텀 함수 실행 (베이스 SDK 필수)
 
 - [01-intro.md](./sdk-docs/function/01-intro.md): 시작하기
@@ -54,7 +54,7 @@
 - ... 외 2개
 
 ### 월드 (sdk-docs/world/)
-엔진: Unity | 문서 25개
+엔진: Unity | 문서 26개
 지속형 멀티플레이어 서버, 자동 스케일링
 
 - [01-welcome.md](./sdk-docs/world/01-welcome.md): Welcome
@@ -131,9 +131,9 @@ Unreal Engine 전용 실시간 채팅
 
 - Backend: 최신 Backend-5.18.17 (44개 버전) → [update-note/Backend/](./update-note/Backend/)
 - Chat: 최신 Chat-1.4.4 (13개 버전) → [update-note/Chat/](./update-note/Chat/)
-- Function: 최신 Function-1.1.1 (8개 버전) → [update-note/Function/](./update-note/Function/)
-- World: 최신 World-0.2.0 (2개 버전) → [update-note/World/](./update-note/World/)
-- Database: 최신 Database-1.0.0 (2개 버전) → [update-note/Database/](./update-note/Database/)
+- Function: 최신 Function-1.2.0 (9개 버전) → [update-note/Function/](./update-note/Function/)
+- World: 최신 World-0.2.7 (3개 버전) → [update-note/World/](./update-note/World/)
+- Database: 최신 Database-1.0.0 (3개 버전) → [update-note/Database/](./update-note/Database/)
 - UnrealChat: 최신 UnrealChat-1.4.4 (3개 버전) → [update-note/UnrealChat/](./update-note/UnrealChat/)
 - ApiChat: 최신 ApiChat-1.0.0 (1개 버전) → [update-note/ApiChat/](./update-note/ApiChat/)
 

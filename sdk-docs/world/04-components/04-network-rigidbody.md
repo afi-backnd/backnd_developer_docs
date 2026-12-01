@@ -5,7 +5,7 @@ description: "NetworkRigidbody"
 
 # NetworkRigidbody
 
-물리 기반 오브젝트를 위한 동기화 컴포넌트입니다. Rigidbody의 위치, 회전, 속도가 네트워크에 동기화되며 중력과 충돌 결과도 반영됩니다.
+물리 기반 오브젝트를 위한 동기화 컴포넌트입니다. Rigidbody의 위치, 회전, 크기가 네트워크에 동기화되며 중력과 충돌 결과도 반영됩니다.
 
 :::important
 NetworkRigidbody는 NetworkTransform의 모든 기능을 포함하고 있습니다. 따라서 한 오브젝트에 NetworkTransform과 NetworkRigidbody를 동시에 사용하지 마세요. 둘 중 하나만 선택하여 사용해야 합니다:
@@ -34,6 +34,12 @@ NetworkRigidbody는 다음 네 가지 유형을 제공합니다:
 NetworkRigidbody 컴포넌트를 사용하려면 다음이 필요합니다:
 - NetworkIdentity 컴포넌트
 - Rigidbody/Rigidbody2D 컴포넌트
+
+### 물리 계산 위치
+
+물리는 위치를 정하는 쪽(Sync Direction이 Server To Client면 서버, Client To Server면 소유 클라이언트)에서만 계산합니다. 그쪽에서는 게임이 설정한 `isKinematic`(2D는 `bodyType`)을 그대로 쓰고, 다른 쪽에서는 Kinematic으로 바꿔 물리 계산을 멈춥니다. 소유권이 바뀌어 다시 위치를 정하는 쪽이 되면 원래 값으로 돌아갑니다.
+
+서버 이동 검증과 텔레포트는 NetworkTransform과 같습니다. [NetworkTransform](../network-transform#텔레포트) 문서를 참고하세요.
 
 ## Inspector 설정
 

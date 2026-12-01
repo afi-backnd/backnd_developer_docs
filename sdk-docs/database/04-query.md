@@ -114,3 +114,29 @@ bool hasHighLevel = await DBClient.From<User>()
     .Where(x => x.Level > 10)
     .Any();
 ```
+
+## 요청 사용량 확인
+
+`Client`의 `LastReadBandwidthMB`, `LastWriteBandwidthMB` 속성으로 마지막으로 끝난 요청이 사용한 읽기(Read)·쓰기(Write) 사용량을 확인할 수 있습니다. `ToList()`, `First()`, `FirstOrDefault()`, `Count()`, `Any()`처럼 결과 객체가 따로 없는 조회의 사용량은 이 속성으로 확인합니다.
+
+```csharp
+var users = await DBClient.From<User>()
+    .Where(x => x.Level >= 10)
+    .ToList();
+
+Debug.Log($"읽기 사용량: {DBClient.LastReadBandwidthMB} MiB, 쓰기 사용량: {DBClient.LastWriteBandwidthMB} MiB");
+```
+
+| 속성 | 타입 | 설명 |
+|------|------|------|
+| `LastReadBandwidthMB` | `double` | 마지막으로 끝난 요청의 읽기(Read) 사용량 |
+| `LastWriteBandwidthMB` | `double` | 마지막으로 끝난 요청의 쓰기(Write) 사용량 |
+
+- 단위는 MiB(1 MiB = 1,048,576바이트)입니다.
+- 실패한 요청처럼 서버 응답에 사용량 값이 없으면 `0`입니다.
+- 조회뿐 아니라 삽입·수정·삭제·트랜잭션 요청이 끝났을 때도 값이 바뀝니다. 삽입·수정·삭제·트랜잭션은 결과 객체(`InsertResult`, `MutationResult`, `TransactionResult`)의 `ReadBandwidthMB`, `WriteBandwidthMB`로도 같은 값을 확인할 수 있습니다.
+- 마지막으로 끝난 요청 하나의 값입니다. 여러 요청을 동시에 보내면 어느 요청의 값인지 보장하지 않으므로, 확인할 요청을 `await`로 기다린 직후에 읽으세요.
+
+:::note
+`com.backnd.database` 0.0.19 이상에서 사용할 수 있습니다.
+:::

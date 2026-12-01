@@ -28,8 +28,8 @@ backend invoke MyFunction --data hello
 
 ```text
 Target: profile 'default' (default) -> https://api.thebackend.io/backend-function/base/v1
-Invoke remote function 'MyFunction' using profile 'default' at https://api.thebackend.io/backend-function/base/v1?
-Request: requests/hello.json (29 bytes, sha256 7a13a3c3af9c…). Function execution may mutate game data [y/N]:
+Request: requests/hello.json (29 bytes, sha256 7a13a3c3af9c…). Function execution may mutate game data.
+Invoke remote function 'MyFunction' using profile 'default' at https://api.thebackend.io/backend-function/base/v1? [y/N]:
 ```
 
 `--data`에는 아래 값을 사용할 수 있습니다.  

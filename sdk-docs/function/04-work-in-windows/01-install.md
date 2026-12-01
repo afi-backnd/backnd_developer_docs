@@ -39,13 +39,13 @@ irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1 | iex
 설치가 끝나면 아래와 같은 메시지가 표시됩니다. 버전과 사용자 폴더 경로는 환경에 따라 다릅니다.  
 
 ```text
-Latest release in this channel: 1.1.1
-BACKND Function CLI 1.1.1 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
+Latest release in this channel: 1.2.0
+BACKND Function CLI 1.2.0 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
 Added C:\Users\<사용자 이름>\AppData\Local\AFI\Function\bin to the user PATH.
 Open a new terminal, then run: backend --version
 ```
 
-이미 설치되어 있다면 `BACKND Function CLI 1.1.1 is already installed in ...`이 표시됩니다. 같은 명령을 다시 실행해도 안전하며, 사용자 PATH에서 설치 폴더가 빠져 있었다면 다시 추가합니다.  
+이미 설치되어 있다면 `BACKND Function CLI 1.2.0 is already installed in ...`이 표시됩니다. 같은 명령을 다시 실행해도 안전하며, 사용자 PATH에서 설치 폴더가 빠져 있었다면 다시 추가합니다.  
 
 ## 2. 설치 확인하기
 
@@ -59,7 +59,7 @@ backend --version
 아래와 같이 버전이 표시되면 설치가 완료된 것입니다.  
 
 ```text
-backend 1.1.1
+backend 1.2.0
 ```
 
 방금 설치한 `backend`가 실행되는지도 확인합니다. 아래 명령의 결과가 `%LOCALAPPDATA%\AFI\Function\bin\backend.exe` 경로여야 합니다.  
@@ -90,7 +90,7 @@ PATH는 새로 여는 프로그램부터 적용됩니다.
 backend config
 ```
 
-`Function auth key` 질문에 뒤끝 콘솔에서 복사한 인증키를 붙여 넣고(화면에는 표시되지 않습니다), 나머지 질문은 Enter를 누릅니다.  
+`Function auth key` 질문에 뒤끝 콘솔에서 복사한 인증키를 붙여 넣고(값 대신 글자 수만큼 `*`가 표시됩니다), 나머지 질문은 Enter를 누릅니다.  
 함수에서 뒤끝 기능을 호출하고 이를 내 PC에서 테스트 계정으로 실행하려면 클라이언트 앱 ID, 시그니처 키, 패키지 이름도 입력하고 테스트 계정으로 로그인합니다. 자세한 내용은 [인증 정보 등록](/sdk-docs/function/cli/setting) 문서를 참고해 주세요.  
 
 등록을 마쳤다면 [Visual Studio Code](/sdk-docs/function/work-in-windows/visual-studio-code/create) 또는 [Visual Studio](/sdk-docs/function/work-in-windows/visual-studio/create)에서 프로젝트를 만듭니다.  
@@ -128,8 +128,8 @@ irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1 | iex
 
 ```text
 WARNING: C:\Program Files\AFI\BackendFunction\CLI\Backend.exe comes before the new CLI on the PATH; continuing because the shadow check was overridden.
-Latest release in this channel: 1.1.1
-BACKND Function CLI 1.1.1 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
+Latest release in this channel: 1.2.0
+BACKND Function CLI 1.2.0 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
 Added C:\Users\<사용자 이름>\AppData\Local\AFI\Function\bin to the user PATH.
 WARNING: New terminals still start C:\Program Files\AFI\BackendFunction\CLI\Backend.exe; run C:\Users\<사용자 이름>\AppData\Local\AFI\Function\bin\backend.exe directly.
 Open a new terminal, then run: backend --version

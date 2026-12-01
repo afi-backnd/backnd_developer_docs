@@ -30,6 +30,8 @@ backend deploy --help
 | `debug` | 내 PC에서 함수를 실행합니다. 기본은 인증 정보 없이(오프라인) 실행하고, `--user`를 붙이면 테스트 계정으로 실행합니다. | [로컬 실행](/sdk-docs/function/cli/debug) |
 | `build` | 서버에 배포할 파일을 만듭니다. | [빌드](/sdk-docs/function/cli/build) |
 | `config` | 뒤끝펑션 인증키와 테스트 계정 같은 인증 정보를 질문에 답하며 등록하고 확인합니다. `config use`로 프로젝트에 사용할 프로필을 연결합니다. | [인증 정보 등록](/sdk-docs/function/cli/setting) |
+| `login` | 뒤끝 콘솔 계정으로 로그인합니다. `deploy`, `delete`에 필요합니다. `--status`로 상태를 확인합니다. | [콘솔 로그인](/sdk-docs/function/cli/login) |
+| `logout` | 저장한 콘솔 로그인을 폐기하고 지웁니다. | [콘솔 로그인](/sdk-docs/function/cli/login#로그아웃하기) |
 | `deploy` | 함수를 빌드해 서버에 배포합니다. | [배포](/sdk-docs/function/cli/deploy) |
 | `delete` | 서버에 배포된 함수를 삭제합니다. | [삭제](/sdk-docs/function/cli/delete) |
 | `list` | 서버에 배포된 함수 이름 목록을 확인합니다. | [원격 호출과 조회](/sdk-docs/function/cli/invoke) |
@@ -100,6 +102,7 @@ Target: profile 'default' (default) -> https://function.uploader.thebackend.io/f
 ```text
 Deploy function 'MyFunction' with profile 'dev'
   Profile source: authProfile in C:\work\MyFunction\backend-function.json
+  Console:        owner (stored login)
   ZIP:            C:\work\MyFunction\.backend\publish.zip
   SHA256:         53d077a3d0a4ee9288166b66c8b3216068c021a5ab83fc9ae01a736296f39dec
   Other profiles: live
@@ -129,7 +132,7 @@ Deploy function 'MyFunction' with profile 'dev'? [y/N]:
 | 0 | 성공했습니다. |
 | 1 | 실패했습니다. |
 | 2 | 명령, 옵션 또는 입력 값이 잘못되었습니다(`USAGE`, `INVALID_ARGUMENT`). 사용할 프로필을 정할 수 없거나(`PROFILE_AMBIGUOUS`), 요청 파일에 인증 정보가 들어 있거나(`REQUEST_CONTAINS_CREDENTIAL`), 캐릭터를 지정하지 않았거나 찾을 수 없는 경우(`CHARACTER_SELECTION_REQUIRED`, `CHARACTER_NOT_FOUND`)도 해당합니다. |
-| 3 | 확인이나 인증 정보가 필요합니다(`CONFIRMATION_REQUIRED`, `AUTH_REQUIRED`, `AUTH_INVALID`). 테스트 계정 로그인에 문제가 있는 경우(`AUTH_LOGIN_FAILED`, `AUTH_SESSION_EXPIRED`, `AUTH_NO_CHARACTER`, `AUTH_DEVICE_BLOCKED`)도 해당합니다. |
+| 3 | 확인이나 인증 정보가 필요합니다(`CONFIRMATION_REQUIRED`, `AUTH_REQUIRED`, `AUTH_INVALID`). 테스트 계정 로그인에 문제가 있는 경우(`AUTH_LOGIN_FAILED`, `AUTH_SESSION_EXPIRED`, `AUTH_NO_CHARACTER`, `AUTH_DEVICE_BLOCKED`)와 콘솔 로그인·배포 권한에 문제가 있는 경우(`CONSOLE_LOGIN_REQUIRED`, `CONSOLE_LOGIN_FAILED`, `CONSOLE_UNAUTHORIZED`, `CONSOLE_TOKEN_INVALID`, `CONSOLE_CLI_NOT_ALLOWED`, `CONSOLE_PROJECT_FORBIDDEN`, `FUNCTION_AUTH_KEY_INVALID`)도 해당합니다. |
 | 4 | 파일 무결성이나 서명 확인에 실패했습니다(`INTEGRITY_ERROR`, `SIGNATURE_INVALID`, `UNTRUSTED_SOURCE`, `TRUST_ROOT_CHANGED`, `PLATFORM_SIGNATURE_INVALID`). |
 | 130 | 사용자가 취소했습니다(`CANCELLED`). Ctrl+C로 중단했거나 확인 질문에 `y`(또는 `yes`) 외의 값을 입력한 경우입니다. |
 
@@ -139,7 +142,7 @@ Deploy function 'MyFunction' with profile 'dev'? [y/N]:
 |---|---|
 | `backend config`: `config.json`을 편집합니다. | `backend config`: 뒤끝펑션 인증키와 테스트 계정을 질문에 답하며 등록합니다. 프로젝트 정보는 프로젝트 폴더의 `backend-function.json`에 있습니다. |
 | `backend build` | `backend build`: 현재 폴더의 프로젝트를 빌드합니다. |
-| `backend deploy` | `backend deploy`: 빌드까지 함께 진행합니다. |
-| `backend delete <함수 이름>` | `backend delete <함수 이름>`: 확인 질문이 추가되었습니다. |
+| `backend deploy` | `backend deploy`: 빌드까지 함께 진행합니다. 1.2.0부터는 `backend login`으로 콘솔에 로그인해야 합니다. |
+| `backend delete <함수 이름>` | `backend delete <함수 이름>`: 확인 질문이 추가되었습니다. 1.2.0부터는 `backend login`으로 콘솔에 로그인해야 합니다. |
 | BF Debug Tool + `debugConfig.json` | `backend debug` + `requests/default.json`: 기본은 오프라인으로 실행하고, `--user`를 붙이면 테스트 계정으로 실행합니다. |
 | `backend help` | `backend --help` |

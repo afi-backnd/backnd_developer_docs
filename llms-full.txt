@@ -2,7 +2,7 @@
 
 > AI agent와 LLM이 TheBackend 문서를 단일 컨텍스트로 소비할 수 있도록 핵심 내용을 모은 파일입니다.
 > 전체 원본: https://github.com/afi-backnd/backnd_developer_docs
-> 생성일: 2026-11-03
+> 생성일: 2026-12-01
 
 ---
 
@@ -354,7 +354,7 @@ curl -fsSL https://developer.thebackend.io/sdk/BackendFunction/live/install.sh |
 
 ### 설치 확인하기
 
-설치가 끝나면 **새 PowerShell 창**(Mac은 **새 터미널 창**)을 열고 아래 명령을 실행합니다. `backend 1.1.1`처럼 버전이 표시되면 설치된 것입니다.
+설치가 끝나면 **새 PowerShell 창**(Mac은 **새 터미널 창**)을 열고 아래 명령을 실행합니다. `backend 1.2.0`처럼 버전이 표시되면 설치된 것입니다.
 
 ```shell
 backend --version
@@ -372,14 +372,11 @@ backend --version
 2. `backend config`로 인증 정보를 등록합니다. 처음 한 번만 하면 됩니다. [인증 정보 등록](/sdk-docs/function/cli/setting)
 3. 프로젝트를 만듭니다. Windows: [Visual Studio Code](/sdk-docs/function/work-in-windows/visual-studio-code/create) / [Visual Studio](/sdk-docs/function/work-in-windows/visual-studio/create), Mac: [Visual Studio Code](/sdk-docs/function/work-in-ios/visual-studio-code/create)
 4. 내 PC에서 함수를 실행해 결과를 확인합니다. [로컬 실행](/sdk-docs/function/cli/debug)
-5. 함수를 서버에 배포합니다. [배포](/sdk-docs/function/cli/deploy)
-6. 유니티에서 배포한 함수를 호출합니다. [뒤끝펑션 호출](/sdk-docs/backend/base/function/execute-function)
+5. `backend login`으로 뒤끝 콘솔 계정에 로그인합니다. 로그인은 한동안 유지되며, 만료되면 다시 실행합니다. [콘솔 로그인](/sdk-docs/function/cli/login)
+6. 함수를 서버에 배포합니다. [배포](/sdk-docs/function/cli/deploy)
+7. 유니티에서 배포한 함수를 호출합니다. [뒤끝펑션 호출](/sdk-docs/backend/base/function/execute-function)
 
-처음부터 끝까지 한 번에 따라 해 보려면 [에코 함수 튜토리얼](/sdk-docs/function/tutorial/echo-function)을 진행해 주세요.  
-
-### 명령으로 진행하기
-
-설치를 마친 뒤 새로 연 PowerShell 창(M
+처음부터 끝까지 한 번에 따라 해 보려면 [에코 
 
 > ... (전체 내용: sdk-docs/function/01-intro.md)
 

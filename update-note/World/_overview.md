@@ -9,3 +9,4 @@
 |---|---|
 | [World-0.1.0.md](./World-0.1.0.md) | World-0.1.0 |
 | [World-0.2.0.md](./World-0.2.0.md) | World-0.2.0 |
+| [World-0.2.7.md](./World-0.2.7.md) | World-0.2.7 |

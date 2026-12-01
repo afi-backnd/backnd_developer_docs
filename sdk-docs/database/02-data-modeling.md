@@ -79,7 +79,7 @@ public class MyTable : BaseModel
 | name | (선택) 컬럼 이름. 생략 시 변수명 사용 |
 | type | (선택) 데이터 타입. 생략 시 자동 추론 |
 | NotNull | `true`일 경우 null 값을 허용하지 않음 |
-| Default | (선택) 기본값. SQL 함수 또는 리터럴 값을 지정 가능 |
+| DefaultValue | (선택) 기본값. SQL 함수 또는 리터럴 값을 지정 가능 |
 
 #### 기본값과 SQL 함수
 
@@ -87,8 +87,8 @@ public class MyTable : BaseModel
 
 | SQL 함수 | 설명 | 사용 예시 |
 | :--- | :--- | :--- |
-| `NOW()` | 현재 날짜와 시간을 반환 | `Default = "NOW()"` |
-| `UUID()` | 고유한 UUID 값을 생성 | `Default = "UUID()"` |
+| `NOW()` | 현재 날짜와 시간을 반환 | `DefaultValue = "NOW()"` |
+| `UUID()` | 고유한 UUID 값을 생성 | `DefaultValue = "UUID()"` |
 
 **SQL 함수와 문자열 구분 규칙**
 
@@ -102,13 +102,13 @@ public class MyTable : BaseModel
 | `"NOW() test"` | `'NOW() test'` | 일반 문자열로 처리 (정확한 함수 형태가 아님) |
 
 ```csharp
-[Column(Default = "NOW()")]
+[Column(DefaultValue = "NOW()")]
 public DateTime CreatedAt { get; set; }
 
-[Column(Default = "UUID()")]
+[Column(DefaultValue = "UUID()")]
 public string UniqueId { get; set; }
 
-[Column(Default = "active")]  // 일반 문자열
+[Column(DefaultValue = "active")]  // 일반 문자열
 public string Status { get; set; }
 ```
 

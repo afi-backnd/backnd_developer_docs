@@ -142,6 +142,14 @@ backend debug
 
 ## 6. 서버에 배포하기
 
+처음 배포한다면 먼저 뒤끝 콘솔 계정으로 로그인합니다. 이미 로그인했다면 건너뜁니다. 브라우저에서 콘솔 로그인 화면이 열리면 인증키를 발급한 프로젝트의 콘솔 계정으로 로그인합니다. 자세한 내용은 [콘솔 로그인](/sdk-docs/function/cli/login)을 참고해 주세요.  
+
+```powershell
+backend login
+```
+
+터미널에 `Logged in to the BACKND console`이 표시되면 배포합니다.  
+
 ```powershell
 backend deploy
 ```

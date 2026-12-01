@@ -16,7 +16,7 @@ description: "인증 정보 등록"
 | 클라이언트 앱 ID, 시그니처 키, 패키지 이름 | 유니티 뒤끝 SDK 설정(The Backend > Edit Settings)에 입력한 값과 같습니다. | 테스트 계정 로그인, `debug --user`, 편집기의 테스트 계정 F5, `invoke`, `list`, `status` |
 | 테스트 계정 ID, 비밀번호 | 커스텀 회원가입 또는 뒤끝 콘솔에서 만든, 실제로 존재하는 계정입니다. | 테스트 계정 로그인 |
 
-- **배포와 삭제만 사용한다면** 뒤끝펑션 인증키만 등록하면 됩니다. 나머지 질문은 Enter로 넘어가고, 로그인 질문 대신 `Skipping test-user login: the client app ID, signature key and package name are all required.`가 표시됩니다.  
+- **배포와 삭제만 사용한다면** 뒤끝펑션 인증키만 등록하면 됩니다. 나머지 질문은 Enter로 넘어가고, 로그인 질문 대신 `Skipping test-user login: the client app ID, signature key and package name are all required.`가 표시됩니다. 배포와 삭제에는 인증키와 함께 [콘솔 로그인](/sdk-docs/function/cli/login)(`backend login`)과 해당 콘솔 계정의 2단계 인증 코드도 필요합니다.  
 - 내 PC에서 함수만 실행하는 `backend debug`(기본 실행)는 인증 정보가 필요하지 않습니다.  
 - 테스트 계정은 게임을 하는 실제 계정이 아니라 **테스트 전용 계정**을 사용해 주세요. 한 계정의 로그인은 한 곳에서만 유지되므로, 다른 곳(게임 클라이언트, 다른 PC 등)에서 같은 계정으로 로그인하면 먼저 로그인한 쪽의 로그인이 끝납니다.  
 
@@ -35,15 +35,15 @@ backend config
 
 ```text
 Profile: default (default)
-Press Enter to keep the value in [brackets]. Secret values are not echoed.
+Press Enter to keep the value in [brackets]. Secret values show as * while typed.
 ```
 
-두 번째 줄은 "대괄호 안의 값을 그대로 쓰려면 Enter를 누르고, 비밀 값은 입력해도 화면에 표시되지 않는다"는 뜻입니다.  
+두 번째 줄은 "대괄호 안의 값을 그대로 쓰려면 Enter를 누르고, 비밀 값은 입력한 글자 대신 `*`로 표시된다"는 뜻입니다.  
 
 ### 2. 프로젝트 인증 정보 입력
 
 뒤끝 콘솔에서 값을 복사해 붙여 넣고 Enter를 누릅니다.  
-인증키와 시그니처 키는 붙여 넣어도 화면에 아무것도 표시되지 않습니다. 정상 동작이므로 그대로 Enter를 누릅니다.  
+인증키와 시그니처 키는 붙여 넣으면 값 대신 글자 수만큼 `*`가 표시됩니다. Backspace로 한 글자씩 지울 수 있습니다.  
 
 ```text
 Function auth key [None]:
@@ -73,7 +73,7 @@ Package name [None]:
 Log in a test user for invoke, list, status and "backend debug --user"? [y/N]:
 ```
 
-`y`를 입력하면 테스트 계정 ID와 비밀번호를 물어보고 로그인합니다. 비밀번호는 입력해도 표시되지 않습니다.  
+`y`를 입력하면 테스트 계정 ID와 비밀번호를 물어보고 로그인합니다. 비밀번호도 입력한 글자 대신 `*`로 표시됩니다.  
 
 ```text
 Use a dedicated test account: signing in can end that account's session in a game client.
@@ -100,7 +100,7 @@ Saved profile 'default'.
 
 | 항목 | 의미 |
 |---|---|
-| `deploy` | `configured`면 인증키가 저장되어 `deploy`, `delete`를 사용할 수 있습니다. |
+| `deploy` | `configured`면 인증키가 저장되어 있습니다. `deploy`, `delete`에는 [콘솔 로그인](/sdk-docs/function/cli/login)과 해당 계정의 2단계 인증 코드도 필요합니다. |
 | `SDK identity` | `configured`면 클라이언트 앱 ID, 시그니처 키, 패키지 이름이 모두 저장되어 있습니다. |
 | `test user` | `active`면 로그인 정보가 저장되어 `list`, `status`를 사용할 수 있습니다. `invoke`는 인증키(`deploy: configured`)도 있어야 하며, `debug --user`와 테스트 계정 F5에서 함수가 뒤끝 SDK를 호출할 때도 인증키가 필요합니다. 로그인하지 않았다면 `none`입니다. |
 
@@ -188,7 +188,7 @@ AUTH_NO_CHARACTER: This test account has no character. Create one with this acco
 
 ```text
 Profile: default (default)
-Press Enter to keep the value in [brackets]. Secret values are not echoed.
+Press Enter to keep the value in [brackets]. Secret values show as * while typed.
 
 Function auth key [****0001]:
 Client app ID [a1b2c3d4e5f6]:
@@ -225,7 +225,7 @@ backend config list
 
 | 항목 | 설명 |
 |---|---|
-| `deployConfigured` | `true`면 인증키가 등록되어 있어 `deploy`, `delete`를 사용할 수 있습니다. |
+| `deployConfigured` | `true`면 인증키가 등록되어 있습니다. `deploy`, `delete`에는 [콘솔 로그인](/sdk-docs/function/cli/login)과 해당 계정의 2단계 인증 코드도 필요합니다. |
 | `sdkIdentityConfigured` | `true`면 클라이언트 앱 ID, 시그니처 키, 패키지 이름이 모두 등록되어 있습니다. |
 | `sdkSessionConfigured` | `true`면 테스트 계정 로그인 정보가 저장되어 있습니다. |
 | `session.state` | `active`는 사용할 수 있는 상태, `expired`는 만료된 상태입니다. |
@@ -298,6 +298,8 @@ backend config --renew
 ```text
 Deploy function 'MyFunction' with profile 'live'
   Profile source: --profile
+  Console:        owner (stored login)
+  Two-step code:  asked before sending
   ZIP:            C:\work\MyFunction\.backend\publish.zip
   SHA256:         53d077a3d0a4ee9288166b66c8b3216068c021a5ab83fc9ae01a736296f39dec
   Other profiles: dev
@@ -363,6 +365,7 @@ Package name [com.example.legacy from debugConfig.json]:
 
 대화형 입력을 할 수 없는 빌드 서버나 스크립트에서는 `--stdin`으로 JSON 파일의 내용을 읽어 등록합니다.  
 `backend config`를 대화형 입력 없이 실행하면 `INVALID_ARGUMENT: backend config is interactive. Use --stdin for automation, or run it in a terminal.` 오류가 나므로 자동화에는 반드시 `--stdin`을 사용합니다.  
+빌드 서버에서 배포·삭제하려면 여기서 등록하는 인증키와 함께 콘솔 로그인용 `BACKEND_CONSOLE_TOKEN`과 2단계 인증 코드용 `BACKEND_CONSOLE_OTP`가 필요합니다. [자동화 환경에서 배포하기](/sdk-docs/function/cli/login#자동화-환경에서-배포하기)를 참고해 주세요.  
 
 ### JSON 파일 만들기
 
@@ -417,16 +420,22 @@ backend config --stdin < ~/backend-config.json
 
 ### 등록하지 않고 환경 변수로 배포하기
 
-프로필을 등록하기 어려운 빌드 서버에서는 환경 변수 `BACKEND_AUTH_KEY`에 인증키를 넣으면 프로필을 등록하지 않고도 배포와 삭제를 할 수 있습니다.  
-확인 질문을 건너뛰려면 `--yes --non-interactive`를 함께 사용합니다.  
+프로필을 등록하기 어려운 빌드 서버에서는 `BACKEND_AUTH_KEY`에 뒤끝펑션 인증키를, `BACKEND_CONSOLE_TOKEN`에 일반 관리자 계정의 CLI 액세스 키를 넣습니다. 배포·삭제 직전에는 `BACKEND_CONSOLE_OTP`에 해당 계정의 인증 앱에 표시된 현재 6자리 코드를 넣습니다.  
+아래 예시는 프로젝트 폴더에서 먼저 빌드하고, 빌드가 성공하면 새 코드로 배포합니다. `MyFunction`은 배포할 함수 이름으로 바꿔 주세요. `--yes`는 확인 질문만 건너뜁니다. 자세한 절차는 [자동화 환경에서 배포하기](/sdk-docs/function/cli/login#자동화-환경에서-배포하기)를 참고해 주세요.  
 
 ```powershell
-backend deploy --yes --non-interactive
+$env:BACKEND_AUTH_KEY = "<뒤끝펑션 인증키>"
+$env:BACKEND_CONSOLE_TOKEN = "<CLI 액세스 키>"
+backend build
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$env:BACKEND_CONSOLE_OTP = "<인증 앱의 현재 6자리 코드>"
+backend deploy MyFunction .backend/publish.zip --non-interactive --yes
 ```
 
 - `BACKEND_AUTH_KEY`, `BACKEND_CLIENT_APP_ID`, `BACKEND_SIGNATURE_KEY`, `BACKEND_PACKAGE_NAME`, `BACKEND_ACCESS_TOKEN`, `BACKEND_SESSION_SECRET_KEY` 같은 인증 환경 변수가 **하나라도** 있으면 `deploy`, `delete`는 등록한 프로필을 사용하지 않고 환경 변수만 사용합니다. 실행할 때 `Target: credentials from the BACKEND_* environment`가 표시되면 환경 변수를 사용하고 있는 것입니다.  
 - 환경 변수가 남아 있는 PowerShell 또는 터미널 창에서는 등록한 프로필 대신 환경 변수가 사용되므로, 쓰지 않을 때는 창을 닫아 주세요.  
-- 빌드 서버의 비밀 값 저장 기능(예: Jenkins credentials)으로 환경 변수를 전달하고, 로그에 인증키가 남지 않도록 주의해 주세요.  
+- 빌드 서버의 비밀 값 저장 기능(예: Jenkins credentials)으로 환경 변수를 전달하고, 로그에 인증키와 CLI 액세스 키가 남지 않도록 주의해 주세요.  
+- `BACKEND_CONSOLE_TOKEN`은 위 인증 환경 변수 규칙과 따로 동작합니다. 이 값이 없으면 `backend login`으로 저장한 로그인을 사용하고, 그것도 없으면 `CONSOLE_LOGIN_REQUIRED` 오류로 끝납니다.  
 
 ## 오류가 발생한 경우
 

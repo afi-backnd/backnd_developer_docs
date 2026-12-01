@@ -6,7 +6,11 @@ description: "배포"
 # 배포
 
 `backend deploy`는 프로젝트를 서버용으로 빌드한 뒤 서버에 배포합니다.  
-배포하기 전에 `backend config`로 [뒤끝펑션 인증키를 등록](/sdk-docs/function/cli/setting)해 주세요. 배포에는 인증키만 있으면 됩니다.  
+배포하기 전에 아래 세 가지를 준비해 주세요.  
+
+1. `backend config`로 [뒤끝펑션 인증키를 등록](/sdk-docs/function/cli/setting)합니다. 인증키는 배포할 뒤끝 프로젝트를 정합니다.  
+2. `backend login`으로 [뒤끝 콘솔 계정에 로그인](/sdk-docs/function/cli/login)합니다. 로그인한 계정이 그 프로젝트의 소유 계정이거나 소유 계정에 속한 일반 관리자 계정이어야 배포할 수 있습니다. 로그인은 한동안 유지되며, 만료되면 `CONSOLE_LOGIN_REQUIRED`가 표시되므로 `backend login`을 다시 실행합니다.  
+3. 로그인한 콘솔 계정에 2단계 인증을 설정하고, 해당 계정의 인증 앱(OTP 앱)을 준비합니다.  
 
 ## 배포하기
 
@@ -23,11 +27,13 @@ backend deploy
    ```
 
 2. 프로젝트를 서버용으로 빌드합니다.  
-3. 서버에 올리기 직전에 배포할 함수와 **사용할 프로필**을 다시 안내하고 확인 질문을 표시합니다.  
+3. 빌드가 끝나면 배포할 함수와 **사용할 프로필**, **콘솔 로그인**, **2단계 인증 코드 입력 방법**을 안내하고 확인 질문을 표시합니다.  
 
    ```text
    Deploy function 'MyFunction' with profile 'dev'
      Profile source: authProfile in C:\work\MyFunction\backend-function.json
+     Console:        owner (stored login)
+     Two-step code:  asked before sending
      ZIP:            C:\work\MyFunction\.backend\publish.zip
      SHA256:         53d077a3d0a4ee9288166b66c8b3216068c021a5ab83fc9ae01a736296f39dec
      Other profiles: live
@@ -39,9 +45,23 @@ backend deploy
    |---|---|
    | `with profile '...'` | 이 프로필에 등록한 뒤끝 프로젝트에 배포됩니다. |
    | `Profile source` | 프로필이 정해진 곳입니다. `authProfile in ...`은 프로젝트에 연결한 프로필, `--profile`은 이번 명령에서 지정한 프로필, `no profile is linked ...`는 연결한 프로필이 없어 `default`를 사용한다는 뜻입니다. |
+   | `Console` | 배포에 사용할 콘솔 로그인입니다. `owner (stored login)`은 `backend login`으로 저장한 소유 계정, `GM (stored login)`은 일반 관리자 계정, `BACKEND_CONSOLE_TOKEN (PAT)`은 환경 변수의 CLI 액세스 키입니다. |
+   | `Two-step code` | `asked before sending`이면 전송 직전에 터미널에서 코드를 묻습니다. `BACKEND_CONSOLE_OTP`이면 환경 변수에 넣은 코드를 사용하고 묻지 않습니다. |
    | `Other profiles` | 등록되어 있는 다른 프로필입니다. 프로필이 하나뿐이면 표시되지 않습니다. |
 
-4. 프로필이 맞으면 `y`를 입력해 서버에 올립니다. 다르면 `n`을 입력해 취소합니다.  
+4. 배포할 함수와 프로필이 맞으면 `y`를 입력합니다. 다르면 `n`을 입력해 취소합니다.  
+5. 인증키와 콘솔 로그인을 확인한 뒤 아래 질문이 표시됩니다. 인증 앱의 현재 6자리 코드를 입력하고 Enter를 누르면 배포 요청을 보냅니다. 입력한 숫자 대신 한 글자마다 `*`가 표시되고, Backspace로 지울 수 있습니다. `123 456`처럼 공백을 넣어도 됩니다.  
+
+   ```text
+   Two-step verification code (6 digits): ******
+   ```
+
+6. 요청을 보내는 동안 ZIP을 보낸 양이 막대로 표시되고, 다 보낸 뒤 서버가 처리하는 동안에는 기다린 시간이 초 단위로 표시됩니다. 서버 처리에는 수십 초가 걸릴 수 있습니다. 터미널에서 실행할 때만 표시되며, 출력을 파일로 보내거나 빌드 서버에서 실행하면 표시되지 않습니다.  
+
+   ```text
+   Uploading  [########################] 100%  30.9 MB / 30.9 MB
+   Waiting for the uploader ... 4s
+   ```
 
 결과에 `"ok": true`가 표시되면 배포가 완료된 것입니다.  
 뒤끝 콘솔의 뒤끝펑션 메뉴에서 배포한 함수를 확인할 수 있습니다.  
@@ -54,7 +74,7 @@ backend deploy
 :::caution 배포할 뒤끝 프로젝트가 맞는지 확인하세요
 확인 질문의 `with profile '...'`이 배포하려는 뒤끝 프로젝트의 프로필인지 확인해 주세요. 프로필이 다르면 다른 뒤끝 프로젝트(예: 라이브 프로젝트)에 같은 이름의 함수가 바로 배포됩니다.  
 개발 프로젝트와 라이브 프로젝트를 함께 쓴다면 프로젝트에는 개발 프로필을 연결해 두고(`backend config use dev`), 라이브 배포에만 `--profile live`를 붙이는 방법을 권장합니다. 자세한 내용은 [인증 정보 등록](/sdk-docs/function/cli/setting#개발-프로젝트와-라이브-프로젝트-나눠-쓰기)을 참고해 주세요.  
-`--yes`를 사용하면 안내만 표시하고 확인 질문 없이 바로 배포합니다.  
+`--yes`는 확인 질문만 건너뛰며 2단계 인증 코드를 대신하지 않습니다. 빌드 서버에서는 [자동화 환경에서 배포하기](/sdk-docs/function/cli/login#자동화-환경에서-배포하기)를 참고해 주세요.  
 :::
 
 :::info 배포 직후 호출
@@ -91,6 +111,7 @@ backend deploy --dry-run
   "command": "deploy",
   "data": {
     "buildRequired": true,
+    "consoleSession": "valid",
     "dryRun": true,
     "endpoint": "https://function.uploader.thebackend.io/function/dotnet8/",
     "function": "MyFunction",
@@ -100,6 +121,7 @@ backend deploy --dry-run
     "profileSource": "default",
     "project": "C:\\work\\MyFunction",
     "sha256": null,
+    "twoStepCode": "terminal",
     "zip": "C:\\work\\MyFunction\\.backend/publish.zip"
   },
   "error": null,
@@ -109,6 +131,8 @@ backend deploy --dry-run
 ```
 
 `profile`은 사용할 프로필 이름이고, `profileSource`는 그 프로필이 어디서 정해졌는지를 알려 줍니다. `flag`는 `--profile`, `project`는 프로젝트의 `authProfile`(`--project`로 프로젝트를 직접 지정하면 `authProfile`이 없어도 `project`로 표시됩니다), `default`는 기본값입니다.  
+`consoleSession`은 콘솔 로그인 상태입니다. `valid`는 로그인되어 있음, `expired`는 저장된 로그인의 만료 시각이 지남(배포할 때 자동으로 갱신), `env`는 `BACKEND_CONSOLE_TOKEN` 사용, `missing`은 로그인하지 않음입니다. `missing`이면 실제 배포는 `CONSOLE_LOGIN_REQUIRED`로 끝납니다.  
+`twoStepCode`는 실제 배포에서 코드를 받을 방법입니다. `env`는 `BACKEND_CONSOLE_OTP`가 설정되어 있고, `terminal`은 전송 직전에 코드를 묻는다는 뜻입니다. `missing`이면 코드를 받을 수 없어 실제 배포는 빌드 전에 `CONSOLE_OTP_REQUIRED`로 끝납니다.  
 
 ## 이미 만든 배포 파일 올리기
 
@@ -141,11 +165,40 @@ backend deploy MyFunction C:\work\MyFunction\.backend\publish.zip --profile live
 
 ## 배포에 실패한 경우
 
+터미널에서 입력한 코드를 서버가 거부하면 배포되지 않습니다. 아래 안내가 나오면 인증 앱의 현재 코드를 입력합니다. 배포 명령 한 번에 코드를 최대 3개까지 보냅니다.  
+
+```text
+The uploader did not accept that two-step verification code; nothing was changed. Type the current code from the authenticator app.
+```
+
+방금 거부된 코드를 다시 입력하면 서버로 보내지 않고 아래 안내를 표시합니다. 인증 앱에 다음 코드가 표시될 때까지 기다려 주세요.  
+
+```text
+That code was just refused. Wait until the authenticator app shows the next code, then type it.
+```
+
+아래 표에서 `CONSOLE_OTP_`로 시작하는 오류의 종료 코드는 모두 `3`입니다.  
+
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
 | `AUTH_REQUIRED` | 인증키가 등록되지 않았습니다. `Target:` 줄의 프로필을 확인하고 [인증 정보 등록](/sdk-docs/function/cli/setting)을 진행합니다. |
+| `CONSOLE_LOGIN_REQUIRED` | 콘솔에 로그인하지 않았거나 로그인이 만료되었습니다. `backend login`을 실행합니다. 빌드 전에 확인하므로 빌드하지 않고 끝납니다. [콘솔 로그인](/sdk-docs/function/cli/login) |
+| `CONSOLE_OTP_REQUIRED` | 코드 입력을 받을 수 없는 환경에서 `BACKEND_CONSOLE_OTP`가 설정되지 않았거나 서버가 코드를 받지 못했습니다. 터미널에서 입력하거나 `BACKEND_CONSOLE_OTP`에 현재 코드를 넣어 다시 실행합니다. |
+| `CONSOLE_OTP_INVALID` | 코드가 틀렸거나 만료됐거나 이미 사용되어 배포되지 않았습니다. `BACKEND_CONSOLE_OTP`의 값이 숫자 6자리가 아니어도 이 오류가 납니다. 인증 앱의 새 6자리 코드로 다시 실행합니다. |
+| `CONSOLE_OTP_NOT_ENABLED` | 로그인한 계정에 2단계 인증이 설정돼 있지 않습니다. 뒤끝 콘솔에서 해당 계정에 2단계 인증을 설정한 뒤 다시 실행합니다. |
+| `CONSOLE_OTP_LOCKED` | 잘못된 코드를 반복해서 보내 2단계 인증이 잠겼습니다. 최대 15분 기다린 뒤 새 코드로 다시 실행합니다. |
+| `CONSOLE_PROJECT_FORBIDDEN` | 로그인한 콘솔 계정이 이 프로젝트의 소유 계정이나 그 계정의 일반 관리자가 아니거나, 계정 또는 프로젝트가 정지되었습니다. 프로젝트를 만든 계정으로 다시 로그인(`backend login`)하거나, `Profile source`의 프로필이 맞는지 확인합니다. |
+| `FUNCTION_AUTH_KEY_INVALID` | 서버가 뒤끝펑션 인증키를 받아들이지 않았습니다. 뒤끝 콘솔에서 인증키를 다시 복사해 `backend config`로 등록합니다. |
+| `CONSOLE_UNAUTHORIZED` | 콘솔 로그인을 갱신한 뒤에도 서버가 받아들이지 않았습니다. `backend login`으로 다시 로그인합니다. 계속 같은 오류가 나면 아래 `CONSOLE_CLI_NOT_ALLOWED` 항목도 확인합니다. |
+| `CONSOLE_TOKEN_INVALID` | `BACKEND_CONSOLE_TOKEN`의 CLI 액세스 키가 비어 있거나, 형식이 틀렸거나, 만료·폐기되었습니다. 값에는 `Bearer ` 없이 키만 넣습니다. |
+| `CONSOLE_CLI_NOT_ALLOWED` | 이 계정은 CLI 사용이 허용되어 있지 않아 로그인을 갱신하지 못했습니다. 소유 계정에서 CLI 사용을 허용받은 뒤 다시 실행합니다. |
+| `CONSOLE_REFRESH_FAILED` | 콘솔 로그인을 갱신하지 못했습니다(네트워크 또는 서버 오류). 배포는 하지 않았습니다. 잠시 뒤 다시 실행하고, 계속 실패하면 `backend login`으로 다시 로그인합니다. |
+| `CONSOLE_SESSION_CHANGED` | 배포하는 동안 다른 창에서 `backend login`이나 `backend logout`을 실행했습니다. 다른 계정으로 보내지 않도록 멈췄습니다. 다시 실행합니다. |
+| `REMOTE_UNAVAILABLE` | 서버가 지금 콘솔 로그인을 확인하지 못했습니다. 자동으로 다시 보내지 않았습니다. 배포가 반영되었는지 확실하지 않으므로 뒤끝 콘솔에서 함수를 확인한 뒤 잠시 뒤 다시 실행합니다. |
+| `ARTIFACT_CHANGED` | 콘솔 로그인을 갱신하거나 2단계 인증 코드를 다시 입력하는 동안 배포 파일(ZIP)이 바뀌어 다시 보내지 않았습니다. 다시 실행합니다. |
 | `PROFILE_AMBIGUOUS` | ZIP 파일을 직접 올릴 때 사용할 프로필을 정할 수 없습니다. `--profile` 또는 `--project`를 지정합니다. |
 | `INVALID_ARGUMENT` | 함수 이름이 규칙(영문, 숫자, `_`, `-`로 최대 64자)에 맞지 않거나, 직접 올린 파일이 ZIP이 아니거나, ZIP의 최상위에 `BackendFunction.dll`이 없습니다. 메시지를 확인합니다. |
+| `FUNCTION_PACKAGE_REJECTED` | 서버의 보안 검사가 배포 패키지를 거부해 배포되지 않았습니다. 보안 검사가 허용하지 않는 코드를 함수에서 뺀 뒤 다시 빌드해 배포합니다. 원인을 알 수 없으면 뒤끝에 문의해 주세요. |
 | `PROJECT_NOT_FOUND` | 프로젝트 폴더 밖에서 ZIP 파일 없이 배포했습니다. 프로젝트 폴더로 이동하거나 `--project`로 지정합니다. |
 | `CONFIRMATION_REQUIRED` | 확인 질문에 답할 수 없는 환경입니다. 자동화 스크립트에서는 `--yes`를 함께 입력합니다. |
 | `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력해 취소되었습니다. |

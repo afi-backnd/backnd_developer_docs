@@ -19,7 +19,8 @@ public BackendReturnObject **ChangeToFederation**(string **federationToken**, Fe
 페더레이션으로 가입한 유저가 로그인을 진행한 후에 ChangeToFederation 함수를 호출하면 다른 페더레이션 계정으로 전환이 가능합니다.  
 가입되어 있지 않은 상태의 계정으로만 페더레이션 전환이 가능합니다.  
 전환 후에는 새로 연결된 페더레이션 계정으로 로그인하여 기존 게임 데이터를 사용할 수 있습니다.  
-기존에 사용하던 페더레이션 계정으로 로그인 하시면 새로운 계정이 생성됩니다.  
+<!-- 사양과 달라 노출 보류. 개선 후 복구 예정 -->
+<!-- 기존에 사용하던 페더레이션 계정으로 로그인 하시면 새로운 계정이 생성됩니다. -->
 ChangeToFederation함수에 필요한 **federationToken과 type**은 [페더레이션 인증 문서](https://docs.thebackend.io/sdk-docs/backend/base/user/federation/signup-and-login)에 더 자세하게 설명되어 있습니다.  
 
 

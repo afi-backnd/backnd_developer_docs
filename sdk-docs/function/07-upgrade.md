@@ -28,16 +28,16 @@ backend update
 
 ```text
 Checking https://developer.thebackend.io/sdk/BackendFunction/live/latest.json
-Installed  1.1.0
-Available  1.1.1   (source b9a9702, SDK b1a74ed)
-Update BACKND CLI 1.1.0 -> 1.1.1 for win-x64 into C:\Users\<사용자 이름>\AppData\Local\AFI\Function? [y/N]:
-Downloading backend-1.1.1-win-x64.zip ...
+Installed  1.1.1
+Available  1.2.0   (source 31c31dc, SDK 166f4a9)
+Update BACKND CLI 1.1.1 -> 1.2.0 for win-x64 into C:\Users\<사용자 이름>\AppData\Local\AFI\Function? [y/N]:
+Downloading backend-1.2.0-win-x64.zip ...
 Archive verified.
-Activated 1.1.1. Previous versions are kept under C:\Users\<사용자 이름>\AppData\Local\AFI\Function\versions.
+Activated 1.2.0. Previous versions are kept under C:\Users\<사용자 이름>\AppData\Local\AFI\Function\versions.
 ```
 
 Mac에서는 `win-x64` 대신 `osx-arm64`가, 설치 폴더는 `~/Library/Application Support/AFI/Function`이 표시됩니다.  
-이미 최신 버전이면 질문 없이 `Already up to date (1.1.1).`을 표시하고 아무것도 바꾸지 않습니다.  
+이미 최신 버전이면 질문 없이 `Already up to date (1.2.0).`을 표시하고 아무것도 바꾸지 않습니다.  
 
 - 새 버전을 별도 폴더에 설치한 뒤 전환하므로, 업데이트 중에 실패해도 기존 버전을 계속 사용할 수 있습니다.  
 - 내려받은 파일은 서명과 게시자 확인을 모두 통과해야 설치됩니다. 통과하지 못하면 아무것도 바꾸지 않습니다.  

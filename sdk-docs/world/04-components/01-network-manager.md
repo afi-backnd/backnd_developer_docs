@@ -48,7 +48,7 @@ NetworkManager의 주요 기능은 다음과 같습니다:
 ### 시작 메서드
 
 자체 UI를 구현할 때는 다음 메서드들을 사용하여 각 모드를 시작할 수 있습니다:
-- StartClient: 클라이언트 모드로 시작
+- StartClient: 클라이언트 모드로 시작. 서버에 보낼 토큰을 넘길 수 있습니다(`StartClient(token)`, [인증과 중복 로그인](../../advanced/authentication) 참고)
 - StartServer: 전용 서버 모드로 시작
 - StartHost: 호스트 모드로 시작 (개발/테스트용)
 
@@ -132,11 +132,13 @@ public class MyNetworkManager : NetworkManager
 월드 서비스에 연결하기 위해서는 NetworkManager의 `Use Cloud` 변수를 반드시 `true`로 설정해야 합니다.
 :::
 
+접속 주소는 SDK가 정하므로 따로 입력하지 않습니다. 로컬 서버로 시험할 때는 `Use Cloud`를 끄고 Windows·macOS·Linux 같은 네이티브 빌드로 접속합니다.
+
 ## 스폰 관리하기
 
 NetworkManager를 사용하여 프리팹에서 네트워크 게임 오브젝트의 스폰(네트워크 인스턴스화)을 관리할 수 있습니다.
 
-대부분의 게임에는 플레이어를 나타내는 프리팹이 있으므로, NetworkManager에는 Player Prefab 슬롯이 있습니다. 이 슬롯에 플레이어 프리팹을 할당해야 합니다. 플레이어 프리팹이 설정되면 게임의 각 사용자에 대해 해당 프리팹에서 플레이어 게임 오브젝트가 자동으로 생성됩니다.
+대부분의 게임에는 플레이어를 나타내는 프리팹이 있으므로, NetworkManager에는 Player Prefab 슬롯이 있습니다. 기본 스폰을 쓰려면 이 슬롯에 플레이어 프리팹을 할당해야 합니다. 플레이어 프리팹이 설정되면 게임의 각 사용자에 대해 해당 프리팹에서 플레이어 게임 오브젝트가 자동으로 생성됩니다. `OnServerAddPlayer`를 재정의해 모든 경우의 프리팹을 직접 고르면 이 슬롯을 비워 두어도 됩니다.
 
 :::note
 Player Prefab을 이 필드에 할당하기 전에 NetworkIdentity 컴포넌트를 추가해야 합니다.
@@ -169,7 +171,7 @@ NetworkServer.Spawn(monster);
 :::note
 - 모든 스폰 프리팹에는 NetworkIdentity 컴포넌트가 필요합니다.
 - Player Prefab은 Registered Spawnable Prefabs 목록에 별도로 추가할 필요 없습니다.
-- 캐릭터 직업별 프리팹은 Player Prefab 대신 Registered Spawnable Prefabs에 하신 후 커스텀 메시지를 통해 스폰하는 방식을 권장합니다 (자세한 내용은 [커스텀 메시지](../../advanced/custom-message) 문서 참고).
+- 캐릭터 직업이나 성별에 따라 프리팹이 다르면 Player Prefab 대신 Registered Spawnable Prefabs에 등록하고 `OnServerAddPlayer`에서 골라 생성합니다. 로그인 정보로 캐릭터를 만드는 방법은 [인증과 중복 로그인](../../advanced/authentication#접속한-캐릭터-그리기), 접속한 뒤 고른 값으로 만드는 방법은 [커스텀 메시지](../../advanced/custom-message)를 참고하세요.
 :::
 
 ## 씬 관리하기
@@ -224,8 +226,10 @@ NetworkManager를 상속하여 커스텀 NetworkManager를 만들 때 다음 가
 | `OnStopServer` | 서버 중지 시 |
 | `OnStartClient` | 클라이언트 시작 시 |
 | `OnStopClient` | 클라이언트 중지 시 |
-| `OnServerConnect` | 클라이언트가 서버에 연결 시 |
-| `OnServerDisconnect` | 클라이언트가 서버에서 연결 해제 시 |
+| `OnServerAuthenticate` | 0.2.7 클라이언트가 인증을 요청할 때 ([인증과 중복 로그인](../../advanced/authentication)) |
+| `OnServerConnect` | 클라이언트가 인증을 마치고 월드에 들어왔을 때 |
+| `OnServerDisconnect` | 월드에 들어왔던 클라이언트의 연결이 끊겼을 때 |
+| `OnServerPlayerTakenOver` | 중복 로그인(`TakeOver`)이나 재접속으로 새 연결이 기존 플레이어를 이어받았을 때 |
 | `OnServerReady` | 클라이언트가 준비 완료 시 |
 | `OnServerAddPlayer` | 플레이어 추가 요청 시 |
 | `OnServerError` | 서버 에러 발생 시 |
@@ -279,6 +283,10 @@ public override void OnServerDisconnect(NetworkConnectionToClient conn)
     base.OnServerDisconnect(conn); // 플레이어 오브젝트 제거
 }
 ```
+
+:::note
+`OnServerConnect`와 `OnServerDisconnect`는 인증을 마치고 월드에 들어온 연결에만 불립니다. 인증 전에 끊기거나 거절된 연결에는 둘 다 불리지 않습니다. 계정을 구분할 때는 `conn.connectionId` 대신 게임이 확인한(`conn.identityVerified`가 `true`인) `conn.userIdentifier`를 쓰세요. 확인하지 않은 접속의 `userIdentifier`는 비어 있을 수 있습니다.
+:::
 
 #### OnServerReady
 
@@ -407,6 +415,9 @@ public override void OnClientSceneChanged()
     LoadingScreen.Instance.Hide();
 }
 ```
+
+- NetworkScene 인스턴스로 들어가거나 나올 때도 불립니다. 이때 `newSceneName`에는 씬 이름이 아니라 씬 경로(`Assets/.../Dungeon.unity`)가 들어옵니다.
+- `clientLoadAdditive`가 `true`인 인스턴스끼리 바로 옮길 때 두 인스턴스의 씬이 다르면 새 씬 로드와 이전 씬 언로드에 대해 각각 한 번씩, 모두 두 번 불립니다. 씬이 같으면 이전 씬을 언로드하지 않으므로 한 번 불립니다. 서버에 준비 완료(Ready)를 알리는 것은 새 씬을 불러온 뒤 한 번뿐입니다.
 
 #### OnClientError
 
@@ -540,7 +551,8 @@ public class GameNetworkManager : NetworkManager
 ```
 
 :::note
-1. 가상 함수 오버라이드 시 `base.함수명()`을 호출하여 기본 동작을 유지하세요.
+1. 가상 함수 오버라이드 시 `base.함수명()`을 호출하여 기본 동작을 유지하세요. 단, `OnServerAuthenticate`와 플레이어를 직접 만드는 `OnServerAddPlayer`에서는 호출하지 마세요. 기본 구현이 접속을 바로 수락하거나 기본 플레이어를 만듭니다.
 2. `OnServerDisconnect`에서 `base.OnServerDisconnect(conn)`을 호출하면 플레이어 오브젝트가 자동 제거됩니다.
 3. `NetworkManager.Instance`을 통해 싱글톤 인스턴스에 접근할 수 있습니다.
+4. 중복 로그인으로 기존 연결을 끊을 때(`Respawn`)도 `OnServerDisconnect`는 기존 플레이어가 남아 있는 상태로 불리므로, 위 예시처럼 여기서 저장하면 됩니다. 플레이어를 새 연결이 이어받는 경우(`TakeOver`, 재접속)에는 이전 연결의 `conn.identity`가 `null`입니다. 자세한 내용은 [인증과 중복 로그인](../../advanced/authentication#중복-로그인)을 참고하세요.
 :::

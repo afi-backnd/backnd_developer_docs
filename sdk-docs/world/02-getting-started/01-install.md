@@ -43,9 +43,13 @@ description: "SDK 설치"
 
    **Scope(s):**
    ```
-   com.backnd.world
+   com.backnd
    ```
    ![Scope 입력](/img/docs/guide/world/sdk/install/05.png)
+
+   :::note
+   월드 SDK는 0.2.7부터 IL Weaver를 `com.backnd.tools` 패키지에서 가져옵니다. Scope를 `com.backnd.world`로만 두면 `com.backnd.tools`를 찾지 못해 설치가 실패하므로 `com.backnd`를 입력합니다.
+   :::
 
 4. Save 버튼을 클릭하여 설정을 저장합니다.
    ![설정 저장](/img/docs/guide/world/sdk/install/06.png)
