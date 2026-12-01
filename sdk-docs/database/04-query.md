@@ -138,5 +138,5 @@ Debug.Log($"읽기 사용량: {DBClient.LastReadBandwidthMB} MiB, 쓰기 사용�
 - 마지막으로 끝난 요청 하나의 값입니다. 여러 요청을 동시에 보내면 어느 요청의 값인지 보장하지 않으므로, 확인할 요청을 `await`로 기다린 직후에 읽으세요.
 
 :::note
-`com.backnd.database` 0.0.19 이상에서 사용할 수 있습니다.
+`com.backnd.database` 1.0.1 이상에서 사용할 수 있습니다.
 :::

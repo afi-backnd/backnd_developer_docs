@@ -66,7 +66,7 @@ Debug.Log($"삽입 완료: {result.AffectedRows}행 영향");
 | `ReadBandwidthMB` | `double` | 이 요청이 사용한 읽기(Read) 사용량. 단위는 MiB이며, 서버 응답에 값이 없으면 `0` |
 | `WriteBandwidthMB` | `double` | 이 요청이 사용한 쓰기(Write) 사용량. 단위는 MiB이며, 서버 응답에 값이 없으면 `0` |
 
-`ReadBandwidthMB`, `WriteBandwidthMB`는 `com.backnd.database` 0.0.19 이상에서 사용할 수 있습니다. 자세한 내용은 [요청 사용량 확인](./04-query.md#요청-사용량-확인)을 참고하세요.
+`ReadBandwidthMB`, `WriteBandwidthMB`는 `com.backnd.database` 1.0.1 이상에서 사용할 수 있습니다. 자세한 내용은 [요청 사용량 확인](./04-query.md#요청-사용량-확인)을 참고하세요.
 
 ```csharp
 var result = await DBClient.From<Territory>().Insert(territory);

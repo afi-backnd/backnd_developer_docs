@@ -1,7 +1,7 @@
 ---
-title: Database-0.0.19
+title: Database-1.0.1
 date: 2026-12-01T10:00
-slug: database-0-0-19
+slug: database-1-0-1
 ---
 
 :::info 업데이트 요약
@@ -19,9 +19,9 @@ slug: database-0-0-19
 ## 설치 및 업데이트
 Unity 편집기에서 **Window → Package Manager**를 열고, 드롭다운 메뉴에서 **My Registries**를 선택합니다. 목록에서 **BACKND Database**를 선택한 뒤 **Update** 버튼(설치하지 않았다면 **Install** 버튼)을 클릭합니다.  
 처음 설치한다면 [시작하기](/sdk-docs/database/intro)의 Registry 설정부터 진행해 주세요.  
-`com.backnd.database` 0.0.19를 설치하면 `com.backnd.tools` 0.0.6이 함께 설치됩니다.
+`com.backnd.database` 1.0.1을 설치하면 `com.backnd.tools` 0.0.6이 함께 설치됩니다.
 
-## 0.0.19 Update
+## 1.0.1 Update
 **[Updates]**
 - 요청 사용량 확인 추가
 	 - `InsertResult`, `MutationResult`, `TransactionResult`에 `ReadBandwidthMB`, `WriteBandwidthMB`가 추가되었습니다. 해당 요청이 사용한 읽기(Read)·쓰기(Write) 사용량이며, 단위는 MiB입니다. 서버 응답에 값이 없으면 `0`입니다.
