@@ -56,12 +56,21 @@ backend deploy
    Two-step verification code (6 digits): ******
    ```
 
-6. 요청을 보내는 동안 ZIP을 보낸 양이 막대로 표시되고, 다 보낸 뒤 서버가 처리하는 동안에는 기다린 시간이 초 단위로 표시됩니다. 서버 처리에는 수십 초가 걸릴 수 있습니다. 터미널에서 실행할 때만 표시되며, 출력을 파일로 보내거나 빌드 서버에서 실행하면 표시되지 않습니다.  
+6. 요청을 보내는 동안 ZIP을 보낸 양이 막대로 표시되고, 다 보낸 뒤 서버가 처리하는 동안에는 기다린 시간이 초 단위로 표시됩니다. 서버 처리에는 수십 초가 걸릴 수 있습니다. 막대와 기다린 시간은 터미널에서 실행할 때만 표시되며, 출력을 파일로 보내거나 빌드 서버에서 실행하면 표시되지 않습니다.  
 
    ```text
    Uploading  [########################] 100%  30.9 MB / 30.9 MB
    Waiting for the uploader ... 4s
    ```
+
+   서버가 배포 패키지를 먼저 접수하고 보안 검사와 배포를 이어서 처리하면 아래 안내가 표시됩니다. `backend`는 결과가 나올 때까지 최대 15분 동안 처리 상태를 확인하며, 기다린 시간은 업로드가 끝난 시각부터 이어서 표시됩니다. 이 동작은 1.2.1부터 지원합니다.  
+
+   ```text
+   The uploader accepted the function package and is checking it (upload job <작업 ID>); waiting for the result.
+   Waiting for the uploader ... 42s
+   ```
+
+   기다리는 동안 Ctrl+C를 누르면 `backend`는 기다림을 멈추고 `CANCELLED`로 끝나지만, 서버의 배포는 계속 진행됩니다. 다시 배포하기 전에 뒤끝 콘솔에서 함수를 확인해 주세요.  
 
 결과에 `"ok": true`가 표시되면 배포가 완료된 것입니다.  
 뒤끝 콘솔의 뒤끝펑션 메뉴에서 배포한 함수를 확인할 수 있습니다.  
@@ -181,28 +190,30 @@ That code was just refused. Wait until the authenticator app shows the next code
 
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
-| `AUTH_REQUIRED` | 인증키가 등록되지 않았습니다. `Target:` 줄의 프로필을 확인하고 [인증 정보 등록](/sdk-docs/function/cli/setting)을 진행합니다. |
-| `CONSOLE_LOGIN_REQUIRED` | 콘솔에 로그인하지 않았거나 로그인이 만료되었습니다. `backend login`을 실행합니다. 빌드 전에 확인하므로 빌드하지 않고 끝납니다. [콘솔 로그인](/sdk-docs/function/cli/login) |
-| `CONSOLE_OTP_REQUIRED` | 코드 입력을 받을 수 없는 환경에서 `BACKEND_CONSOLE_OTP`가 설정되지 않았거나 서버가 코드를 받지 못했습니다. 터미널에서 입력하거나 `BACKEND_CONSOLE_OTP`에 현재 코드를 넣어 다시 실행합니다. |
-| `CONSOLE_OTP_INVALID` | 코드가 틀렸거나 만료됐거나 이미 사용되어 배포되지 않았습니다. `BACKEND_CONSOLE_OTP`의 값이 숫자 6자리가 아니어도 이 오류가 납니다. 인증 앱의 새 6자리 코드로 다시 실행합니다. |
-| `CONSOLE_OTP_NOT_ENABLED` | 로그인한 계정에 2단계 인증이 설정돼 있지 않습니다. 뒤끝 콘솔에서 해당 계정에 2단계 인증을 설정한 뒤 다시 실행합니다. |
-| `CONSOLE_OTP_LOCKED` | 잘못된 코드를 반복해서 보내 2단계 인증이 잠겼습니다. 최대 15분 기다린 뒤 새 코드로 다시 실행합니다. |
-| `CONSOLE_PROJECT_FORBIDDEN` | 로그인한 콘솔 계정이 이 프로젝트의 소유 계정이나 그 계정의 일반 관리자가 아니거나, 계정 또는 프로젝트가 정지되었습니다. 프로젝트를 만든 계정으로 다시 로그인(`backend login`)하거나, `Profile source`의 프로필이 맞는지 확인합니다. |
-| `FUNCTION_AUTH_KEY_INVALID` | 서버가 뒤끝펑션 인증키를 받아들이지 않았습니다. 뒤끝 콘솔에서 인증키를 다시 복사해 `backend config`로 등록합니다. |
-| `CONSOLE_UNAUTHORIZED` | 콘솔 로그인을 갱신한 뒤에도 서버가 받아들이지 않았습니다. `backend login`으로 다시 로그인합니다. 계속 같은 오류가 나면 아래 `CONSOLE_CLI_NOT_ALLOWED` 항목도 확인합니다. |
-| `CONSOLE_TOKEN_INVALID` | `BACKEND_CONSOLE_TOKEN`의 CLI 액세스 키가 비어 있거나, 형식이 틀렸거나, 만료·폐기되었습니다. 값에는 `Bearer ` 없이 키만 넣습니다. |
-| `CONSOLE_CLI_NOT_ALLOWED` | 이 계정은 CLI 사용이 허용되어 있지 않아 로그인을 갱신하지 못했습니다. 소유 계정에서 CLI 사용을 허용받은 뒤 다시 실행합니다. |
-| `CONSOLE_REFRESH_FAILED` | 콘솔 로그인을 갱신하지 못했습니다(네트워크 또는 서버 오류). 배포는 하지 않았습니다. 잠시 뒤 다시 실행하고, 계속 실패하면 `backend login`으로 다시 로그인합니다. |
-| `CONSOLE_SESSION_CHANGED` | 배포하는 동안 다른 창에서 `backend login`이나 `backend logout`을 실행했습니다. 다른 계정으로 보내지 않도록 멈췄습니다. 다시 실행합니다. |
-| `REMOTE_UNAVAILABLE` | 서버가 지금 콘솔 로그인을 확인하지 못했습니다. 자동으로 다시 보내지 않았습니다. 배포가 반영되었는지 확실하지 않으므로 뒤끝 콘솔에서 함수를 확인한 뒤 잠시 뒤 다시 실행합니다. |
-| `ARTIFACT_CHANGED` | 콘솔 로그인을 갱신하거나 2단계 인증 코드를 다시 입력하는 동안 배포 파일(ZIP)이 바뀌어 다시 보내지 않았습니다. 다시 실행합니다. |
+| `AUTH_REQUIRED` | 인증키가 등록되어 있지 않습니다. `Target:` 줄의 프로필을 확인하고 [인증 정보 등록](/sdk-docs/function/cli/setting)을 진행합니다. |
+| `CONSOLE_LOGIN_REQUIRED` | 콘솔에 로그인하지 않았거나 로그인이 만료된 경우입니다. `backend login`을 실행합니다. 로그인 상태는 빌드 전에 확인하므로 이때는 빌드도 진행되지 않습니다. [콘솔 로그인](/sdk-docs/function/cli/login) |
+| `CONSOLE_OTP_REQUIRED` | 코드를 입력할 수 없는 환경인데 `BACKEND_CONSOLE_OTP`가 설정되어 있지 않거나, 서버에 코드가 전달되지 않은 경우입니다. 터미널에서 입력하거나 `BACKEND_CONSOLE_OTP`에 현재 코드를 넣어 다시 실행합니다. |
+| `CONSOLE_OTP_INVALID` | 코드가 틀렸거나 만료되었거나 이미 사용된 경우입니다. 이때 함수는 배포되지 않습니다. `BACKEND_CONSOLE_OTP`의 값이 숫자 6자리가 아니어도 이 오류가 납니다. 인증 앱의 새 6자리 코드로 다시 실행합니다. |
+| `CONSOLE_OTP_NOT_ENABLED` | 로그인한 계정에 2단계 인증이 설정되어 있지 않습니다. 뒤끝 콘솔에서 해당 계정에 2단계 인증을 설정한 뒤 다시 실행합니다. |
+| `CONSOLE_OTP_LOCKED` | 잘못된 코드를 반복해서 보내 2단계 인증이 잠긴 경우입니다. 최대 15분 기다린 뒤 새 코드로 다시 실행합니다. |
+| `CONSOLE_PROJECT_FORBIDDEN` | 로그인한 콘솔 계정이 이 프로젝트의 소유 계정이나 그 계정의 일반 관리자가 아니거나, 계정 또는 프로젝트가 정지된 경우입니다. 프로젝트를 만든 계정으로 다시 로그인(`backend login`)하거나, `Profile source`의 프로필이 맞는지 확인합니다. |
+| `FUNCTION_AUTH_KEY_INVALID` | 서버가 뒤끝펑션 인증키를 거부한 경우입니다. 뒤끝 콘솔에서 인증키를 다시 복사해 `backend config`로 등록합니다. |
+| `CONSOLE_UNAUTHORIZED` | 콘솔 로그인을 갱신한 뒤에도 서버가 로그인을 받아들이지 않는 경우입니다. `backend login`으로 다시 로그인합니다. 계속 같은 오류가 나면 아래 `CONSOLE_CLI_NOT_ALLOWED` 항목도 확인합니다. |
+| `CONSOLE_TOKEN_INVALID` | `BACKEND_CONSOLE_TOKEN`의 CLI 액세스 키가 비어 있거나, 형식이 틀렸거나, 만료·폐기된 경우입니다. 값에는 `Bearer ` 없이 키만 넣습니다. |
+| `CONSOLE_CLI_NOT_ALLOWED` | 로그인한 계정에 CLI 사용이 허용되어 있지 않아 콘솔 로그인을 갱신할 수 없는 경우입니다. 소유 계정에서 CLI 사용을 허용받은 뒤 다시 실행합니다. |
+| `CONSOLE_REFRESH_FAILED` | 네트워크 또는 서버 오류로 콘솔 로그인을 갱신할 수 없는 경우입니다. 이때 함수는 배포되지 않습니다. 잠시 뒤 다시 실행하고, 계속 실패하면 `backend login`으로 다시 로그인합니다. |
+| `CONSOLE_SESSION_CHANGED` | 배포하는 동안 다른 창에서 `backend login`이나 `backend logout`을 실행한 경우입니다. 다른 계정으로 배포되지 않도록 `backend`가 배포를 멈춥니다. 다시 실행합니다. |
+| `REMOTE_UNAVAILABLE` | 서버가 일시적으로 콘솔 로그인을 확인할 수 없는 경우입니다. `backend`는 요청을 자동으로 다시 보내지 않습니다. 배포가 반영되었는지 확실하지 않으므로 뒤끝 콘솔에서 함수를 확인한 뒤 잠시 뒤 다시 실행합니다. |
+| `ARTIFACT_CHANGED` | 콘솔 로그인을 갱신하거나 2단계 인증 코드를 다시 입력하는 동안 배포 파일(ZIP)이 바뀐 경우입니다. `backend`는 바뀐 파일을 다시 보내지 않으므로 다시 실행합니다. |
 | `PROFILE_AMBIGUOUS` | ZIP 파일을 직접 올릴 때 사용할 프로필을 정할 수 없습니다. `--profile` 또는 `--project`를 지정합니다. |
 | `INVALID_ARGUMENT` | 함수 이름이 규칙(영문, 숫자, `_`, `-`로 최대 64자)에 맞지 않거나, 직접 올린 파일이 ZIP이 아니거나, ZIP의 최상위에 `BackendFunction.dll`이 없습니다. 메시지를 확인합니다. |
-| `FUNCTION_PACKAGE_REJECTED` | 서버의 보안 검사가 배포 패키지를 거부해 배포되지 않았습니다. 보안 검사가 허용하지 않는 코드를 함수에서 뺀 뒤 다시 빌드해 배포합니다. 원인을 알 수 없으면 뒤끝에 문의해 주세요. |
-| `PROJECT_NOT_FOUND` | 프로젝트 폴더 밖에서 ZIP 파일 없이 배포했습니다. 프로젝트 폴더로 이동하거나 `--project`로 지정합니다. |
+| `FUNCTION_PACKAGE_REJECTED` | 서버의 보안 검사에서 배포 패키지가 거부된 경우입니다. 이때 함수는 배포되지 않습니다. 1.2.1부터는 메시지 끝의 `Reasons (static scan):` 또는 `Reasons (AI review):` 뒤에 거부된 파일과 사유가 최대 5개까지 표시됩니다. 보안 검사가 허용하지 않는 코드를 함수에서 뺀 뒤 다시 빌드해 배포합니다. 원인을 알 수 없으면 뒤끝에 문의해 주세요. |
+| `FUNCTION_DEPLOY_FAILED` | 서버가 배포 패키지를 접수한 뒤 배포 작업이 실패한 경우입니다. 메시지 끝에 실패 사유가 표시됩니다. 뒤끝 콘솔에서 함수를 확인한 뒤 다시 배포합니다. 1.2.1부터 표시됩니다. |
+| `UPLOAD_JOB_NOT_FOUND` | 서버가 접수한 배포 작업의 결과를 조회할 수 없는 경우입니다. 배포가 반영되었을 수 있으므로 뒤끝 콘솔에서 함수를 확인한 뒤 다시 실행합니다. 1.2.1부터 표시됩니다. |
+| `PROJECT_NOT_FOUND` | 프로젝트 폴더 밖에서 ZIP 파일 없이 배포한 경우입니다. 프로젝트 폴더로 이동하거나 `--project`로 지정합니다. |
 | `CONFIRMATION_REQUIRED` | 확인 질문에 답할 수 없는 환경입니다. 자동화 스크립트에서는 `--yes`를 함께 입력합니다. |
-| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력해 취소되었습니다. |
-| `REMOTE_HTTP` | 서버가 요청을 거부했습니다. `error.details`의 응답 내용을 확인합니다. 인증키가 올바른지, 뒤끝펑션이 활성화되어 있는지 확인합니다. |
-| `REMOTE_TIMEOUT` | 응답 시간이 초과되었습니다. 서버에서는 배포가 완료되었을 수 있으므로, 다시 배포하기 전에 뒤끝 콘솔에서 함수를 확인합니다. |
-| `REMOTE_TRANSPORT` | 네트워크 연결에 실패했습니다. 인터넷 연결과 방화벽 설정을 확인합니다. |
-| `BUILD_FAILED` | 빌드에 실패했습니다. [빌드](/sdk-docs/function/cli/build#빌드에-실패한-경우) 문서를 참고해 주세요. |
+| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력해 취소한 경우입니다. 서버의 처리 결과를 기다리는 동안 Ctrl+C로 멈춘 경우에도 이 오류로 끝나며, 이때 서버의 배포는 계속 진행됩니다. 다시 배포하기 전에 뒤끝 콘솔에서 함수를 확인합니다. |
+| `REMOTE_HTTP` | 서버가 요청을 거부한 경우입니다. `error.details`의 응답 내용을 확인합니다. 인증키가 올바른지, 뒤끝펑션이 활성화되어 있는지 확인합니다. |
+| `REMOTE_TIMEOUT` | 서버의 응답 시간이 초과되었거나, 서버가 접수한 배포 작업이 15분 안에 끝나지 않은 경우입니다. 서버에서는 배포가 완료되었거나 계속 진행 중일 수 있으므로, 다시 배포하기 전에 뒤끝 콘솔에서 함수를 확인합니다. |
+| `REMOTE_TRANSPORT` | 네트워크에 연결할 수 없는 경우입니다. 인터넷 연결과 방화벽 설정을 확인합니다. |
+| `BUILD_FAILED` | 빌드에 실패한 경우입니다. [빌드](/sdk-docs/function/cli/build#빌드에-실패한-경우) 문서를 참고해 주세요. |

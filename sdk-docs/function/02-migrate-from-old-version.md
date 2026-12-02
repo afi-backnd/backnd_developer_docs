@@ -247,6 +247,6 @@ backend deploy
 | `AMBIGUOUS_PROJECT` | 폴더에 `.csproj` 파일이 여러 개 있습니다. `--project`로 옮길 `.csproj` 파일을 지정합니다. |
 | `MIGRATION_UNSAFE` | 자동으로 판단할 수 없는 빌드 설정이 `.csproj`에 남아 있습니다. 직접 추가한 빌드 후 실행 명령 등을 확인해 정리한 뒤 다시 실행합니다. |
 | `SDK_CHANGED` | `dll` 폴더의 DLL이 기록과 다릅니다. 직접 바꾼 DLL이 있는지 확인합니다. |
-| `PROJECT_CHANGED` | 옮기는 중에 파일이 바뀌었습니다. 편집기에서 저장 중인 파일이 없는지 확인한 뒤 다시 실행합니다. |
+| `PROJECT_CHANGED` | 옮기는 중에 파일이 바뀐 경우입니다. 편집기에서 저장 중인 파일이 없는지 확인한 뒤 다시 실행합니다. |
 | `MIGRATION_REQUIRED` | `BackendFunction.csproj`에 이전 디버거·ZIP 생성 설정이 남아 있어 빌드할 수 없습니다. `backend migrate`로 확인한 뒤 `--yes`로 적용합니다. |
-| `REQUEST_MISSING` | `backend debug`가 `requests/default.json`을 찾지 못했습니다. `backend migrate`를 실행하지 않았거나 파일을 옮기지 못한 경우입니다. 6번을 참고해 파일을 만듭니다. |
+| `REQUEST_MISSING` | `requests/default.json`이 없는 경우입니다. `backend migrate`를 실행하지 않았거나 파일이 옮겨지지 않았을 때 나타납니다. 6번을 참고해 파일을 만듭니다. |

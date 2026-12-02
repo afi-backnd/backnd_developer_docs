@@ -28,16 +28,16 @@ backend update
 
 ```text
 Checking https://developer.thebackend.io/sdk/BackendFunction/live/latest.json
-Installed  1.1.1
-Available  1.2.0   (source 31c31dc, SDK 166f4a9)
-Update BACKND CLI 1.1.1 -> 1.2.0 for win-x64 into C:\Users\<사용자 이름>\AppData\Local\AFI\Function? [y/N]:
-Downloading backend-1.2.0-win-x64.zip ...
+Installed  1.2.0
+Available  1.2.1   (source e882bb3, SDK 166f4a9)
+Update BACKND CLI 1.2.0 -> 1.2.1 for win-x64 into C:\Users\<사용자 이름>\AppData\Local\AFI\Function? [y/N]:
+Downloading backend-1.2.1-win-x64.zip ...
 Archive verified.
-Activated 1.2.0. Previous versions are kept under C:\Users\<사용자 이름>\AppData\Local\AFI\Function\versions.
+Activated 1.2.1. Previous versions are kept under C:\Users\<사용자 이름>\AppData\Local\AFI\Function\versions.
 ```
 
 Mac에서는 `win-x64` 대신 `osx-arm64`가, 설치 폴더는 `~/Library/Application Support/AFI/Function`이 표시됩니다.  
-이미 최신 버전이면 질문 없이 `Already up to date (1.2.0).`을 표시하고 아무것도 바꾸지 않습니다.  
+이미 최신 버전이면 질문 없이 `Already up to date (1.2.1).`을 표시하고 아무것도 바꾸지 않습니다.  
 
 - 새 버전을 별도 폴더에 설치한 뒤 전환하므로, 업데이트 중에 실패해도 기존 버전을 계속 사용할 수 있습니다.  
 - 내려받은 파일은 서명과 게시자 확인을 모두 통과해야 설치됩니다. 통과하지 못하면 아무것도 바꾸지 않습니다.  
@@ -83,10 +83,12 @@ backend update --project . --yes
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
 | `NOT_INSTALLED` | 설치 기록이 없습니다. [Windows](/sdk-docs/function/work-in-windows/install) / [Mac](/sdk-docs/function/work-in-ios/install) 문서의 설치 명령을 먼저 실행합니다. |
-| `POINTER_NOT_FOUND` | 서버에서 최신 버전 정보를 찾지 못했습니다. 잠시 뒤 다시 실행합니다. |
-| `NETWORK_ERROR` | 최신 버전 정보나 업데이트 파일을 내려받지 못했습니다. 인터넷 연결과 방화벽을 확인합니다. 회사 보안 프로그램이 HTTPS 통신을 검사하면 `backend`가 파일을 내려받지 못할 수 있으니 보안 담당자에게 문의해 주세요. |
-| `INTEGRITY_ERROR`, `SIGNATURE_INVALID` | 내려받은 파일의 서명이나 내용이 맞지 않아 업데이트하지 않았습니다. 잠시 뒤 다시 실행하고, 계속되면 뒤끝에 문의해 주세요. |
-| `PLATFORM_SIGNATURE_INVALID` | 새 버전의 게시자 서명을 확인하지 못했습니다. 오랫동안 업데이트하지 않은 `backend`에서 게시자 서명이 바뀐 경우에도 나타납니다. 설치 명령을 다시 실행해 설치합니다. |
+| `POINTER_NOT_FOUND` | 서버에서 최신 버전 정보를 찾을 수 없는 경우입니다. 잠시 뒤 다시 실행합니다. |
+| `NETWORK_ERROR` | 최신 버전 정보나 업데이트 파일을 내려받을 수 없는 경우입니다. 인터넷 연결과 방화벽을 확인합니다. 회사 보안 프로그램이 HTTPS 통신을 검사하면 `backend`가 파일을 내려받지 못할 수 있으니 보안 담당자에게 문의해 주세요. |
+| `INTEGRITY_ERROR`, `SIGNATURE_INVALID` | 내려받은 파일의 서명이나 내용이 올바르지 않은 경우입니다. 잠시 뒤 다시 실행하고, 계속되면 뒤끝에 문의해 주세요. |
+| `PLATFORM_SIGNATURE_INVALID` | 새 버전의 게시자 서명을 확인할 수 없는 경우입니다. 오랫동안 업데이트하지 않은 `backend`는 그사이 게시자 서명이 바뀌어 이 오류가 날 수 있습니다. 설치 명령을 다시 실행해 설치합니다. |
+| `UNSAFE_INSTALL_ROOT` | 설치 폴더나 그 위의 폴더를 현재 사용자·SYSTEM·Administrators 외의 계정이나 프로그램도 바꿀 수 있는 경우입니다. Windows에서 메시지의 `principal` 값이 `S-1-15-`로 시작하면 대부분 AI 코딩 도구처럼 Microsoft Store 형식으로 설치된 앱이 연 터미널에서 1.2.0 이하 버전의 `backend update`를 실행한 경우입니다. 폴더 권한은 고치지 말고 시작 메뉴에서 연 PowerShell에서 설치 명령을 다시 실행합니다. 1.2.1부터는 그런 터미널에서도 이 오류 없이 업데이트됩니다. 시작 메뉴에서 연 PowerShell에서도 같은 값으로 멈추면 폴더 권한을 바꾸지 말고 표시된 메시지를 첨부해 뒤끝에 문의해 주세요. 다른 계정이 표시되면 [설치 폴더 권한 때문에 멈춘 경우](/sdk-docs/function/work-in-windows/install#설치-폴더-권한-때문에-멈춘-경우)대로 사용자 폴더 아래에 새로 설치하고 인증 정보(`profiles`)를 옮깁니다. Mac에서는 메시지에 표시된 폴더가 현재 사용자 소유(그 위의 폴더는 root 소유도 가능)이고 그룹과 다른 사용자의 쓰기 권한이 없어야 합니다. |
+| `INSTALL_ROOT_VIRTUALIZED` | Windows에서 Microsoft Store 형식으로 설치된 앱이 연 터미널에서 실행했는데, 설치 폴더가 그 앱 전용 저장소에 있거나 Windows가 새 폴더를 그 앱 전용 저장소에 만드는 경우입니다. 그대로 진행하면 그 앱 밖의 프로그램에서는 `backend`를 찾을 수 없으므로 `backend`는 아무것도 바꾸지 않고 멈춥니다. 시작 메뉴에서 연 PowerShell에서 다시 실행합니다. 1.2.1부터 표시됩니다. |
 | `TRUST_ROOT_CHANGED`, `RECEIPT_UNSUPPORTED` | 설치된 `backend`가 가진 서명 확인 키로는 새 버전의 서명을 확인할 수 없습니다. 뒤끝이 서명 키 변경을 공지했거나 예전 시험용 설치 기록이 남아 있는 경우에만 나타납니다. 아래 명령으로 설치 기록(`receipt.json`)과 `bin` 폴더만 삭제하고 설치 명령을 다시 실행합니다. 인증 정보(`profiles`)와 프로젝트는 유지됩니다. |
 
 `TRUST_ROOT_CHANGED`, `RECEIPT_UNSUPPORTED`일 때 삭제하는 명령입니다. 기본 설치 폴더 기준입니다.  
@@ -113,7 +115,7 @@ rm -r "$HOME/Library/Application Support/AFI/Function/bin"
 
 | 원인 오류 코드 | 원인과 해결 방법 |
 |---|---|
-| `PROJECT_MODIFIED` | `dll` 폴더의 DLL이 기록된 버전과 다릅니다. 직접 바꾼 DLL은 덮어쓰지 않습니다. 직접 바꾼 이유를 확인한 뒤, 원래 DLL로 되돌리고 다시 실행합니다. |
+| `PROJECT_MODIFIED` | `dll` 폴더의 DLL이 기록된 버전과 다릅니다. `backend`는 직접 바꾼 DLL을 덮어쓰지 않습니다. 직접 바꾼 이유를 확인한 뒤, 원래 DLL로 되돌리고 다시 실행합니다. |
 | `SDK_DEPENDENCY_CONFLICT` | 프로젝트의 `System.Text.Json` 참조 설정을 자동으로 맞출 수 없습니다. `BackendFunction.csproj`에서 `System.Text.Json` 패키지 참조를 조건 없이 9.x 버전 숫자로 직접 지정하고, `CopyLocalLockFileAssemblies`를 `true`로 설정한 뒤 다시 실행합니다. 프로젝트 폴더 위쪽에 `Directory.Packages.props`가 있거나, 패키지 버전을 중앙에서 관리하거나 `Import`를 포함한 `Directory.Build.props`·`Directory.Build.targets`가 있어도 같은 오류가 납니다. 이 경우 해당 파일의 설정을 정리한 뒤 다시 실행합니다. |
-| `PROJECT_RECOVERY_REQUIRED` | 이전 업데이트가 중간에 멈췄습니다. `.backend/sdk-update-pending.json`에 적힌 백업 파일을 원래 위치로 복원하고 이 파일을 삭제한 뒤 다시 실행합니다. |
+| `PROJECT_RECOVERY_REQUIRED` | 이전 업데이트가 중간에 멈춘 경우입니다. `.backend/sdk-update-pending.json`에 적힌 백업 파일을 원래 위치로 복원하고 이 파일을 삭제한 뒤 다시 실행합니다. |
 | `PROJECT_NOT_FOUND` | 지정한 폴더에 `backend-function.json`이 없습니다. 1.0.2 이하 버전 프로젝트라면 [기존 버전에서 옮기기](/sdk-docs/function/migrate-from-old-version)를 먼저 진행합니다. |

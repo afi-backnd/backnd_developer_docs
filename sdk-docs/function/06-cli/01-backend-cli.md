@@ -129,12 +129,12 @@ Deploy function 'MyFunction' with profile 'dev'? [y/N]:
 
 | 종료 코드 | 의미 |
 |---|---|
-| 0 | 성공했습니다. |
-| 1 | 실패했습니다. |
-| 2 | 명령, 옵션 또는 입력 값이 잘못되었습니다(`USAGE`, `INVALID_ARGUMENT`). 사용할 프로필을 정할 수 없거나(`PROFILE_AMBIGUOUS`), 요청 파일에 인증 정보가 들어 있거나(`REQUEST_CONTAINS_CREDENTIAL`), 캐릭터를 지정하지 않았거나 찾을 수 없는 경우(`CHARACTER_SELECTION_REQUIRED`, `CHARACTER_NOT_FOUND`)도 해당합니다. |
-| 3 | 확인이나 인증 정보가 필요합니다(`CONFIRMATION_REQUIRED`, `AUTH_REQUIRED`, `AUTH_INVALID`). 테스트 계정 로그인에 문제가 있는 경우(`AUTH_LOGIN_FAILED`, `AUTH_SESSION_EXPIRED`, `AUTH_NO_CHARACTER`, `AUTH_DEVICE_BLOCKED`)와 콘솔 로그인·배포 권한에 문제가 있는 경우(`CONSOLE_LOGIN_REQUIRED`, `CONSOLE_LOGIN_FAILED`, `CONSOLE_UNAUTHORIZED`, `CONSOLE_TOKEN_INVALID`, `CONSOLE_CLI_NOT_ALLOWED`, `CONSOLE_PROJECT_FORBIDDEN`, `FUNCTION_AUTH_KEY_INVALID`)도 해당합니다. |
-| 4 | 파일 무결성이나 서명 확인에 실패했습니다(`INTEGRITY_ERROR`, `SIGNATURE_INVALID`, `UNTRUSTED_SOURCE`, `TRUST_ROOT_CHANGED`, `PLATFORM_SIGNATURE_INVALID`). |
-| 130 | 사용자가 취소했습니다(`CANCELLED`). Ctrl+C로 중단했거나 확인 질문에 `y`(또는 `yes`) 외의 값을 입력한 경우입니다. |
+| 0 | 명령이 성공한 경우입니다. |
+| 1 | 아래 코드에 해당하지 않는 오류로 명령이 실패한 경우입니다. |
+| 2 | 명령, 옵션 또는 입력 값이 잘못된 경우입니다(`USAGE`, `INVALID_ARGUMENT`). 사용할 프로필을 정할 수 없거나(`PROFILE_AMBIGUOUS`), 요청 파일에 인증 정보가 들어 있거나(`REQUEST_CONTAINS_CREDENTIAL`), 캐릭터를 지정하지 않았거나 찾을 수 없는 경우(`CHARACTER_SELECTION_REQUIRED`, `CHARACTER_NOT_FOUND`)도 해당합니다. |
+| 3 | 확인이나 인증 정보가 필요한 경우입니다(`CONFIRMATION_REQUIRED`, `AUTH_REQUIRED`, `AUTH_INVALID`). 테스트 계정 로그인에 문제가 있는 경우(`AUTH_LOGIN_FAILED`, `AUTH_SESSION_EXPIRED`, `AUTH_NO_CHARACTER`, `AUTH_DEVICE_BLOCKED`)와 콘솔 로그인·배포 권한에 문제가 있는 경우(`CONSOLE_LOGIN_REQUIRED`, `CONSOLE_LOGIN_FAILED`, `CONSOLE_UNAUTHORIZED`, `CONSOLE_TOKEN_INVALID`, `CONSOLE_CLI_NOT_ALLOWED`, `CONSOLE_PROJECT_FORBIDDEN`, `FUNCTION_AUTH_KEY_INVALID`)도 해당합니다. |
+| 4 | 파일 무결성이나 서명 확인에 실패한 경우입니다(`INTEGRITY_ERROR`, `SIGNATURE_INVALID`, `UNTRUSTED_SOURCE`, `TRUST_ROOT_CHANGED`, `PLATFORM_SIGNATURE_INVALID`). |
+| 130 | 사용자가 취소한 경우입니다(`CANCELLED`). Ctrl+C로 중단했거나 확인 질문에 `y`(또는 `yes`) 외의 값을 입력하면 이 코드로 끝납니다. |
 
 ## 1.0.2 이하 버전 명령과의 차이
 

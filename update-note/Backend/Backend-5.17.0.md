@@ -27,7 +27,7 @@ slug: backend-5-17-0
 **[Updates]**
 - 페더레이션 계정 간 로그인 전환 기능을 추가했습니다. [[페더레이션 전환 문서]](/sdk-docs/backend/base/user/federation/migrate-to-federation)  
 - 멀티 캐릭터의 계정 전환에서 ChangeCustomToFederation 함수가 사용 중단(Deprecated)되었습니다.  
-  - 기존 기능을 포함한 ChangeToFederation 함수를 추가했습니다. [[멀티 캐릭터 문서]](/sdk-docs/backend/base/user/multi-character/account/change-federation-to-federation)  
+  - 기존 기능을 포함한 ChangeToFederation 함수를 추가했습니다.  
 - 유저 정보 조회 API의 V2버전을 추가했습니다.  
   - 해당 유저가 속한 Group 이름이 리턴값에 포함되어 있습니다.  
   - GetUserInfoV2  

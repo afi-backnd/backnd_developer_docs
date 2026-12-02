@@ -91,16 +91,16 @@ backend delete MyFunction --dry-run
 
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
-| `AUTH_REQUIRED` | 인증키가 등록되지 않았습니다. `Target:` 줄의 프로필을 확인하고 [인증 정보 등록](/sdk-docs/function/cli/setting)을 진행합니다. |
-| `CONSOLE_LOGIN_REQUIRED` | 콘솔에 로그인하지 않았거나 로그인이 만료되었습니다. `backend login`을 실행합니다. [콘솔 로그인](/sdk-docs/function/cli/login) |
-| `CONSOLE_OTP_REQUIRED` | 코드 입력을 받을 수 없는 환경에서 `BACKEND_CONSOLE_OTP`가 설정되지 않았거나 서버가 코드를 받지 못했습니다. 터미널에서 입력하거나 `BACKEND_CONSOLE_OTP`에 현재 코드를 넣어 다시 실행합니다. |
-| `CONSOLE_OTP_INVALID` | 코드가 틀렸거나 만료됐거나 이미 사용되어 함수가 삭제되지 않았습니다. `BACKEND_CONSOLE_OTP`의 값이 숫자 6자리가 아니어도 이 오류가 납니다. 인증 앱의 새 6자리 코드로 다시 실행합니다. |
-| `CONSOLE_OTP_NOT_ENABLED` | 로그인한 계정에 2단계 인증이 설정돼 있지 않습니다. 뒤끝 콘솔에서 해당 계정에 2단계 인증을 설정한 뒤 다시 실행합니다. |
-| `CONSOLE_OTP_LOCKED` | 잘못된 코드를 반복해서 보내 2단계 인증이 잠겼습니다. 최대 15분 기다린 뒤 새 코드로 다시 실행합니다. |
+| `AUTH_REQUIRED` | 인증키가 등록되어 있지 않습니다. `Target:` 줄의 프로필을 확인하고 [인증 정보 등록](/sdk-docs/function/cli/setting)을 진행합니다. |
+| `CONSOLE_LOGIN_REQUIRED` | 콘솔에 로그인하지 않았거나 로그인이 만료된 경우입니다. `backend login`을 실행합니다. [콘솔 로그인](/sdk-docs/function/cli/login) |
+| `CONSOLE_OTP_REQUIRED` | 코드를 입력할 수 없는 환경인데 `BACKEND_CONSOLE_OTP`가 설정되어 있지 않거나, 서버에 코드가 전달되지 않은 경우입니다. 터미널에서 입력하거나 `BACKEND_CONSOLE_OTP`에 현재 코드를 넣어 다시 실행합니다. |
+| `CONSOLE_OTP_INVALID` | 코드가 틀렸거나 만료되었거나 이미 사용된 경우입니다. 이때 함수는 삭제되지 않습니다. `BACKEND_CONSOLE_OTP`의 값이 숫자 6자리가 아니어도 이 오류가 납니다. 인증 앱의 새 6자리 코드로 다시 실행합니다. |
+| `CONSOLE_OTP_NOT_ENABLED` | 로그인한 계정에 2단계 인증이 설정되어 있지 않습니다. 뒤끝 콘솔에서 해당 계정에 2단계 인증을 설정한 뒤 다시 실행합니다. |
+| `CONSOLE_OTP_LOCKED` | 잘못된 코드를 반복해서 보내 2단계 인증이 잠긴 경우입니다. 최대 15분 기다린 뒤 새 코드로 다시 실행합니다. |
 | `CONSOLE_PROJECT_FORBIDDEN`, `FUNCTION_AUTH_KEY_INVALID`, `CONSOLE_UNAUTHORIZED`, `CONSOLE_TOKEN_INVALID`, `CONSOLE_CLI_NOT_ALLOWED`, `CONSOLE_REFRESH_FAILED`, `CONSOLE_SESSION_CHANGED`, `REMOTE_UNAVAILABLE` | 원인과 해결 방법은 [배포에 실패한 경우](/sdk-docs/function/cli/deploy#배포에-실패한-경우)와 같습니다. |
-| `PROJECT_NOT_FOUND` | 프로젝트 폴더 밖에서 함수 이름 없이 실행했습니다. 함수 이름을 입력하거나, 프로젝트 폴더로 이동하거나, `--project`로 프로젝트를 지정합니다. |
+| `PROJECT_NOT_FOUND` | 프로젝트 폴더 밖에서 함수 이름 없이 실행한 경우입니다. 함수 이름을 입력하거나, 프로젝트 폴더로 이동하거나, `--project`로 프로젝트를 지정합니다. |
 | `CONFIRMATION_REQUIRED` | 확인 질문에 답할 수 없는 환경입니다. 자동화 스크립트에서는 `--yes`를 함께 입력합니다. |
-| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력해 취소되었습니다. |
-| `REMOTE_HTTP` | 서버가 요청을 거부했습니다. `error.details`의 응답 내용에서 함수 이름과 인증키를 확인합니다. |
-| `REMOTE_TIMEOUT` | 응답 시간이 초과되었습니다. 서버에서는 삭제가 완료되었을 수 있으므로, 다시 삭제하기 전에 뒤끝 콘솔에서 함수를 확인합니다. |
-| `REMOTE_TRANSPORT` | 네트워크 연결에 실패했습니다. 인터넷 연결과 방화벽 설정을 확인합니다. 삭제가 완료되었는지 알 수 없으므로 뒤끝 콘솔에서 함수를 확인합니다. |
+| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력해 취소한 경우입니다. |
+| `REMOTE_HTTP` | 서버가 요청을 거부한 경우입니다. `error.details`의 응답 내용에서 함수 이름과 인증키를 확인합니다. |
+| `REMOTE_TIMEOUT` | 서버의 응답 시간이 초과된 경우입니다. 서버에서는 삭제가 완료되었을 수 있으므로, 다시 삭제하기 전에 뒤끝 콘솔에서 함수를 확인합니다. |
+| `REMOTE_TRANSPORT` | 네트워크에 연결할 수 없는 경우입니다. 인터넷 연결과 방화벽 설정을 확인합니다. 삭제가 완료되었는지 알 수 없으므로 뒤끝 콘솔에서 함수를 확인합니다. |

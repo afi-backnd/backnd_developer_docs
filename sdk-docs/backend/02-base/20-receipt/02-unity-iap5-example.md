@@ -176,9 +176,9 @@ private void ValidateWithReceipt(PendingOrder pendingOrder, string receipt, Shop
         }
         else if (errorCode == "UsedReceipt")
         {
-            // 이미 검증된 영수증 → details의 아이템 정보로 미지급 상품 재지급 가능
-            var returnValue = bro.GetReturnValuetoJSON();
-            var receiptDetails = returnValue["errorData"]["receiptInfo"]["details"];
+            // 이미 검증된 영수증 → errorData의 details 아이템 정보로 미지급 상품 재지급 가능
+            // UsedReceipt는 에러 응답이므로 errorData는 GetErrorData()로 읽습니다.
+            var receiptDetails = bro.GetErrorData()["receiptInfo"]["details"];
             Debug.Log($"[UnityPurchasingBackend] UsedReceipt details: {receiptDetails}");
 
             // TODO: receiptDetails에서 게임 아이템 정보를 확인하여 상품 재지급

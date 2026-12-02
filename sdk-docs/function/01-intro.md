@@ -64,7 +64,7 @@ curl -fsSL https://developer.thebackend.io/sdk/BackendFunction/live/install.sh |
 
 ### 설치 확인하기
 
-설치가 끝나면 **새 PowerShell 창**(Mac은 **새 터미널 창**)을 열고 아래 명령을 실행합니다. `backend 1.2.0`처럼 버전이 표시되면 설치된 것입니다.
+설치가 끝나면 **새 PowerShell 창**(Mac은 **새 터미널 창**)을 열고 아래 명령을 실행합니다. `backend 1.2.1`처럼 버전이 표시되면 설치된 것입니다.
 
 ```shell
 backend --version

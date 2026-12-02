@@ -27,7 +27,7 @@ Mac에서는 Visual Studio를 지원하지 않습니다.
 
 ## 1. 설치하기
 
-**터미널**을 열고 아래 명령을 실행합니다. `sudo`나 관리자 계정은 사용하지 않습니다. 관리자(root)로 실행하면 설치를 거부합니다.  
+**터미널**을 열고 아래 명령을 실행합니다. `sudo`나 관리자 계정은 사용하지 않습니다. 관리자(root)로 실행하면 설치 스크립트가 설치를 거부합니다.  
 
 ```bash
 curl -fsSL https://developer.thebackend.io/sdk/BackendFunction/live/install.sh | bash
@@ -43,7 +43,7 @@ curl -fsSL https://developer.thebackend.io/sdk/BackendFunction/live/install.sh |
 설치가 끝나면 아래와 같은 메시지가 표시됩니다. 버전과 사용자 폴더 경로는 환경에 따라 다릅니다.  
 
 ```text
-Latest release in this channel: 1.2.0
+Latest release in this channel: 1.2.1
 backend is installed in /Users/<사용자 이름>/Library/Application Support/AFI/Function and available as /Users/<사용자 이름>/.local/bin/backend
 ```
 
@@ -59,7 +59,7 @@ backend --version
 아래와 같이 버전이 표시되면 설치가 완료된 것입니다.  
 
 ```text
-backend 1.2.0
+backend 1.2.1
 ```
 
 방금 설치한 `backend`가 실행되는지도 확인합니다. 아래 명령의 결과가 `/Users/<사용자 이름>/.local/bin/backend` 경로여야 합니다.  

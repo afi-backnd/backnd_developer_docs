@@ -217,10 +217,10 @@ catch (DatabaseException e)
 
 | `FailureKind` | 의미 |
 | --- | --- |
-| `Permission` | 테이블 권한으로 거부되었습니다. 내 PC(사용자 모드)에서 쓰기를 막은 테이블에 쓴 경우입니다. |
+| `Permission` | 테이블 권한 때문에 요청이 거부된 경우입니다. 내 PC(사용자 모드)에서 쓰기를 막은 테이블에 쓰면 이 값이 됩니다. |
 | `Validation` | 쿼리나 값이 올바르지 않습니다. 모델과 콘솔의 테이블 정의가 같은지, `Where` 식이 지원되는지 확인합니다. |
-| `Authentication` | 사용자를 확인하지 못했습니다. `Backend.Initialize`를 먼저 호출했는지, 로그인한 사용자로 실행했는지 확인합니다. |
-| `Conflict` | 다른 데이터와 충돌했습니다. |
+| `Authentication` | 요청한 사용자를 확인할 수 없는 경우입니다. `Backend.Initialize`를 먼저 호출했는지, 로그인한 사용자로 실행했는지 확인합니다. |
+| `Conflict` | 다른 데이터와 충돌한 경우입니다. |
 | `RateLimit` | 요청이 너무 많습니다. |
 | `UnknownWriteOutcome` | 쓰기 요청이 서버에 도착했는지 알 수 없습니다. 실제로 반영됐을 수 있으므로, 다시 쓰기 전에 데이터를 읽어 확인합니다. |
 

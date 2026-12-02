@@ -134,8 +134,8 @@ backend deploy MyFunction .backend/publish.zip --non-interactive --yes
 
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
-| `CONSOLE_LOGIN_TIMEOUT` | 5분 안에 브라우저 로그인을 마치지 않았습니다. `backend login`을 다시 실행합니다. |
-| `CONSOLE_LOGIN_FAILED` | 콘솔이 로그인을 완료하지 못했습니다. `backend login`을 다시 실행합니다. |
+| `CONSOLE_LOGIN_TIMEOUT` | 5분 안에 브라우저 로그인을 마치지 않은 경우입니다. `backend login`을 다시 실행합니다. |
+| `CONSOLE_LOGIN_FAILED` | 콘솔 로그인이 완료되지 않은 경우입니다. `backend login`을 다시 실행합니다. |
 | `CONSOLE_CLI_NOT_ALLOWED` | 이 계정은 CLI 사용이 허용되어 있지 않습니다. 일반 관리자 계정이라면 소유 계정에서 CLI 사용을 허용받아야 합니다. |
-| `USAGE` | `--non-interactive`와 `--no-browser`를 함께 사용했습니다. `--no-browser`는 코드를 입력해야 하므로 터미널에서 실행하거나, 자동화 환경에서는 `BACKEND_CONSOLE_TOKEN`을 사용합니다. |
+| `USAGE` | `--non-interactive`와 `--no-browser`를 함께 사용한 경우입니다. `--no-browser`는 코드를 입력해야 하므로 터미널에서 실행하거나, 자동화 환경에서는 `BACKEND_CONSOLE_TOKEN`을 사용합니다. |
 | `BUSY` | 다른 `backend` 명령이 로그인 정보를 갱신하고 있습니다. 잠시 뒤 다시 실행합니다. |

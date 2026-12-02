@@ -17,12 +17,12 @@ public BackendReturnObject **ClaimGuildMaster**();
 :::danger 사용 전 확인
 * 이 기능은 **뒤끝 콘솔 > 뒤끝베이스 > 길드 관리 > 설정**에서 **길드 마스터 자동 교체 기준 일수**(1~365일)를 설정한 프로젝트에서만 동작합니다. 설정하지 않은 프로젝트에서 호출하면 statusCode 412가 반환됩니다.
 * 기준 일수를 설정하지 않은 프로젝트에서는 길드 조회 응답에 `masterLastLogin`, `inactivedMaster` 키가 포함되지 않습니다.
-* 길드 마스터가 직접 위임 대상을 지정하는 [NominateMasterV3](./02-grant-master-role.md)와는 별개의 기능이며, 두 기능은 함께 사용할 수 있습니다.
+* 길드 마스터가 직접 위임 대상을 지정하는 [NominateMasterV3](/sdk-docs/backend/base/guild/guild-master/grant-master-role)와는 별개의 기능이며, 두 기능은 함께 사용할 수 있습니다.
 :::
 
 ## 호출 조건
 
-호출 전 [GetMyGuildInfoV4](../02-search/02-get-my-guild.md)로 현재 길드 마스터가 비활성 상태인지 먼저 확인할 수 있습니다.
+호출 전 [GetMyGuildInfoV4](/sdk-docs/backend/base/guild/search/get-my-guild)로 현재 길드 마스터가 비활성 상태인지 먼저 확인할 수 있습니다.
 
 | 조건 | 확인 방법 |
 | --- | --- |

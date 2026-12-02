@@ -441,16 +441,16 @@ backend deploy MyFunction .backend/publish.zip --non-interactive --yes
 
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
-| `INVALID_ARGUMENT` | 터미널이 아닌 곳에서 `--stdin` 없이 실행했거나, 입력한 값이 규칙에 맞지 않습니다. 메시지를 확인해 주세요. |
+| `INVALID_ARGUMENT` | 터미널이 아닌 곳에서 `--stdin` 없이 실행했거나, 입력한 값이 규칙에 맞지 않는 경우입니다. 메시지를 확인해 주세요. |
 | `CONFIRMATION_REQUIRED` | 확인 질문에 답할 수 없는 환경입니다. 내용을 확인한 뒤 `--yes`를 함께 입력합니다. |
-| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력했거나 Ctrl+C로 취소했습니다. 아무것도 저장하지 않았습니다. |
+| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력했거나 Ctrl+C로 취소한 경우입니다. 이때는 아무것도 저장되지 않습니다. |
 | `AUTH_REQUIRED` | 저장할 값이 없거나, 프로필 또는 로그인 정보가 없습니다. 프로필은 인증키가 있거나 클라이언트 앱 ID, 시그니처 키, 패키지 이름이 세 가지 모두 있어야 저장할 수 있습니다. `backend config`를 실행합니다. |
-| `AUTH_LOGIN_FAILED` | 테스트 계정 로그인에 실패했습니다. 클라이언트 앱 ID, 시그니처 키, 패키지 이름, 테스트 계정 ID와 비밀번호가 맞는지 확인합니다. 대화형으로 실행했다면 나머지 값만 저장할지(`Save the other values without a test-user session? [Y/n]`) 묻습니다. |
+| `AUTH_LOGIN_FAILED` | 테스트 계정 로그인에 실패한 경우입니다. 클라이언트 앱 ID, 시그니처 키, 패키지 이름, 테스트 계정 ID와 비밀번호가 맞는지 확인합니다. 대화형으로 실행했다면 `backend`가 나머지 값만 저장할지(`Save the other values without a test-user session? [Y/n]`) 묻습니다. |
 | `AUTH_NO_CHARACTER` | 계정에 캐릭터가 없습니다. 위 [캐릭터가 여러 개인 프로젝트](#캐릭터가-여러-개인-프로젝트)를 참고해 캐릭터를 만든 뒤 다시 실행합니다. |
-| `AUTH_SESSION_EXPIRED` | 로그인 정보가 만료되었거나 다른 곳의 로그인으로 끝났습니다. `backend config`를 다시 실행해 로그인합니다. |
-| `AUTH_DEVICE_BLOCKED` | 서버가 이 PC의 로그인 갱신을 거부했습니다. 뒤끝 콘솔에서 차단 여부를 확인합니다. |
-| `CHARACTER_SELECTION_REQUIRED`, `CHARACTER_NOT_FOUND` | 자동화 입력에서 캐릭터를 지정하지 않았거나, 지정한 캐릭터가 계정에 없습니다. `error.details`의 목록을 확인합니다. |
-| `PROFILE_CHANGED` | 입력하는 동안 다른 `backend` 명령이 같은 프로필을 바꿨습니다. `backend config`를 다시 실행합니다. |
+| `AUTH_SESSION_EXPIRED` | 로그인 정보가 만료되었거나, 다른 곳에서 같은 계정으로 로그인해 기존 로그인이 끝난 경우입니다. `backend config`를 다시 실행해 로그인합니다. |
+| `AUTH_DEVICE_BLOCKED` | 서버가 이 PC의 로그인 갱신을 거부한 경우입니다. 뒤끝 콘솔에서 차단 여부를 확인합니다. |
+| `CHARACTER_SELECTION_REQUIRED`, `CHARACTER_NOT_FOUND` | 자동화 입력에서 캐릭터를 지정하지 않았거나, 지정한 캐릭터가 계정에 없는 경우입니다. `error.details`의 목록을 확인합니다. |
+| `PROFILE_CHANGED` | 입력하는 동안 다른 `backend` 명령이 같은 프로필을 바꾼 경우입니다. `backend config`를 다시 실행합니다. |
 | `BUSY` | 다른 `backend` 명령이 인증 정보를 사용하고 있습니다. 잠시 뒤 다시 실행합니다. |
 | `AUTH_INVALID` | 저장된 프로필을 현재 사용자 계정으로 복호화할 수 없습니다. 메시지대로 `backend config --reset`으로 다시 등록합니다. Mac에서 로그인 키체인이 잠겨 있거나 키체인이 접근을 거부한 경우에도 이 오류가 나며, 이때는 키체인 잠금을 풀고(`security unlock-keychain`) 다시 실행합니다. |
 | `CONFIG_ERROR` | 저장된 프로필 파일의 형식이 올바르지 않습니다. `backend config --reset`으로 다시 등록합니다. |

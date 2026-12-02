@@ -39,13 +39,13 @@ irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1 | iex
 설치가 끝나면 아래와 같은 메시지가 표시됩니다. 버전과 사용자 폴더 경로는 환경에 따라 다릅니다.  
 
 ```text
-Latest release in this channel: 1.2.0
-BACKND Function CLI 1.2.0 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
+Latest release in this channel: 1.2.1
+BACKND Function CLI 1.2.1 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
 Added C:\Users\<사용자 이름>\AppData\Local\AFI\Function\bin to the user PATH.
 Open a new terminal, then run: backend --version
 ```
 
-이미 설치되어 있다면 `BACKND Function CLI 1.2.0 is already installed in ...`이 표시됩니다. 같은 명령을 다시 실행해도 안전하며, 사용자 PATH에서 설치 폴더가 빠져 있었다면 다시 추가합니다.  
+이미 설치되어 있다면 `BACKND Function CLI 1.2.1 is already installed in ...`이 표시됩니다. 같은 명령을 다시 실행해도 안전하며, 사용자 PATH에서 설치 폴더가 빠져 있었다면 다시 추가합니다.  
 
 ## 2. 설치 확인하기
 
@@ -59,7 +59,7 @@ backend --version
 아래와 같이 버전이 표시되면 설치가 완료된 것입니다.  
 
 ```text
-backend 1.2.0
+backend 1.2.1
 ```
 
 방금 설치한 `backend`가 실행되는지도 확인합니다. 아래 명령의 결과가 `%LOCALAPPDATA%\AFI\Function\bin\backend.exe` 경로여야 합니다.  
@@ -128,8 +128,8 @@ irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1 | iex
 
 ```text
 WARNING: C:\Program Files\AFI\BackendFunction\CLI\Backend.exe comes before the new CLI on the PATH; continuing because the shadow check was overridden.
-Latest release in this channel: 1.2.0
-BACKND Function CLI 1.2.0 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
+Latest release in this channel: 1.2.1
+BACKND Function CLI 1.2.1 was installed in C:\Users\<사용자 이름>\AppData\Local\AFI\Function.
 Added C:\Users\<사용자 이름>\AppData\Local\AFI\Function\bin to the user PATH.
 WARNING: New terminals still start C:\Program Files\AFI\BackendFunction\CLI\Backend.exe; run C:\Users\<사용자 이름>\AppData\Local\AFI\Function\bin\backend.exe directly.
 Open a new terminal, then run: backend --version
@@ -140,6 +140,85 @@ Open a new terminal, then run: backend --version
 :::
 
 기존 버전이 있지만 새 `backend`보다 먼저 실행되지 않는다면 멈추지 않고 `Note: an older BACKND Function CLI exists at ... but does not come first on the PATH.`만 표시합니다.  
+
+## 설치 폴더 권한 때문에 멈춘 경우
+
+설치 폴더와 그 위의 폴더는 현재 사용자·SYSTEM·Administrators만 바꿀 수 있어야 합니다. 다른 계정이나 프로그램도 바꿀 수 있는 폴더가 있으면 설치 명령은 아래 메시지를 표시하고 멈춥니다. 이 확인은 설치 파일을 내려받기 전에 하므로 파일은 하나도 만들지 않습니다.  
+
+```text
+The install root 'C:\Users\<사용자 이름>\AppData\Local\AFI\Function' is not safe: S-1-15-3-... may modify 'C:\Users\<사용자 이름>\AppData\Local'; S-1-15-3-... may rename or delete folders in 'C:\Users\<사용자 이름>\AppData'. Choose a folder only you can write to, below parent folders only you can change (for example under your user profile). An S-1-15-2-... or S-1-15-3-... principal is an app package: when another app (for example the terminal of an AI coding tool) started this PowerShell, Windows shows the user's AppData through that app and keeps what the installer writes for that app only. Open PowerShell from the Start menu and run the installer again.
+```
+
+`An S-1-15-2-... or S-1-15-3-... principal is an app package`로 시작하는 마지막 두 문장은 메시지에 `S-1-15-`로 시작하는 값이 있을 때만 표시됩니다.  
+
+이미 설치한 `backend`를 업데이트할 때도 `backend update`가 같은 이유로 `UNSAFE_INSTALL_ROOT` 오류를 내고 멈춥니다. 메시지는 `The install root ... is inside C:\Users\<사용자 이름>\AppData\Local, where others can rename or delete the folders below it (principal S-1-15-3-..., rights ...)`처럼 표시되고, 기존 버전은 그대로 남아 있습니다.  
+
+### 메시지에 `S-1-15-`로 시작하는 값이 있는 경우
+
+AI 코딩 도구처럼 Microsoft Store 형식(MSIX)으로 설치된 데스크톱 앱이 연 터미널에서 실행했을 때 나타납니다. Windows는 그런 앱이 실행한 명령에 `AppData` 폴더를 그 앱의 환경으로 보여 주는데, 이때 그 앱의 권한(`S-1-15-3-...`)이 폴더에 들어 있는 것처럼 표시됩니다. 실제 폴더의 권한은 바뀌지 않았으므로 권한을 고치지 마세요. 그 앱 안에서 설치하면 설치한 폴더와 사용자 PATH가 그 앱 안에서만 보일 수도 있습니다.  
+
+1.2.1부터 `backend update`는 이렇게 표시되는 그 앱의 권한을 구분하므로, 1.2.1 이상이 설치되어 있으면 그런 터미널에서도 업데이트할 수 있습니다. 설치 명령과 1.2.0 이하 버전의 `backend update`는 이 경우에 멈춥니다.  
+
+**해결 방법:** 시작 메뉴에서 PowerShell을 열고 설치 명령을 다시 실행합니다. 이미 설치되어 있다면 최신 버전으로 바뀌고, 등록한 인증 정보와 프로젝트는 그대로 유지됩니다.  
+
+```powershell
+irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1 | iex
+```
+
+시작 메뉴에서 연 PowerShell에서도 같은 `S-1-15-` 값으로 멈춘다면 그 앱이 폴더에 실제로 권한을 설정한 경우일 수 있습니다. 이때는 폴더 권한을 바꾸지 말고, 표시된 메시지를 첨부해 뒤끝에 문의해 주세요.  
+
+그런 터미널에서 실행한 `backend update`가 `INSTALL_ROOT_VIRTUALIZED` 오류로 멈추는 경우도 있습니다. 설치 폴더가 그 앱 전용 저장소에 있거나, Windows가 새 폴더를 그 앱 전용 저장소에 만드는 경우입니다. 그대로 진행하면 그 앱 밖의 프로그램에서는 `backend`를 찾을 수 없으므로 `backend`는 아무것도 바꾸지 않고 멈춥니다. 이때도 시작 메뉴에서 연 PowerShell에서 다시 실행합니다.  
+
+그런 터미널에서 `BACKEND_HOME`으로 `AppData` 밖의 폴더를 지정해 설치하면 설치는 되지만, 사용자 PATH는 바꾸지 않고 아래 경고를 표시합니다. 그 앱 안에서 바꾼 사용자 PATH는 그 앱 안에서만 보이기 때문입니다. 한국어 Windows에서는 `WARNING:` 대신 `경고:`로 표시됩니다.  
+
+```text
+WARNING: This PowerShell runs inside the app package <앱 패키지 이름>, so Windows would keep a user PATH change for that app only. The PATH was not changed. To add backend to the PATH, open PowerShell from the Start menu and run the installer again. Until then run: C:\Users\<사용자 이름>\AFI\Function\bin\backend.exe --version
+```
+
+사용자 PATH에 추가하려면 시작 메뉴에서 PowerShell을 열고 `BACKEND_HOME`을 앞에서 설치한 폴더로 다시 지정한 뒤 설치 명령을 실행합니다. 다른 폴더에 설치했다면 경로를 그 폴더로 바꿉니다.  
+
+```powershell
+$env:BACKEND_HOME = "$env:USERPROFILE\AFI\Function"
+irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1 | iex
+```
+
+`BACKEND_HOME`은 설정한 PowerShell 창에만 적용되므로 새 창에서는 다시 지정해야 합니다. 지정하지 않고 설치 명령을 실행하면 기본 위치(`%LOCALAPPDATA%\AFI\Function`)에 따로 설치되고 그 폴더가 사용자 PATH에 추가됩니다. 같은 폴더를 지정했다면 `is already installed in ...`이 표시되고 사용자 PATH에 그 폴더의 `bin`이 추가됩니다.  
+
+### 다른 계정 이름이 표시된 경우
+
+`Everyone`, `Users`처럼 다른 계정이 설치 폴더나 그 위의 폴더를 바꿀 수 있는 경우입니다. 아래처럼 `AppData` 밖의 사용자 폴더에 설치합니다.  
+
+1. PowerShell에서 설치 폴더를 사용자 폴더 아래로 지정해 설치합니다.  
+
+   ```powershell
+   $env:BACKEND_HOME = "$env:USERPROFILE\AFI\Function"
+   irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1 | iex
+   ```
+
+   `C:\Users\<사용자 이름>\AFI\Function\bin`이 사용자 PATH 앞에 추가됩니다. 새 위치의 `backend`는 실행 파일의 위치로 설치 폴더를 찾으므로 `BACKEND_HOME`을 계속 설정해 둘 필요는 없습니다.  
+
+2. 기존 설치에서 업데이트하려던 경우에는 같은 창에서 등록한 인증 정보를 새 설치 폴더로 복사합니다. 처음 설치하는 경우에는 건너뜁니다.  
+
+   ```powershell
+   $old = Join-Path $env:LOCALAPPDATA 'AFI\Function\profiles'
+   $new = Join-Path $env:BACKEND_HOME 'profiles'
+   New-Item -ItemType Directory -Force $new | Out-Null
+   Copy-Item (Join-Path $old '*.json') $new
+   ```
+
+   인증 정보는 현재 Windows 사용자만 읽을 수 있도록 암호화되어 있지만 설치 폴더와는 상관이 없습니다. 같은 PC의 같은 Windows 사용자라면 복사한 그대로 사용할 수 있습니다.  
+
+3. 새 PowerShell 창을 열고 확인합니다.  
+
+   ```powershell
+   (Get-Command backend).Source
+   backend --version
+   backend config list
+   ```
+
+   첫 줄이 `C:\Users\<사용자 이름>\AFI\Function\bin\backend.exe`이면 새 위치의 `backend`가 실행되는 것입니다. 2번에서 복사했다면 `backend config list`에 기존 프로필이 표시됩니다. 함수 프로젝트는 바꿀 것이 없고, 내려받아 쓰던 .NET SDK와 디버거는 처음 필요할 때 새 설치 폴더에 다시 내려받습니다.  
+
+4. 기존 설치가 있었다면 [제거하기](#제거하기)의 명령을 `$root`를 바꾸지 않고 그대로 실행해 기존 설치 폴더와 사용자 PATH 항목을 정리합니다. 기존 폴더의 `profiles`도 함께 삭제되므로 3번에서 프로필을 확인한 뒤 실행해 주세요.  
 
 ## 설치 옵션
 
@@ -158,7 +237,7 @@ Open a new terminal, then run: backend --version
   & ([scriptblock]::Create((irm https://developer.thebackend.io/sdk/BackendFunction/live/install.ps1))) -NoPath
   ```
 
-- 설치 폴더는 `;`, `%`, `"`가 없는 절대 경로여야 하고, 현재 사용자·SYSTEM·Administrators만 쓸 수 있는 위치여야 합니다. 다른 사용자도 파일을 바꿀 수 있는 폴더에는 설치할 수 없습니다.  
+- 설치 폴더는 `;`, `%`, `"`가 없는 절대 경로여야 하고, 현재 사용자·SYSTEM·Administrators만 쓸 수 있는 위치여야 합니다. 다른 사용자도 파일을 바꿀 수 있는 폴더에는 설치할 수 없습니다. 이 때문에 멈췄다면 [설치 폴더 권한 때문에 멈춘 경우](#설치-폴더-권한-때문에-멈춘-경우)를 참고해 주세요.  
 - `-NoPath`로 설치하면 기존 버전 확인도 하지 않습니다.  
 
 ## 설치 파일의 코드 서명

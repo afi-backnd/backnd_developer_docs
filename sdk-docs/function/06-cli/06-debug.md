@@ -242,27 +242,27 @@ backend debug --config debugConfig.json
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
 | `REQUEST_MISSING` | 요청 파일이 없습니다. `requests/default.json`을 만들거나 `--data`로 파일을 지정합니다. 예전 `debugConfig.json`만 있다면 `backend migrate`를 실행하거나 `--config`로 지정합니다. |
-| `INVALID_ARGUMENT` | 요청 파일이 JSON 객체가 아니거나, 같은 키가 반복되거나, 크기를 넘었습니다. 메시지를 확인합니다. |
-| `AUTH_REQUIRED`, `AUTH_SESSION_EXPIRED` | `--user`로 실행했는데 테스트 계정 로그인 정보가 없거나 만료되었습니다. [인증 정보 등록](/sdk-docs/function/cli/setting)에서 `backend config`를 실행해 로그인합니다. |
+| `INVALID_ARGUMENT` | 요청 파일이 JSON 객체가 아니거나, 같은 키가 반복되거나, 크기 제한을 넘는 경우입니다. 메시지를 확인합니다. |
+| `AUTH_REQUIRED`, `AUTH_SESSION_EXPIRED` | `--user`로 실행했는데 테스트 계정 로그인 정보가 없거나 만료된 경우입니다. [인증 정보 등록](/sdk-docs/function/cli/setting)에서 `backend config`를 실행해 로그인합니다. |
 | `BUILD_FAILED` | 함수 코드에 컴파일 오류가 있습니다. [빌드](/sdk-docs/function/cli/build#빌드에-실패한-경우) 문서를 참고해 주세요. |
-| `HOST_BUILD_FAILED` | 실행에 필요한 도구를 빌드하지 못했습니다. `backend doctor`로 .NET 준비 상태를 확인합니다. |
+| `HOST_BUILD_FAILED` | 함수 실행에 필요한 도구를 빌드할 수 없는 경우입니다. `backend doctor`로 .NET 준비 상태를 확인합니다. |
 | `CONFIG_MISSING` | `--config`로 지정한 파일이 없습니다. |
 | `FUNCTION_EXECUTION_FAILED` | 함수 실행 중 오류가 발생했습니다. JSON 위에 표시된 오류 코드와 `error.details.hostErrorCode`를 아래 표에서 확인합니다. |
-| `HOST_FAILED` | 함수를 실행하는 프로그램이 결과를 남기지 않고 끝났습니다. 함수 코드가 프로세스를 갑자기 종료시키지 않는지(예: `Environment.Exit` 호출) 확인하고, 편집기에서 중단점을 걸어 확인합니다. |
+| `HOST_FAILED` | 함수를 실행하는 프로그램이 결과를 남기지 않고 끝난 경우입니다. 함수 코드가 프로세스를 갑자기 종료시키지 않는지(예: `Environment.Exit` 호출) 확인하고, 편집기에서 중단점을 걸어 확인합니다. |
 | `PROJECT_NOT_FOUND`, `INVALID_PROJECT`, `MIGRATION_REQUIRED`, `BUSY` | 프로젝트를 찾거나 빌드하는 단계의 오류입니다. [빌드](/sdk-docs/function/cli/build#빌드에-실패한-경우) 문서의 오류 코드 표를 참고해 주세요. |
 
 함수 실행 오류의 세부 코드입니다. `.backend/debug/result.json`의 `error.code`에도 같은 값이 저장됩니다.  
 
 | 세부 오류 코드 | 원인과 해결 방법 |
 |---|---|
-| `REQUEST_UNREADABLE` | 요청 파일을 읽지 못했습니다. 파일 경로와 권한을 확인합니다. |
+| `REQUEST_UNREADABLE` | 요청 파일을 읽을 수 없는 경우입니다. 파일 경로와 권한을 확인합니다. |
 | `REQUEST_INVALID` | 요청 파일이 올바른 JSON 객체가 아니거나, 같은 키가 반복되거나, 4MB를 넘습니다. |
 | `REQUEST_CONTAINS_CREDENTIAL` | 요청 파일에 등록된 인증 정보와 같은 값이 들어 있습니다. 파일에서 지워 주세요. |
-| `BROKER_FAILED`, `BROKER_TIMEOUT`, `BROKER_UNAVAILABLE`, `BROKER_RESPONSE_INVALID` | `--user` 또는 테스트 계정 F5에서 로그인 정보를 가져오지 못했습니다. 메시지의 `code`(예: `AUTH_REQUIRED`)를 확인하고 `backend config`로 로그인합니다. `BROKER_TIMEOUT`은 45초 안에 끝나지 않은 경우입니다. |
-| `EXECUTION_CANCELLED` | 시간 제한을 넘었습니다. [타임아웃](/sdk-docs/function/basic/timeout) 문서를 참고해 주세요. |
+| `BROKER_FAILED`, `BROKER_TIMEOUT`, `BROKER_UNAVAILABLE`, `BROKER_RESPONSE_INVALID` | `--user` 또는 테스트 계정 F5 실행에서 로그인 정보를 가져올 수 없는 경우입니다. 메시지의 `code`(예: `AUTH_REQUIRED`)를 확인하고 `backend config`로 로그인합니다. `BROKER_TIMEOUT`은 로그인 정보를 가져오는 작업이 45초 안에 끝나지 않은 경우입니다. |
+| `EXECUTION_CANCELLED` | 함수 실행 시간이 제한 시간을 넘은 경우입니다. [타임아웃](/sdk-docs/function/basic/timeout) 문서를 참고해 주세요. |
 | `HANDLER_INVALID` | `BFunc` 클래스의 `Function` 함수 형태가 맞지 않습니다. [서버에서 뒤끝펑션이 호출되는 형태](/sdk-docs/function/basic/call) 문서를 참고해 주세요. |
-| `ASSEMBLY_LOAD_FAILED` | 함수 DLL이나 함께 사용하는 DLL을 불러오지 못했습니다. `dll` 폴더와 프로젝트 참조를 확인합니다. |
-| `FUNCTION_FAILED` | 함수 코드에서 처리하지 않은 예외가 발생했습니다. 편집기에서 중단점을 걸고 예외 위치를 확인합니다. 예외 메시지에는 인증 정보가 들어갈 수 있어 표시하지 않습니다. |
-| `RESULT_INVALID` | 함수가 읽을 수 없는 Stream을 반환했거나 UTF-8 문자열이 아닌 값을 반환했습니다. |
+| `ASSEMBLY_LOAD_FAILED` | 함수 DLL이나 함께 사용하는 DLL을 불러올 수 없는 경우입니다. `dll` 폴더와 프로젝트 참조를 확인합니다. |
+| `FUNCTION_FAILED` | 함수 코드에서 처리하지 않은 예외가 발생했습니다. 편집기에서 중단점을 걸고 예외 위치를 확인합니다. 예외 메시지에는 인증 정보가 들어갈 수 있으므로 `backend`는 예외 메시지를 표시하지 않습니다. |
+| `RESULT_INVALID` | 함수가 읽을 수 없는 Stream을 반환했거나 UTF-8 문자열이 아닌 값을 반환한 경우입니다. |
 | `RESULT_TOO_LARGE` | 반환 값이 16MB를 넘습니다. |
 | `CONFIG_INVALID`, `CONFIG_UNREADABLE`, `AUTH_CONFIG_INCOMPLETE`, `AUTH_LOGIN_FAILED`, `AUTH_NETWORK_ERROR`, `AUTH_TIMEOUT` | `--config`로 예전 `debugConfig.json`을 실행할 때만 나옵니다. JSON 문법(주석 `//`은 쓸 수 없습니다), `content`, `mode`, `timeoutEnable` 값과 로그인에 필요한 항목, 테스트 계정 정보, 인터넷 연결을 확인합니다. |

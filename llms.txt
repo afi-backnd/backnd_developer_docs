@@ -131,7 +131,7 @@ Unreal Engine 전용 실시간 채팅
 
 - Backend: 최신 Backend-5.18.17 (44개 버전) → [update-note/Backend/](./update-note/Backend/)
 - Chat: 최신 Chat-1.4.4 (13개 버전) → [update-note/Chat/](./update-note/Chat/)
-- Function: 최신 Function-1.2.0 (9개 버전) → [update-note/Function/](./update-note/Function/)
+- Function: 최신 Function-1.2.1 (10개 버전) → [update-note/Function/](./update-note/Function/)
 - World: 최신 World-0.2.7 (3개 버전) → [update-note/World/](./update-note/World/)
 - Database: 최신 Database-1.0.1 (3개 버전) → [update-note/Database/](./update-note/Database/)
 - UnrealChat: 최신 UnrealChat-1.4.4 (3개 버전) → [update-note/UnrealChat/](./update-note/UnrealChat/)

@@ -988,8 +988,8 @@ backend invoke gacha --data draw1 --profile seller
 | `gacha pool is empty`, `gacha pool has no legendary item` | 확률표가 비어 있거나 `legendary` 항목이 없습니다. 2단계를 확인합니다. |
 | `grade must be common, rare or legendary: ...`, `item_code is empty: ...`, `weight must be positive: ...` | 메시지 끝의 `entry_id` 행에 잘못 입력한 값이 있습니다. 테이블 에디터에서 그 행을 고칩니다. |
 | `requestId is already used` | 다른 사용자가 이미 쓴 요청 ID입니다. 새 요청 ID로 보냅니다. |
-| `draw failed: ...` | 동시에 처리된 다른 뽑기 때문에 취소되었습니다. 같은 요청 ID로 다시 보냅니다. 처음 요청이 실제로 저장되었다면 그 결과가 돌아옵니다. |
-| `database Validation: The database UUID ...` | `DATABASE_UUID`를 바꾸지 않았습니다. |
+| `draw failed: ...` | 동시에 처리된 다른 뽑기 때문에 이번 뽑기가 취소된 경우입니다. 같은 요청 ID로 다시 보냅니다. 처음 요청이 실제로 저장되었다면 그 결과가 돌아옵니다. |
+| `database Validation: The database UUID ...` | `Function.cs`의 `DATABASE_UUID`를 내 데이터베이스의 UUID로 바꾸지 않은 경우입니다. 4단계를 확인합니다. |
 
 ## 9. 유니티에서 호출하기
 
@@ -1063,7 +1063,7 @@ public class GachaExample : MonoBehaviour
 
         if (bro.IsSuccess() == false)
         {
-            // 결과를 받지 못했습니다. 다시 누르면 같은 요청 ID로 보내므로 두 번 뽑히지 않습니다.
+            // 함수 호출 결과를 받지 못한 경우입니다. 다시 누르면 같은 요청 ID로 보내므로 두 번 뽑히지 않습니다.
             Debug.LogError("뒤끝펑션 호출 실패: " + bro);
             return;
         }
@@ -1072,7 +1072,7 @@ public class GachaExample : MonoBehaviour
 
         if (result.IsObject && result.ContainsKey("error"))
         {
-            // 함수가 처리하지 못했습니다. 실제로는 저장되었을 수도 있으므로 같은 요청 ID를 유지합니다.
+            // 함수가 뽑기를 처리하지 못한 경우입니다. 실제로는 저장되었을 수도 있으므로 같은 요청 ID를 유지합니다.
             Debug.LogError("뽑기 실패: " + result["error"]);
             return;
         }

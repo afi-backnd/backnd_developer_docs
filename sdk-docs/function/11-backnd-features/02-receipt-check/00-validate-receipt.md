@@ -219,13 +219,13 @@ BackendReturnObject bro = Backend.Receipt.ValidateReceipt(receiptParam);
 | errorData.receiptInfo.inDate | 처음 검증한 시각 |
 | errorData.receiptInfo.details | 처음 검증할 때 기록한 상세 정보(JSON 문자열) |
 
-함수에서는 아래와 같이 읽습니다.  
+`UsedReceipt`는 오류 응답이므로 `errorData`는 `GetErrorData()`로 읽습니다. 오류 응답에서는 `GetReturnValuetoJSON()`이 `null`을 반환합니다.  
 
 ```csharp
 if (bro.GetErrorCode() == "UsedReceipt")
 {
     // 처음 검증할 때 AddDetail로 기록한 값이 JSON 문자열로 들어 있습니다.
-    string details = bro.GetReturnValuetoJSON()["errorData"]["receiptInfo"]["details"].ToString();
+    string details = bro.GetErrorData()["receiptInfo"]["details"].ToString();
 }
 ```
 

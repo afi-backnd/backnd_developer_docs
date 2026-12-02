@@ -434,32 +434,40 @@ JWT 수정 여부는 바로 적용이 안될 수 있어 1~2시간 후에 다시 
 
 이때 응답의 `errorData.receiptInfo.details`에 포함된 게임 아이템 정보(`itemId`, `itemName`)를 파싱하여 **미지급된 상품을 재지급**할 수 있습니다.
 
+`UsedReceipt`는 에러 응답이므로 `errorData`는 `GetReturnValuetoJSON()`이 아니라 `GetErrorData()`로 읽습니다. 에러 응답에서는 `GetReturnValuetoJSON()`이 `null`을 반환합니다.
+
+아래 예제의 `GrantItemOnce`는 영수증(`pendingOrder.Info.TransactionID`)별 지급 기록을 확인해, 기록이 없을 때만 상품 지급과 지급 기록을 한 트랜잭션으로 함께 저장하는 함수입니다. 지급했거나 이미 지급 기록이 있으면 `true`, 저장에 실패하면 `false`를 반환합니다. `true`를 받은 뒤에만 구매를 확정해야 지급되지 않은 구매가 확정되지 않습니다.
+
 ```js
 Backend.Receipt.ValidateReceipt(param, bro =>
 {
     var errorCode = bro.GetErrorCode();
+    var transactionId = pendingOrder.Info.TransactionID;
 
     if (bro.IsSuccess())
     {
-        // 최초 검증 성공 → 상품 지급 + 구매 확정
-        GrantItem(shopItemId);
-        _storeController.ConfirmPurchase(pendingOrder);
+        // 최초 검증 성공 → 상품 지급과 지급 기록 저장 후 구매 확정
+        if (GrantItemOnce(transactionId, shopItemId))
+        {
+            _storeController.ConfirmPurchase(pendingOrder);
+        }
     }
     else if (errorCode == "UsedReceipt")
     {
-        // 이미 검증된 영수증 → details에서 아이템 정보를 확인하여 상품 재지급
-        var returnValue = bro.GetReturnValuetoJSON();
-        var detailsJson = returnValue["errorData"]["receiptInfo"]["details"].ToString();
+        // 이미 검증된 영수증 → errorData의 details에서 아이템 정보를 확인하여 상품 재지급
+        var detailsJson = bro.GetErrorData()["receiptInfo"]["details"].ToString();
 
         // details를 파싱하여 게임 아이템 ID와 이름 추출
         var detailData = JsonMapper.ToObject(detailsJson);
         string itemId = detailData["itemId"].ToString();       // "10001"
         string itemName = detailData["itemName"].ToString();   // "골드 100개"
 
-        Debug.Log($"미지급 상품 재지급: {itemId} ({itemName})");
-
-        GrantItem(itemId);
-        _storeController.ConfirmPurchase(pendingOrder);
+        // 이 영수증으로 이미 지급했다면 GrantItemOnce는 다시 지급하지 않고 true를 반환
+        if (GrantItemOnce(transactionId, itemId))
+        {
+            Debug.Log($"미지급 상품 확인: {itemId} ({itemName})");
+            _storeController.ConfirmPurchase(pendingOrder);
+        }
     }
     else
     {

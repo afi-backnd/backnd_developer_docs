@@ -116,13 +116,13 @@ backend status MyFunction
 | 오류 코드 | 원인과 해결 방법 |
 |---|---|
 | `AUTH_REQUIRED` | 테스트 계정 로그인 정보가 없습니다. `Target:` 줄의 프로필을 확인하고 `backend config`로 로그인합니다. |
-| `AUTH_SESSION_EXPIRED` | 로그인 정보가 만료되었거나 다른 곳의 로그인으로 끝났습니다. `backend config`로 다시 로그인합니다. |
+| `AUTH_SESSION_EXPIRED` | 로그인 정보가 만료되었거나, 다른 곳에서 같은 계정으로 로그인해 기존 로그인이 끝난 경우입니다. `backend config`로 다시 로그인합니다. |
 | `REQUEST_MISSING` | `--data`로 지정한 요청 파일이 없습니다. 이름이면 `requests` 폴더를, 경로면 현재 폴더 기준 경로를 확인합니다. |
 | `REQUEST_CONTAINS_CREDENTIAL` | 요청 파일에 등록된 인증 정보와 같은 값이 들어 있습니다. 파일에서 지워 주세요. |
-| `INVALID_ARGUMENT` | `--data`로 지정한 파일이 JSON 객체가 아니거나, 같은 키가 반복되거나, 크기를 넘었습니다. |
-| `PROJECT_NOT_FOUND` | 프로젝트 폴더 밖에서 함수 이름을 생략했거나, 이름만 적은 `--data`를 사용했습니다. 프로젝트 폴더에서 실행하거나 `--project`를 지정합니다. |
+| `INVALID_ARGUMENT` | `--data`로 지정한 파일이 JSON 객체가 아니거나, 같은 키가 반복되거나, 크기 제한을 넘는 경우입니다. |
+| `PROJECT_NOT_FOUND` | 프로젝트 폴더 밖에서 함수 이름을 생략했거나, 이름만 적은 `--data`를 사용한 경우입니다. 프로젝트 폴더에서 실행하거나 `--project`를 지정합니다. |
 | `CONFIRMATION_REQUIRED` | 확인 질문에 답할 수 없는 환경입니다(예: `--data -`로 입력을 읽는 경우). 자동화 스크립트에서는 `--yes`를 함께 입력합니다. |
-| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력해 취소되었습니다. |
-| `REMOTE_HTTP` | 서버가 요청을 거부했습니다. 함수 이름이 맞는지, 함수가 배포되어 있는지 확인하고 `error.details`의 응답 내용도 확인합니다. 응답이 `ResourceConflictException`(`... state: Pending`)이면 배포 직후 함수를 준비하는 중이므로 잠시 뒤 다시 호출합니다. |
-| `REMOTE_TIMEOUT` | 응답 시간이 초과되었습니다. 함수는 서버에서 실행되었을 수 있으므로, 다시 호출하기 전에 데이터가 바뀌었는지 확인합니다. |
-| `REMOTE_TRANSPORT` | 네트워크 연결에 실패했습니다. 인터넷 연결과 방화벽 설정을 확인합니다. 함수가 서버에서 실행되었는지 알 수 없으므로, 다시 호출하기 전에 데이터가 바뀌었는지 확인합니다. |
+| `CANCELLED` | 확인 질문에 `y`(또는 `yes`) 외의 값을 입력해 취소한 경우입니다. |
+| `REMOTE_HTTP` | 서버가 요청을 거부한 경우입니다. 함수 이름이 맞는지, 함수가 배포되어 있는지 확인하고 `error.details`의 응답 내용도 확인합니다. 응답이 `ResourceConflictException`(`... state: Pending`)이면 배포 직후 함수를 준비하는 중이므로 잠시 뒤 다시 호출합니다. |
+| `REMOTE_TIMEOUT` | 서버의 응답 시간이 초과된 경우입니다. 함수는 서버에서 실행되었을 수 있으므로, 다시 호출하기 전에 데이터가 바뀌었는지 확인합니다. |
+| `REMOTE_TRANSPORT` | 네트워크에 연결할 수 없는 경우입니다. 인터넷 연결과 방화벽 설정을 확인합니다. 함수가 서버에서 실행되었는지 알 수 없으므로, 다시 호출하기 전에 데이터가 바뀌었는지 확인합니다. |

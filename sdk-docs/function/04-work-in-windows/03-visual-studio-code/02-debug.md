@@ -129,7 +129,7 @@ backend config
 | `backend: prepare` 작업에서 `backend`를 찾을 수 없다는 오류가 납니다. | `backend`를 설치하기 전에 Visual Studio Code를 열어 둔 경우입니다. Visual Studio Code를 모두 닫고 다시 엽니다. |
 | 실행 구성에 **Backend Function (offline)**이 없습니다. | 프로젝트 폴더(`launch.json`이 있는 `.vscode`의 상위 폴더)를 열었는지 확인합니다. |
 | `coreclr` 형식을 지원하지 않는다는 오류가 납니다. | Microsoft의 C# 확장을 설치합니다. |
-| **Backend Function (test user)**를 실행했더니 `backend: prepare (test user)` 작업이 `AUTH_REQUIRED` 또는 `AUTH_SESSION_EXPIRED`로 끝납니다. | 테스트 계정 로그인 정보가 없거나 만료되었습니다. 위 [준비](#준비)의 `backend config`를 실행합니다. |
+| **Backend Function (test user)**를 실행했더니 `backend: prepare (test user)` 작업이 `AUTH_REQUIRED` 또는 `AUTH_SESSION_EXPIRED`로 끝납니다. | 테스트 계정 로그인 정보가 없거나 만료된 경우입니다. 위 [준비](#준비)의 `backend config`를 실행합니다. |
 | 터미널에 `BROKER_FAILED: The credential broker failed with code ...`가 표시됩니다. | 메시지 끝의 코드를 확인합니다. `AUTH_REQUIRED`, `AUTH_SESSION_EXPIRED`는 `backend config`로 다시 로그인하고, `AUTH_DEVICE_BLOCKED`는 뒤끝 콘솔에서 차단 여부를 확인합니다. |
 | `BROKER_UNAVAILABLE`이 표시됩니다. | `backend`를 다시 설치하거나 이동해 실행 경로가 바뀐 경우입니다. 프로젝트 폴더에서 `backend debug --prepare`를 한 번 실행한 뒤 다시 실행합니다. |
 | 터미널 또는 `.backend/debug/result.json`에 `REQUEST_UNREADABLE`이 표시됩니다. | `requests/default.json` 파일이 없습니다. 파일을 만들거나, 프로젝트를 새로 받았다면 파일이 Git에 올라와 있는지 확인합니다. 내용은 `{}`처럼 JSON 객체여야 합니다. |
