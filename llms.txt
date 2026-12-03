@@ -135,7 +135,7 @@ Unreal Engine 전용 실시간 채팅
 - World: 최신 World-0.2.7 (3개 버전) → [update-note/World/](./update-note/World/)
 - Database: 최신 Database-1.0.1 (3개 버전) → [update-note/Database/](./update-note/Database/)
 - UnrealChat: 최신 UnrealChat-1.4.4 (3개 버전) → [update-note/UnrealChat/](./update-note/UnrealChat/)
-- ApiChat: 최신 ApiChat-1.0.0 (1개 버전) → [update-note/ApiChat/](./update-note/ApiChat/)
+- ApiChat: 최신 ApiChat-1.1.0 (2개 버전) → [update-note/ApiChat/](./update-note/ApiChat/)
 
 ## Q&A (qna/)
 
