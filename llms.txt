@@ -110,7 +110,7 @@ Unreal Engine 전용 실시간 채팅
 ## 가이드
 
 - [시작 가이드](./guide/getting-started/): 문서 51개
-- [콘솔 가이드](./guide/console-guide/): 문서 85개
+- [콘솔 가이드](./guide/console-guide/): 문서 88개
 
 ## FAQ
 

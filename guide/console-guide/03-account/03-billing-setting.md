@@ -1,5 +1,6 @@
 ---
 description: "결제 관리"
+sidebar_position: 5
 ---
 
 import ConsoleLinkButton from '@site/src/components/ConsoleLinkButton';
