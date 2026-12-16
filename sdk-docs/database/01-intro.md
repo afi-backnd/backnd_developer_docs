@@ -139,6 +139,16 @@ public class DatabaseManager : MonoBehaviour
 따라서 베이스 SDK를 별도로 설치하지 않아도, 데이터베이스만 단독으로 사용할 수 있습니다.
 :::
 
+### 로그인 계정이 바뀌는 경우
+
+`com.backnd.database` 1.0.2부터 `Client`는 요청할 때마다 그 시점에 로그인한 계정으로 요청을 보냅니다.  
+로그아웃한 뒤 다른 계정으로 로그인해도 `Initialize()`를 다시 호출하지 않고 같은 `DBClient`를 사용할 수 있습니다.  
+
+다음 경우에는 요청을 보내지 않고 `BACKND.Database.Exceptions.DatabaseException`이 발생합니다.
+
+- 로그아웃한 상태에서 요청한 경우
+- 요청을 호출한 뒤 전송되기 전에 다른 계정으로 로그인한 경우
+
 ## 기본 사용법
 
 초기화된 클라이언트(`DBClient`)를 사용하여 쿼리를 작성할 수 있습니다.

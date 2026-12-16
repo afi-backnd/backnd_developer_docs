@@ -31,7 +31,14 @@ V2에서는 기존 API의 리턴값에 국가 코드, 그룹 이름이 추가 �
 ### 동기
 
 ```js
-var bro = Backend.Social.GetUserInfoByNickName("nickName");
+string nickName = "조회할 유저의 닉네임";
+var bro = Backend.Social.GetUserInfoByNickNameV2(nickName);
+
+if(bro.IsSuccess() == false) // 해당 닉네임의 유저가 없으면 404 에러가 리턴됩니다.
+{
+    Debug.LogError("유저 정보 조회 실패 : " + bro);
+    return;
+}
 
 //example
 string gamerIndate = bro.GetReturnValuetoJSON()["row"]["inDate"].ToString();
@@ -45,9 +52,16 @@ if(bro.GetReturnValuetoJSON()["row"]["guildName"] != null) // 길드 네임이 �
 ### 비동기
 
 ```js
-Backend.Social.GetUserInfoByNickName("나는야테스트유저", (callback) =>
+string nickName = "조회할 유저의 닉네임";
+
+Backend.Social.GetUserInfoByNickNameV2(nickName, (callback) =>
 {
     // 이후 처리
+    if(callback.IsSuccess() == false) // 해당 닉네임의 유저가 없으면 404 에러가 리턴됩니다.
+    {
+        Debug.LogError("유저 정보 조회 실패 : " + callback);
+        return;
+    }
 
     //example
     string gamerIndate = callback.GetReturnValuetoJSON()["row"]["inDate"].ToString();
@@ -62,9 +76,16 @@ Backend.Social.GetUserInfoByNickName("나는야테스트유저", (callback) =>
 ### SendQueue
 
 ```js
-SendQueue.Enqueue(Backend.Social.GetUserInfoByNickName, "나는야테스트유저", (callback) =>
+string nickName = "조회할 유저의 닉네임";
+
+SendQueue.Enqueue(Backend.Social.GetUserInfoByNickNameV2, nickName, (callback) =>
 {
     // 이후 처리
+    if(callback.IsSuccess() == false) // 해당 닉네임의 유저가 없으면 404 에러가 리턴됩니다.
+    {
+        Debug.LogError("유저 정보 조회 실패 : " + callback);
+        return;
+    }
 
     //example
     string gamerIndate = callback.GetReturnValuetoJSON()["row"]["inDate"].ToString();
@@ -99,9 +120,9 @@ message : gamer가 존재하지 않습니다.
         "nickname":"나는야테스트유저", // 유저의 닉네임
         "inDate":"2021-00-00T00:00:00.000Z", // 유저의 inDate
         "lastLogin":"2021-06-23T02:08:56.235Z", // 유저의 마지막 로그인 시각
-        "guildName":"testGuild" // 유저의 길드명(없는 경우 null)
+        "guildName":"testGuild", // 유저의 길드명(없는 경우 null)
         "countryCode": "KR",    // 국가 코드를 설정하지 않은 경우 null
-        "propertyGroup": "USA"  // 그룹이 없는 경우 null,
+        "propertyGroup": "USA"  // 그룹이 없는 경우 null
     }
 }
 ```
@@ -135,7 +156,7 @@ public void GetUserInfoByNickNameTest()
 {
     string userNickname = "닉네임";
 
-    var bro = Backend.Social.GetUserInfoByNickName(userNickname);
+    var bro = Backend.Social.GetUserInfoByNickNameV2(userNickname);
 
     if(!bro.IsSuccess())
         return;

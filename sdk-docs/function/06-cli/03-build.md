@@ -45,6 +45,7 @@ backend build
 | `runtime` | 서버 실행 환경입니다. Windows나 Mac에서 빌드해도 항상 서버용(`linux-x64`)으로 빌드합니다. |
 
 빌드할 때마다 이전 빌드 결과를 지우고 새로 만듭니다.  
+프로젝트 SDK가 개발 도구의 SDK보다 이전 버전이면 빌드하기 전에 업데이트할지 묻습니다. [빌드할 때 업데이트하기](/sdk-docs/function/upgrade#빌드할-때-업데이트하기)  
 
 :::caution Visual Studio와 Visual Studio Code의 빌드 결과는 배포에 사용할 수 없습니다
 Visual Studio나 Visual Studio Code에서 빌드한 결과는 내 PC 디버깅용입니다.  

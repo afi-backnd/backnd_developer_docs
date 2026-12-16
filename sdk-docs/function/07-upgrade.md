@@ -14,6 +14,7 @@ description: "업데이트"
 
 개발 도구를 업데이트해도 프로젝트의 SDK DLL은 자동으로 바뀌지 않습니다.  
 새 SDK의 기능이나 수정 사항을 사용하려면 프로젝트 SDK도 업데이트해 주세요.  
+프로젝트 SDK가 이전 버전이면 빌드, 디버그, 배포할 때 업데이트할지 묻습니다. [빌드할 때 업데이트하기](#빌드할-때-업데이트하기)  
 
 ## 개발 도구 업데이트하기
 
@@ -75,6 +76,25 @@ backend update --project . --yes
 
 업데이트한 뒤 `backend debug`로 함수가 정상적으로 실행되는지 확인하고 다시 배포해 주세요.  
 **서버에 이미 배포된 함수는 다시 배포하기 전까지 이전 SDK로 실행됩니다.**  
+
+### 빌드할 때 업데이트하기
+
+프로젝트 SDK가 개발 도구에 포함된 SDK보다 이전 버전이면 `backend build`, `backend debug`, `backend deploy`가 빌드하기 전에 아래와 같이 묻습니다.  
+
+```text
+This project's Function SDK (snapshot-<프로젝트 SDK>, recorded by backend 1.2.1) is older than the SDK in backend 1.2.2 (snapshot-<개발 도구 SDK>). Update the project SDK and continue? [y/N]:
+```
+
+- `y`를 입력하면 프로젝트 SDK를 업데이트한 뒤 이어서 진행합니다. 바뀌는 파일과 백업은 [2. 적용하기](#2-적용하기)와 같습니다.  
+- 다른 값을 입력하거나 Enter만 누르면 프로젝트의 기존 DLL로 진행합니다.  
+- 업데이트에 실패하면 빌드하지 않고 원인 오류 코드(`PROJECT_MODIFIED` 등)를 표시합니다. 해결 방법은 [프로젝트 SDK 업데이트에 실패한 경우](#프로젝트-sdk-업데이트에-실패한-경우)의 표를 참고해 주세요.  
+
+아래 경우에는 묻지 않고 경고만 표시한 뒤 프로젝트의 기존 DLL로 진행합니다.  
+
+- `--yes` 또는 `--non-interactive`를 붙여 실행한 경우
+- Visual Studio나 Visual Studio Code에서 디버깅을 시작한 경우
+
+자동 배포 스크립트에서 프로젝트 SDK를 업데이트하려면 배포 전에 `backend update --project . --yes`를 실행합니다.  
 
 ## 개발 도구 업데이트에 실패한 경우
 

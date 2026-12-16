@@ -27,7 +27,8 @@ public void **InitializeAsync**(BackendCustomSetting **settings**, Backend.Backe
 | isSendLogReport  | bool | 서버로 요청을 보낼 때 서버에 추가로 로그를 저장할지 결정하는 값입니다. | true |
 | timeOutSec  | uint | 서버로 요청을 보냈을 때 설정한 시간(초) 동안 응답이 오지 않았을 경우 타임아웃 에러로 처리할 시간을 결정합니다.  
 default: 100초, 최소: 30초, 최대: 100초 | 100 |
-| useAsyncPoll  | bool | 비동기 함수의 콜백을 풀링 기능을 이용하여 메인 스레드에서 처리할지 여부(네트워크 타입이 HTTP_CLIENT일 경우에만 작동) | false |
+| networkType  | NetworkType | 서버와 통신할 때 사용할 네트워크 방식(NetworkType.UNITY_WEB_REQUEST 또는 NetworkType.HTTP_CLIENT) | NetworkType.UNITY_WEB_REQUEST |
+| useAsyncPoll  | bool | 비동기 함수의 콜백을 풀링 기능을 이용하여 메인 스레드에서 처리할지 여부(네트워크 타입이 HTTP_CLIENT일 경우에만 작동하며, UNITY_WEB_REQUEST에서는 항상 메인 스레드에서 처리) | true |
 | waitUntilInitializeFinish  | bool | 국가 정보 불러오기를 비동기로 호출할 것인지, 혹은 초기화 함수 후에 호출하여 국가정보 불러오기까지 응답을 함께 받을 것인지 여부 | false |
 > packageName이 string.Empty 인 경우 sdk를 초기화 할 때 [Application.identifier](https://docs.unity3d.com/ScriptReference/Application-identifier.html) 값을 사용합니다.  
 

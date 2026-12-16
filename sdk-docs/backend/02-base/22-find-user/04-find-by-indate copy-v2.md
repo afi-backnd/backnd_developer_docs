@@ -31,25 +31,39 @@ V2에서는 기존 API의 리턴값에 국가 코드, 그룹 이름이 추가 �
 ### 동기
 
 ```js
-var bro = Backend.Social.GetUserInfoByInDate("2021-00-00T00:00:00.000Z");
+string gamerInDate = "조회할 유저의 gamerInDate";
+var bro = Backend.Social.GetUserInfoByInDateV2(gamerInDate);
+
+if(bro.IsSuccess() == false) // 해당 inDate의 유저가 없으면 404 에러가 리턴됩니다.
+{
+    Debug.LogError("유저 정보 조회 실패 : " + bro);
+    return;
+}
 
 //example
-string nickname = bro.GetReturnValuetoJSON()["row"]["nickname"].ToString();
+string nickname = bro.GetReturnValuetoJSON()["row"]["nickname"]?.ToString(); // 닉네임이 없는 경우 null로 반환
 if(bro.GetReturnValuetoJSON()["row"]["guildName"] != null) // 길드 네임이 등록되어 있지 않을 경우 null로 반환
 {
-      string guildName = callback.GetReturnValuetoJSON()["row"]["guildName"].ToString();
+      string guildName = bro.GetReturnValuetoJSON()["row"]["guildName"].ToString();
 }
 ```
 
 ### 비동기
 
 ```js
-Backend.Social.GetUserInfoByInDate("2021-00-00T00:00:00.000Z", (callback) =>
+string gamerInDate = "조회할 유저의 gamerInDate";
+
+Backend.Social.GetUserInfoByInDateV2(gamerInDate, (callback) =>
 {
     // 이후 처리
+    if(callback.IsSuccess() == false) // 해당 inDate의 유저가 없으면 404 에러가 리턴됩니다.
+    {
+        Debug.LogError("유저 정보 조회 실패 : " + callback);
+        return;
+    }
 
     //example
-    string nickname = callback.GetReturnValuetoJSON()["row"]["nickname"].ToString();
+    string nickname = callback.GetReturnValuetoJSON()["row"]["nickname"]?.ToString(); // 닉네임이 없는 경우 null로 반환
     if(callback.GetReturnValuetoJSON()["row"]["guildName"] != null) // 길드 네임이 등록되어 있지 않을 경우 null로 반환
     {
           string guildName = callback.GetReturnValuetoJSON()["row"]["guildName"].ToString();
@@ -60,12 +74,19 @@ Backend.Social.GetUserInfoByInDate("2021-00-00T00:00:00.000Z", (callback) =>
 ### SendQueue
 
 ```js
-SendQueue.Enqueue(Backend.Social.GetUserInfoByInDate, "2021-00-00T00:00:00.000Z", (callback) =>
+string gamerInDate = "조회할 유저의 gamerInDate";
+
+SendQueue.Enqueue(Backend.Social.GetUserInfoByInDateV2, gamerInDate, (callback) =>
 {
     // 이후 처리
+    if(callback.IsSuccess() == false) // 해당 inDate의 유저가 없으면 404 에러가 리턴됩니다.
+    {
+        Debug.LogError("유저 정보 조회 실패 : " + callback);
+        return;
+    }
 
     //example
-    string nickname = callback.GetReturnValuetoJSON()["row"]["nickname"].ToString();
+    string nickname = callback.GetReturnValuetoJSON()["row"]["nickname"]?.ToString(); // 닉네임이 없는 경우 null로 반환
     if(callback.GetReturnValuetoJSON()["row"]["guildName"] != null) // 길드 네임이 등록되어 있지 않을 경우 null로 반환
     {
           string guildName = callback.GetReturnValuetoJSON()["row"]["guildName"].ToString();
@@ -85,7 +106,7 @@ returnValue : GetReturnValuetoJSON 참조
 **해당 inDate을 가진 유저가 존재하지 않는 경우**  
 statusCode : 404  
 errorCode : NotFoundException  
-message : gamer가 존재하지 않습니다.  
+message : gamer not found, gamer을(를) 찾을 수 없습니다  
 
 ## GetReturnValuetoJSON
 
@@ -96,9 +117,9 @@ message : gamer가 존재하지 않습니다.
         "nickname":"나는야테스트유저", // 유저의 닉네임(없는 경우 null)
         "inDate":"2021-00-00T00:00:00.000Z", // 유저의 inDate
         "lastLogin":"2021-06-23T02:08:56.235Z", // 유저의 마지막 로그인 시각
-        "guildName":"testGuild" // 유저의 길드명(없는 경우 null)
+        "guildName":"testGuild", // 유저의 길드명(없는 경우 null)
         "countryCode": "KR",    // 국가 코드를 설정하지 않은 경우 null
-        "propertyGroup": "USA"  // 그룹이 없는 경우 null,
+        "propertyGroup": "USA"  // 그룹이 없는 경우 null
     }
 }
 ```
@@ -130,9 +151,9 @@ message : gamer가 존재하지 않습니다.
 ```js
 public void GetUserInfoByInDateTest()
 {
-    string userNickname = "2021-11-24T02:44:14.638Z";
+    string gamerInDate = "2021-11-24T02:44:14.638Z";
 
-    var bro = Backend.Social.GetUserInfoByInDate(userNickname);
+    var bro = Backend.Social.GetUserInfoByInDateV2(gamerInDate);
 
     if(!bro.IsSuccess())
         return;
@@ -141,7 +162,7 @@ public void GetUserInfoByInDateTest()
 
     SearchUserItem userInfo = new SearchUserItem();
 
-    userInfo.nickname = json["row"]["nickname"].ToString();
+    userInfo.nickname = json["row"]["nickname"]?.ToString();
     userInfo.inDate = json["row"]["inDate"].ToString();
     userInfo.lastLogin = json["row"]["lastLogin"].ToString();
     userInfo.guildName = json["row"]["guildName"]?.ToString();    
