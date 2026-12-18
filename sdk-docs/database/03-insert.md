@@ -28,7 +28,7 @@ public class Territory : BaseModel
     public string OccupyingGuildName { get; set; }
 
     [Column(NotNull = true, DefaultValue = "NOW()")]
-    public DateTime OccupiedAt { get; set; } = DateTime.Now;
+    public DateTime OccupiedAt { get; set; } = DateTime.UtcNow;
 
     [Column(NotNull = true, DefaultValue = "0")]
     public int DefenseScore { get; set; }
@@ -43,7 +43,7 @@ var territory = new Territory
     MapId = "map_001",
     Name = "북부 요새",
     OccupyingGuildName = "Legendary",
-    OccupiedAt = DateTime.Now,
+    OccupiedAt = DateTime.UtcNow,
     DefenseScore = 5000,
     IsDisputed = false
 };
@@ -149,12 +149,14 @@ await DBClient.From<TradeItem>().Insert(tradeItem);
 
 ## 대량 데이터 삽입
 
-반복문을 사용하여 여러 데이터를 삽입할 수 있습니다. `Task.WhenAll`을 활용하면 병렬로 처리하여 속도를 높일 수 있습니다.
+반복문을 사용하여 여러 데이터를 삽입할 수 있습니다. `Insert()`는 `BTask<InsertResult>`를 반환하므로 `BTask.WhenAll`로 모든 삽입이 끝날 때까지 기다릴 수 있습니다.
+
+`Client` 하나로 보내는 요청은 서버에 하나씩 차례로 전송됩니다. `Insert()`를 한꺼번에 호출해도 요청이 동시에 처리되지는 않습니다. 여러 행을 요청 하나로 저장하려면 [트랜잭션](./06-transaction.md)을 사용할 수 있습니다.
 
 다음은 게임 플레이 중 발생하는 **로그(GameLog)** 데이터를 대량으로 저장하는 예제입니다.
 
 ```csharp
-var insertTasks = new List<Task>();
+var insertTasks = new List<BTask<InsertResult>>();
 for (int i = 0; i < 100; i++)
 {
     var log = new GameLog
@@ -169,5 +171,5 @@ for (int i = 0; i < 100; i++)
 }
 
 // 모든 삽입 작업이 완료될 때까지 대기
-await Task.WhenAll(insertTasks);
+await BTask.WhenAll(insertTasks.ToArray());
 ```

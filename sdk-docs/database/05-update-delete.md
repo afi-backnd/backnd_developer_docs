@@ -9,7 +9,7 @@ description: "데이터 수정 및 삭제"
 
 :::warning 성능 주의
 `Where` 절을 사용하여 대상을 특정할 때, **인덱스(Index)**나 **기본 키(PrimaryKey)**를 사용하지 않으면 테이블 전체를 탐색하는 **풀 스캔(Full Scan)** 방식으로 처리됩니다.
-데이터가 많아질수록 작업 속도가 느려질 수 있으므로 주의가 필요합니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
+데이터가 많아질수록 작업 속도가 느려질 수 있으므로 주의가 필요합니다. 인덱스는 숫자 타입 컬럼에만 설정할 수 있습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
 :::
 
 ## 데이터 수정 (Update)
@@ -19,6 +19,7 @@ description: "데이터 수정 및 삭제"
 ### 단일 객체 수정
 
 일반적으로 데이터를 조회한 후, 값을 변경하고 다시 저장하는 방식을 사용합니다.
+`Update(model)`은 기본 키를 제외한 모든 컬럼을 전달한 객체의 값으로 덮어씁니다.
 
 ```csharp
 // 1. 수정할 유저 조회
@@ -63,14 +64,17 @@ Debug.Log($"업데이트 완료: {result.AffectedRows}행 영향");
 
 ```csharp
 // 비활성 유저를 모두 활성화 상태로 변경
-var updateTemplate = new User { IsActive = true };
-
 var result = await DBClient.From<User>()
     .Where(x => x.IsActive == false)
-    .Update(updateTemplate); // 주의: 설정된 필드만 업데이트됩니다.
+    .Set(x => x.IsActive, true)
+    .Update();
 
 Debug.Log($"{result.AffectedRows}명의 유저가 활성화되었습니다.");
 ```
+
+:::warning
+일부 필드만 채운 객체를 `Update(model)`에 전달하면 채우지 않은 컬럼도 그 객체의 값(`0`, `false`, `null` 등)으로 덮어씁니다. 일부 필드만 수정할 때는 `Set()`을 사용하세요.
+:::
 
 ## MutationResult
 
@@ -118,10 +122,16 @@ else
 - **원자적(Atomic) 처리**: 한 번의 실행으로 여러 필드를 함께 갱신
 :::
 
-### 예시: 점수 및 전적 반영 (Inc / Dec)
+### 예시: 내 점수 및 전적 반영 (Inc / Dec)
+
+쓰기 권한이 `SELF`인 유저 테이블에서 내 점수와 전적을 함께 갱신하는 예제입니다. 쓰기 권한이 `SELF`이면 다른 유저의 행은 수정되지 않습니다.
+
+:::warning 다른 유저의 데이터는 서버에서 갱신하세요
+쓰기 권한에 `OTHERS`를 주면 모든 게임 클라이언트가 다른 유저의 행을 수정할 수 있습니다. 상대 유저의 전적처럼 다른 유저의 값을 바꾸거나, 승패처럼 서버가 검증해야 하는 결과를 반영할 때는 클라이언트에서 처리하지 말고 결과를 검증한 뒤 [뒤끝펑션](/sdk-docs/function/backnd-features/database)에서 갱신하세요.
+:::
 
 ```csharp
-[Table("battle_record", TableType.UserTable)]
+[Table("battle_record", TableType.UserTable, ClientAccess = true, ReadPermissions = new[] { TablePermission.SELF }, WritePermissions = new[] { TablePermission.SELF })]
 public class BattleRecord : BaseModel
 {
     [PrimaryKey]
@@ -138,15 +148,16 @@ public class BattleRecord : BaseModel
     public int Losses { get; set; } = 0;
 }
 
-// 승리 처리 예시: 내 점수/승리 증가, 상대 점수/패배 증가
+// 승리 처리 예시: 내 점수와 승리 횟수 증가
 await DBClient.From<BattleRecord>()
     .Where(x => x.InDate == myInDate)
     .Inc(x => x.MMR, scoreChange)
     .Inc(x => x.Wins, 1)
     .Update();
 
+// 패배 처리 예시: 내 점수 감소와 패배 횟수 증가
 await DBClient.From<BattleRecord>()
-    .Where(x => x.InDate == opponentInDate)
+    .Where(x => x.InDate == myInDate)
     .Dec(x => x.MMR, scoreChange)
     .Inc(x => x.Losses, 1)
     .Update();
@@ -156,6 +167,7 @@ await DBClient.From<BattleRecord>()
 
 - **숫자 필드만 지원**: `int`, `long`, `float`, `double` 등 숫자 타입 컬럼에만 사용하세요.
 - **반드시 `Update()` 호출**: `Inc()`/`Dec()`를 체이닝한 뒤 `Update()`를 호출해야 실제로 반영됩니다.
+- **`Where()` 조건 필요**: `Set()`/`Inc()`/`Dec()` 뒤에 호출하는 `Update()`는 `Where()` 조건이 없으면 예외가 발생합니다.
 
 ## 데이터 삭제 (Delete)
 

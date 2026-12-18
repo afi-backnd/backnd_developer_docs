@@ -54,8 +54,9 @@ public class MyTable : BaseModel
     *   `user_uuid` 컬럼이 존재하지 않습니다.
     *   모든 유저가 접근할 수 있는 공용 데이터로 간주됩니다.
 *   **권한**:
-    *   `READ`: `OTHERS` 권한 포함 시 누구나 읽기 가능
-    *   `WRITE`: `OTHERS` 권한 포함 시 누구나 쓰기 가능
+    *   `READ`: `SELF`나 `OTHERS` 중 하나라도 포함하면 누구나 모든 행을 읽을 수 있습니다. 비워 두면 클라이언트에서 읽을 수 없습니다.
+    *   `WRITE`: `SELF`나 `OTHERS` 중 하나라도 포함하면 누구나 모든 행을 쓸 수 있습니다. 비워 두면 클라이언트에서 쓸 수 없습니다.
+    *   자유 테이블은 행의 소유자가 없으므로 `SELF`와 `OTHERS`를 구분하지 않습니다.
     *   필요에 따라 `READ` 권한을 비워두고 `WRITE`만 허용하여 로그 데이터 기록 용도로 사용할 수 있습니다.
 
 ## 속성 (Attributes)
@@ -76,7 +77,7 @@ public class MyTable : BaseModel
 
 | 파라미터 | 설명 |
 | :--- | :--- |
-| name | (선택) 컬럼 이름. 생략 시 변수명 사용 |
+| name | (선택) 컬럼 이름. 생략 시 속성 이름을 스네이크 케이스로 바꾼 이름 사용 (예: `LastLogin` → `last_login`) |
 | type | (선택) 데이터 타입. 생략 시 자동 추론 |
 | NotNull | `true`일 경우 null 값을 허용하지 않음 |
 | DefaultValue | (선택) 기본값. SQL 함수 또는 리터럴 값을 지정 가능 |
@@ -129,9 +130,13 @@ C# 데이터 타입은 다음과 같이 데이터베이스 타입으로 매핑�
 | `uint`, `ulong` | `uint32`, `uint64` | 부호 없는 정수형 데이터 |
 | `float`, `double` | `float` | 실수형 데이터 |
 | `bool` | `bool` | 논리형 데이터 (true/false) |
-| `string` | `string` | 문자열 (최대 4KB) |
-| `DateTime` | `datetime` | 날짜 및 시간 (ISO 8601) |
-| `List`, `Dictionary`, `Class` | `json` | 복합 데이터 (최대 12KB) |
+| `string` | `string` | 문자열 (최대 12,288자) |
+| `DateTime` | `datetime` | 날짜 및 시간 (ISO 8601, UTC) |
+| `List`, `Dictionary`, `Class` | `json` | 복합 데이터 (JSON 문자열 기준 최대 12,288자) |
+
+SDK는 값 하나를 쿼리 문자열로 바꾼 길이가 12,288자를 넘으면 요청을 보내지 않고 `ArgumentException`을 발생시킵니다.
+
+SDK는 `DateTime` 값을 시간대 변환 없이 UTC 시각으로 보냅니다. `DateTime.Now`(로컬 시각)를 넣으면 시차만큼 다른 시각으로 저장되므로 `DateTime.UtcNow`처럼 UTC 값을 사용하세요.
 
 ### NULL 허용 컬럼
 
@@ -166,11 +171,10 @@ public int? Score { get; set; }     // NotNull이 우선 → NULL 값 저장 불
 
 테이블 이름과 컬럼 이름은 다음 규칙을 따라야 합니다.
 
-*   **길이**: 1 ~ 64자
-*   **허용 문자**: 영문자(a-z, A-Z), 숫자(0-9), 언더스코어(_)
-*   **시작 문자**: 영문자로 시작해야 함
+*   **테이블 이름**: 콘솔에서 테이블을 만들 때 영어 소문자, 숫자, 언더스코어(_)로 32자 이하로 입력하며, 영문자로 시작해야 합니다. 자세한 내용은 [테이블 에디터](/guide/console-guide/database/table-editor/#테이블-이름)를 참고하세요.
+*   **컬럼 이름**: 영문자(a-z, A-Z), 숫자(0-9), 언더스코어(_)로 64자 이하로 입력하며, 영문자로 시작해야 합니다.
 *   **금지**: 특수문자, 공백, 예약어(SQL 키워드 등) 사용 불가
-*   **대소문자**: 대소문자를 구분하지 않으며, 저장 시 소문자로 변환됩니다.
+*   **대소문자**: 대소문자를 구분합니다. 모델의 테이블 이름과 컬럼 이름은 콘솔에서 만든 이름과 정확히 같아야 합니다. `[Column]`에 이름을 지정하지 않으면 속성 이름을 스네이크 케이스로 바꾼 이름(`LastLogin` → `last_login`)을 사용합니다.
 
 ## 예제 코드
 
@@ -197,10 +201,10 @@ public class UserProfile : BaseModel
 ```
 
 ### 자유 테이블 (FlexibleTable) 예시
-모든 유저가 읽을 수 있지만, 쓰기는 제한된(관리자 전용) 공지사항 테이블입니다.
+모든 유저가 읽을 수 있지만, 클라이언트에서는 쓸 수 없는(관리자 전용) 공지사항 테이블입니다. 쓰기 권한을 비워 두면 콘솔이나 서버 환경에서만 데이터를 쓸 수 있습니다.
 
 ```csharp
-[Table("announcements", TableType.FlexibleTable, ClientAccess = true, ReadPermissions = new[] { TablePermission.OTHERS }, WritePermissions = new[] { TablePermission.OTHERS })]
+[Table("announcements", TableType.FlexibleTable, ClientAccess = true, ReadPermissions = new[] { TablePermission.OTHERS }, WritePermissions = new TablePermission[] { })]
 public class Announcement : BaseModel
 {
     [PrimaryKey(AutoIncrement = true)]

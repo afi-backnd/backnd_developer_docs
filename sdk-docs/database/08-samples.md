@@ -18,9 +18,9 @@ description: "구현 예제"
 [Table("world_boss", TableType.FlexibleTable, ClientAccess = true, ReadPermissions = new[] { TablePermission.OTHERS }, WritePermissions = new[] { TablePermission.OTHERS })]
 public class WorldBoss : BaseModel
 {
-    [PrimaryKey(AutoIncrement = true)]
+    [PrimaryKey]
     [Column(NotNull = true)]
-    public int Id { get; set; }
+    public int Id { get; set; } // 보스 ID (차트의 보스 ID와 같은 값)
 
     [Column(NotNull = true, DefaultValue = "0")]
     public long TotalDamage { get; set; } = 0; // 누적 데미지
@@ -29,9 +29,9 @@ public class WorldBoss : BaseModel
 [Table("boss_raid_record", TableType.UserTable, ClientAccess = true, ReadPermissions = new[] { TablePermission.SELF }, WritePermissions = new[] { TablePermission.SELF })]
 public class RaidRecord : BaseModel
 {
-    [PrimaryKey]
+    [PrimaryKey(AutoIncrement = true)]
     [Column(NotNull = true)]
-    public string InDate { get; set; } // 유저 식별자 (inDate)
+    public long Id { get; set; }
 
     [Column(NotNull = true)]
     public int BossId { get; set; }
@@ -49,6 +49,8 @@ public class RaidRecord : BaseModel
 :::tip 성능 팁
 `Where` 절에서 `BossId`로 조회하는 경우, 해당 컬럼에 인덱스를 설정하면 조회 성능이 향상됩니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
 :::
+
+`boss_raid_record`는 읽기·쓰기 권한이 `SELF`인 유저 테이블이므로, 조회 결과에는 내 기록만 포함되고 새 기록은 내 기록으로 저장됩니다.
 
 ```csharp
 public async Task AttackBoss(int bossId, long damage)
@@ -81,13 +83,14 @@ public async Task AttackBoss(int bossId, long damage)
 
     if (validDamage <= 0) return; // 이미 처치됨
 
-    // 4. 보스 누적 데미지 업데이트
+    // 4. 보스 누적 데미지 업데이트 (반영 후에도 최대 체력을 넘지 않을 때만)
+    long damageLimit = maxHp - validDamage;
     var result = await DBClient.From<WorldBoss>()
-        .Where(b => b.Id == bossId)
+        .Where(b => b.Id == bossId && b.TotalDamage <= damageLimit)
         .Inc(b => b.TotalDamage, validDamage)
         .Update();
 
-    if (result.AffectedRows == 0) return; // 동시성 처리: 이미 처치된 경우
+    if (result.AffectedRows == 0) return; // 동시성 처리: 다른 유저의 공격이 먼저 반영된 경우
 
     // 5. 기여도(데미지) 기록 업데이트
     var myRecord = await DBClient.From<RaidRecord>()
@@ -111,7 +114,7 @@ public async Task AttackBoss(int bossId, long damage)
         myRecord.TotalDamage += validDamage;
         myRecord.LastAttackTime = DateTime.UtcNow;
         await DBClient.From<RaidRecord>()
-            .Where(r => r.InDate == myRecord.InDate)
+            .Where(r => r.Id == myRecord.Id)
             .Update(myRecord);
     }
 }
@@ -121,11 +124,16 @@ public async Task AttackBoss(int bossId, long damage)
 
 유저 간의 경쟁 결과에 따라 점수를 계산하고 갱신하는 시스템입니다.
 이 예제는 **ELO Rating System** 공식을 적용하여, 실력 차이에 따른 공정한 점수 변동을 구현합니다.
+상대 유저의 점수는 읽기만 하고, 각 유저는 자신의 전적만 갱신합니다.
+
+:::warning 결과 검증이 필요한 경쟁 데이터
+쓰기 권한에 `OTHERS`를 주면 모든 게임 클라이언트가 다른 유저의 전적을 수정할 수 있으므로 쓰기 권한은 `SELF`로 둡니다. 다만 `SELF`여도 클라이언트는 자신의 점수를 임의로 바꿀 수 있습니다. 라이브 서비스에서 승패 결과를 신뢰해야 한다면 클라이언트에서 갱신하지 말고, 결과를 검증한 뒤 [뒤끝펑션](/sdk-docs/function/backnd-features/database)에서 양쪽 전적을 함께 갱신하세요.
+:::
 
 ### 데이터 모델
 
 ```csharp
-[Table("battle_record", TableType.UserTable, ClientAccess = true, ReadPermissions = new[] { TablePermission.SELF, TablePermission.OTHERS }, WritePermissions = new[] { TablePermission.SELF, TablePermission.OTHERS })]
+[Table("battle_record", TableType.UserTable, ClientAccess = true, ReadPermissions = new[] { TablePermission.SELF, TablePermission.OTHERS }, WritePermissions = new[] { TablePermission.SELF })]
 public class BattleRecord : BaseModel
 {
     [PrimaryKey]
@@ -178,10 +186,10 @@ public class EloSystem
 
         if (me == null || opponent == null) return;
 
-        // 2. 점수 변동 계산
+        // 2. 점수 변동 계산 (승리하면 양수, 패배하면 음수)
         int scoreChange = CalculateEloChange(me.MMR, opponent.MMR, isWin);
 
-        // 3. 점수 및 전적 반영 (Inc/Dec 사용)
+        // 3. 내 점수 및 전적 반영 (상대 전적은 상대 유저가 자신의 결과로 갱신)
         if (isWin)
         {
             // 승리: 내 MMR 증가 + 승리 횟수 증가
@@ -190,28 +198,14 @@ public class EloSystem
                 .Inc(x => x.MMR, scoreChange)
                 .Inc(x => x.Wins, 1)
                 .Update();
-
-            // 패배: 상대 MMR 감소 + 패배 횟수 증가
-            await DBClient.From<BattleRecord>()
-                .Where(x => x.InDate == opponent.InDate)
-                .Dec(x => x.MMR, scoreChange)
-                .Inc(x => x.Losses, 1)
-                .Update();
         }
         else
         {
-            // 패배: 내 MMR 감소 + 패배 횟수 증가
+            // 패배: 내 MMR 감소 + 패배 횟수 증가 (scoreChange가 음수이므로 Inc로 더함)
             await DBClient.From<BattleRecord>()
                 .Where(x => x.InDate == me.InDate)
-                .Dec(x => x.MMR, scoreChange)
-                .Inc(x => x.Losses, 1)
-                .Update();
-
-            // 승리: 상대 MMR 증가 + 승리 횟수 증가
-            await DBClient.From<BattleRecord>()
-                .Where(x => x.InDate == opponent.InDate)
                 .Inc(x => x.MMR, scoreChange)
-                .Inc(x => x.Wins, 1)
+                .Inc(x => x.Losses, 1)
                 .Update();
         }
     }

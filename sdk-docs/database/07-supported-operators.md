@@ -35,39 +35,49 @@ description: "지원하는 연산자"
 | `<` | 작음 | `Where(x => x.Level < 50)` |
 | `<=` | 작거나 같음 | `Where(x => x.Level <= 100)` |
 
+`bool` 컬럼도 `x.IsActive == true`처럼 `==`나 `!=`로 비교해야 합니다. `x => x.IsActive`, `x => !x.IsActive`처럼 비교 연산자 없이 쓰면 `NotSupportedException`이 발생합니다.
+
 ## 논리 연산자
 
 여러 조건을 조합할 때 사용합니다.
 
 | 연산자 | 설명 | 예시 |
 | :--- | :--- | :--- |
-| `&&` | AND (그리고) | `Where(x => x.Level >= 10 && x.IsActive)` |
+| `&&` | AND (그리고) | `Where(x => x.Level >= 10 && x.IsActive == true)` |
 | `\|\|` | OR (또는) | `Where(x => x.Level >= 10 \|\| x.Experience > 1000)` |
 | `!` | NOT (부정) | `Where(x => !(x.Level == 10))` |
 
 **복합 조건 사용 시 주의사항:**
+
+한 `Where()` 안에는 `&&`로 이은 조건이나 `||`로 이은 조건 중 한 가지만 쓰세요. `&&`와 `||`를 한 `Where()`에 섞으면 괄호와 다른 조건으로 변환될 수 있습니다.
+두 가지를 함께 써야 하면 `Where()`를 나누어 이어 붙입니다. `Where()`를 여러 번 호출하면 각 조건이 AND로 결합됩니다.
+
 ```csharp
-// 괄호로 우선순위 명확히 지정
+// (Level >= 10 OR Experience > 1000) AND IsActive = true
 var users = await DBClient.From<User>()
-    .Where(x => (x.Level >= 10 || x.Experience > 1000) && x.IsActive)
+    .Where(x => x.Level >= 10 || x.Experience > 1000)
+    .Where(x => x.IsActive == true)
     .ToList();
 ```
 
 **NOT 연산자 사용 예시:**
+
+`!`는 비교 조건 하나에만 쓸 수 있습니다. `!(x.Level > 5 && x.Experience > 100)`처럼 여러 조건을 묶은 식을 부정하면 의도와 다른 조건으로 변환되므로, 각 조건을 반대 연산자로 바꿔 쓰세요.
+
 ```csharp
 // !(조건)은 조건의 반대로 변환됩니다
 var users = await DBClient.From<User>()
     .Where(x => !(x.Level == 10))  // x.Level != 10과 동일
     .ToList();
 
-// 복합 조건의 부정
+// 범위 조건의 부정
 var users = await DBClient.From<User>()
     .Where(x => !(x.Level > 5))  // x.Level <= 5로 변환
     .ToList();
 
-// 불리언 필드의 부정
+// 불리언 필드가 false인 경우
 var users = await DBClient.From<User>()
-    .Where(x => !x.IsActive)  // IsActive가 false인 경우
+    .Where(x => x.IsActive == false)
     .ToList();
 ```
 
@@ -128,17 +138,20 @@ var filtered = guildMembers.Where(x => x.Nickname.Contains("드래곤")).ToList(
 ```
 
 **방법 2: 대규모 전체 유저 검색**
+
+검색할 분류를 숫자 코드 컬럼으로 저장하고 그 컬럼에 인덱스를 설정합니다. 인덱스는 숫자 타입 컬럼에만 설정할 수 있으므로, 문자열 컬럼으로 검색하면 테이블 전체를 탐색합니다.
+
 ```csharp
-// 카테고리를 별도 필드로 저장
+// 분류를 숫자 코드 컬럼으로 저장 (NicknameTagId 컬럼에 인덱스 설정)
 public class User : BaseModel
 {
     [Column] public string Nickname { get; set; }        // "드래곤킹"
-    [Column] public string NicknameTag { get; set; }     // "드래곤" (검색용)
+    [Column] public int NicknameTagId { get; set; }      // 1 = "드래곤" (검색용 분류 코드)
 }
 
-// 빠른 정확 검색
+// 인덱스를 사용한 정확 검색
 var users = await DBClient.From<User>()
-    .Where(x => x.NicknameTag == "드래곤")
+    .Where(x => x.NicknameTagId == 1)
     .ToList();
 ```
 :::
@@ -301,13 +314,15 @@ var user = allUsers.FirstOrDefault(x =>
 ### 빠른 조회 vs 느린 조회
 
 **✅ 빠른 조회 (추천)**
+인덱스나 기본 키 컬럼을 조건으로 사용하는 조회입니다.
+
 ```csharp
-// 레벨 50 이상 유저 조회 - 0.02초
+// 레벨 50 이상 유저 조회 (Level 컬럼에 인덱스를 설정한 경우)
 var users = await DBClient.From<User>()
     .Where(x => x.Level >= 50)
     .ToList();
 
-// 특정 길드 조회 - 0.01초
+// 특정 길드 조회 (GuildId 컬럼에 인덱스를 설정한 경우)
 var members = await DBClient.From<User>()
     .Where(x => x.GuildId == 12345)
     .ToList();
@@ -315,36 +330,41 @@ var members = await DBClient.From<User>()
 
 **❌ 느린 조회 (피해야 함)**
 ```csharp
-// 전체 유저 조회 후 필터링 - 5초+
+// 전체 유저 조회 후 필터링
 var allUsers = await DBClient.From<User>().ToList();
 var filtered = allUsers.Where(x => x.Level >= 50).ToList();
 ```
 
-**📊 실제 서비스 상황 예시**
+**조회 방법별 차이**
 
-| 상황 | 나쁜 방법 (전체 조회) | 좋은 방법 (WHERE 사용) |
-|:---|:---:|:---:|
-| 길드원 100명 검색 | 0.5초 | 0.01초 |
-| 친구 1,000명 검색 | 1초 | 0.02초 |
-| 전체 유저 10만명 검색 | 5분+ (서비스 멈춤) | 0.03초 |
-| 랭킹 100만명 정렬 | 10분+ (클라이언트 크래시 위험) | 0.05초 |
+| 조회 방법 | 서버가 읽는 데이터 | 클라이언트로 전송되는 데이터 |
+|:---|:---|:---|
+| 전체 조회 후 클라이언트에서 필터링 | 테이블 전체 | 테이블 전체 |
+| 인덱스가 없는 컬럼으로 `Where` 조회 | 테이블 전체 (풀 스캔) | 조건에 맞는 데이터 |
+| 인덱스나 기본 키 컬럼으로 `Where` 조회 | 조건에 맞는 범위 | 조건에 맞는 데이터 |
+
+서버가 읽은 데이터는 모두 읽기(Read) 사용량으로 집계됩니다. 인덱스가 없는 컬럼으로 거르는 조건은 전송량은 줄여도 테이블 전체를 읽으므로, 자주 조회하는 숫자 타입 컬럼에는 인덱스를 설정하세요.
 
 ### 불필요한 데이터 조회 방지
 
-전체 데이터를 조회한 후 필터링하면 **풀 스캔이 발생**합니다.
+전체 데이터를 조회한 후 필터링하면 **풀 스캔이 발생**하고, 모든 데이터가 클라이언트로 전송됩니다.
 
 ```csharp
 // ❌ 나쁜 예: 풀 스캔 발생 (데이터 10만 건 → 10만 건 모두 전송)
 var allUsers = await DBClient.From<User>().ToList();  // 전체 조회
-var activeUsers = allUsers.Where(x => x.IsActive).ToList();   // 클라이언트 필터링
+var guildMembers = allUsers.Where(x => x.GuildId == myGuildId).ToList();   // 클라이언트 필터링
 ```
 
 ```csharp
-// ✅ 좋은 예: 인덱스 기반 조회 (필요한 데이터만 전송)
-var activeUsers = await DBClient.From<User>()
-    .Where(x => x.IsActive)  // 서버에서 필터링
+// ✅ 좋은 예: 인덱스 기반 조회 (GuildId 컬럼에 인덱스를 설정한 경우, 필요한 데이터만 읽고 전송)
+var guildMembers = await DBClient.From<User>()
+    .Where(x => x.GuildId == myGuildId)  // 서버에서 필터링
     .ToList();
 ```
+
+:::note
+인덱스는 숫자 타입 컬럼에만 설정할 수 있습니다. `bool`, `string` 등 다른 타입 컬럼만으로 거르는 조건은 테이블 전체를 탐색합니다.
+:::
 
 :::danger 🚨 피해야 할 위험한 대용량 조회 코드
 ```csharp
@@ -363,18 +383,19 @@ var allBattles = await DBClient.From<BattleLog>().ToList();
 
 **✅ 올바른 방법:**
 ```csharp
-// 내 정보만 조회
+// 내 정보만 조회 (UserTable)
 var myData = await DBClient.From<User>()
-    .Where(x => x.UserId == myUserId)
+    .OfCurrentUser()
     .FirstOrDefault();
 
 // 필요한 범위만 조회 (상위 100명)
+// 전송량은 100건이지만, 인덱스나 기본 키 조건이 없으면 서버는 테이블 전체를 읽고 정렬합니다.
 var topRankers = await DBClient.From<User>()
     .OrderByDescending(x => x.Score)
     .Take(100)
     .ToList();
 
-// 조건에 맞는 데이터만 조회
+// 조건에 맞는 데이터만 조회 (GuildId 컬럼에 인덱스를 설정한 경우)
 var guildMembers = await DBClient.From<User>()
     .Where(x => x.GuildId == myGuildId)
     .ToList();

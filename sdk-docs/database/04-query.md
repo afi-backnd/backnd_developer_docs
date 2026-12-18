@@ -31,7 +31,7 @@ var user = await DBClient.From<User>()
 
 :::warning 성능 주의
 **인덱스(Index)**나 **기본 키(PrimaryKey)**를 사용하지 않는 조건 검색은 테이블 전체를 탐색하는 **풀 스캔(Full Scan)** 방식으로 처리됩니다.
-데이터가 많아질수록 조회 속도가 느려질 수 있으므로, 빈번하게 조회하는 필드는 인덱스로 설정하거나 기본 키를 활용하는 것이 좋습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
+데이터가 많아질수록 조회 속도가 느려질 수 있으므로, 빈번하게 조회하는 필드는 인덱스로 설정하거나 기본 키를 활용하는 것이 좋습니다. 인덱스는 숫자 타입 컬럼에만 설정할 수 있습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
 :::
 
 ```csharp
@@ -50,16 +50,13 @@ var activeHighLevel = await DBClient.From<User>()
     .Where(x => x.IsActive == true && x.Level > 5)
     .ToList();
 
-// 문자열 포함 검색 (Contains)
-var usersWithPlayer = await DBClient.From<User>()
-    .Where(x => x.Username.Contains("player"))
-    .ToList();
-
 // 날짜 비교
 var recentUsers = await DBClient.From<User>()
     .Where(x => x.CreatedAt > DateTime.UtcNow.AddDays(-1))
     .ToList();
 ```
+
+문자열 부분 검색(`Contains`, `StartsWith`, `EndsWith`)은 지원하지 않습니다. 사용할 수 있는 연산자는 [지원하는 연산자](./07-supported-operators.md)를 참고하세요.
 
 ## 정렬 및 페이징
 
