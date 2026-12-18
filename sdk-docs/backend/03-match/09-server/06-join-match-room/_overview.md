@@ -7,6 +7,6 @@
 
 | 파일 | 설명 |
 |---|---|
-| [01-join-room.md](./01-join-room.md) | 대기방 입장 요청 |
+| [01-join-room.md](./01-join-room.md) | 대기방 입장 방법 |
 | [02-session-list.md](./02-session-list.md) | OnMatchMakingRoomUserList |
 | [03-join-room-event.md](./03-join-room-event.md) | OnMatchMakingRoomJoin |

@@ -1,6 +1,8 @@
 ---
-sidebar_label: "시작하기"
+sidebar_label: "[Deprecated] 시작하기"
 description: "시작하기"
+draft: true
+unlisted: true
 ---
 
 # 시작하기

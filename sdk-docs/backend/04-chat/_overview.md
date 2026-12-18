@@ -26,7 +26,7 @@
 
 | 디렉터리 | 설명 |
 |---|---|
-| [08-channel-general/](./08-channel-general/) | 일반 채널 접속 |
-| [09-channel-guild/](./09-channel-guild/) | 길드 채널 |
-| [13-block-user/](./13-block-user/) | 유저 차단 |
-| [15-filter-bad-words/](./15-filter-bad-words/) | 비속어 필터링 |
+| [08-channel-general/](./08-channel-general/) | [Deprecated] 일반 채널 접속 |
+| [09-channel-guild/](./09-channel-guild/) | [Deprecated] 길드 채널 |
+| [13-block-user/](./13-block-user/) | [Deprecated] 유저 차단 |
+| [15-filter-bad-words/](./15-filter-bad-words/) | [Deprecated] 비속어 필터링 |

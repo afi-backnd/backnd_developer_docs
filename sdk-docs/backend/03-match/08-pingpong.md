@@ -9,24 +9,32 @@ public int **Poll**();
 
 ## 설명
 
-클라이언트의 메시지를 서버로 송신하고, 수신한 데이터를 이벤트 형태로 호출시킵니다.  
+보낼 메시지를 서버로 전송하고, 서버에서 받은 메시지로 이벤트 핸들러를 호출합니다.  
+한 번 호출하면 매칭 서버와 인게임 서버의 메시지를 함께 처리합니다.  
 
-- 서버에서 송신한 데이터는 SDK에서 재가공 후 이벤트를 발생시킵니다.  
-- 항상 메시지를 송수신하기 위해 **Poll 함수는 주기적으로 호출**되어야 합니다.  
-
-> 유니티 객체의 Update 함수에서 Poll을 호출하기
-> 코루틴을 생성하고 해당 코루틴 내에서 Poll을 주기적으로 호출하기
-> 별도의 스레드를 생성하고, 해당 스레드 내에서 Poll을 주기적으로 호출하기
+- 메시지를 주고받으려면 **Poll 함수를 주기적으로 호출**해야 합니다. Poll이 호출되지 않으면 메시지가 서버로 전송되지 않고 이벤트 핸들러도 호출되지 않습니다.  
+- 이벤트 핸들러는 Poll을 호출한 스레드에서 실행됩니다. MonoBehaviour의 `Update`에서 Poll을 호출하면 이벤트 핸들러 안에서 Unity API를 사용할 수 있습니다.  
+- 이벤트 핸들러는 한 번에 한 스레드에서만 실행됩니다. 다른 스레드가 이벤트를 처리하는 중에 호출한 Poll과 이벤트 핸들러 안에서 다시 호출한 Poll은 이벤트를 처리하지 않습니다.  
+- 서버와의 연결을 확인하는 핑도 Poll에서 전송합니다. 앱이 백그라운드로 전환되는 등의 이유로 Poll 호출이 오래 멈추면 인게임 서버와의 연결이 끊어질 수 있습니다. 끊어진 연결의 재접속은 [재접속](/sdk-docs/backend/match/ingame-server/reconnect-game-server/architecture) 문서를 참고해 주세요.  
 
 ## Example
 
-```js
-Backend.Match.Poll();
+```csharp
+using BackEnd;
+using UnityEngine;
+
+public class MatchPoller : MonoBehaviour
+{
+    void Update()
+    {
+        Backend.Match.Poll();
+    }
+}
 ```
 
 ## Return Value
 
-- 처리된 이벤트 개수
+- 이번 호출에서 처리한 이벤트 수
 
 ---
 
@@ -42,12 +50,18 @@ public ExceptionEventHandler **OnException**;
 
 ## 설명
 
-이벤트를 수신 및 처리하면서 예외가 발생하는 경우, 개발자가 작성한 이벤트 핸들러 내에서 예외가 발생하는 경우 호출되는 이벤트 핸들러입니다.  
+Poll 함수로 이벤트를 처리하는 중에 발생한 예외를 전달하는 이벤트 핸들러입니다.  
+
+- 개발자가 작성한 이벤트 핸들러 안에서 발생한 예외와 SDK가 서버와 메시지를 주고받는 중에 발생한 예외가 전달됩니다.  
+- OnException을 등록하지 않으면 이벤트 핸들러 안에서 발생한 예외가 로그에 출력되지 않습니다. OnException을 등록해 예외를 기록해 주세요.  
+- OnException 핸들러 안에서 다시 예외가 발생하면 그 예외는 Poll을 호출한 코드로 전달됩니다.  
+- `SendDataToInGameRoom`처럼 함수를 호출할 때 바로 발생하는 예외(잘못된 인자, 송신 제한 초과, 서버에 연결되어 있지 않음 등)는 OnException으로 전달되지 않고 함수를 호출한 코드에서 발생합니다.  
 
 ## Example
 
-```js
-Backend.Match.OnException(e) += {
-    // TODO
+```csharp
+Backend.Match.OnException += (e) =>
+{
+    Debug.LogException(e);
 };
 ```

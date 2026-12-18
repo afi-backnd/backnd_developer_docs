@@ -1,7 +1,7 @@
 ---
-sidebar_label: "유저 목록 이벤트"
-draft: "true"
-unlisted: "true"
+sidebar_label: "[Deprecated] 유저 목록 이벤트"
+draft: true
+unlisted: true
 description: "OnSessionListInGuildChannel"
 ---
 

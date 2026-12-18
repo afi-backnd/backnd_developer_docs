@@ -8,7 +8,7 @@
 | 파일 | 설명 |
 |---|---|
 | [01-welcome.md](./01-welcome.md) | Welcome |
-| [03-example-game.md](./03-example-game.md) | 03-example-game |
+| [03-example-game.md](./03-example-game.md) | 월드 예제 게임 |
 | [07-remote-config.md](./07-remote-config.md) | 리모트 컨피그 |
 | [08-data-table.md](./08-data-table.md) | 데이터 테이블 |
 | [09-build-deploy.md](./09-build-deploy.md) | 빌드 & 배포 |

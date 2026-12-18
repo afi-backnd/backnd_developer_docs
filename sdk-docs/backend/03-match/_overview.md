@@ -8,7 +8,7 @@
 | 파일 | 설명 |
 |---|---|
 | [01-start-up.md](./01-start-up.md) | 시작하기 |
-| [02-example-game.md](./02-example-game.md) | TheBackendMatch |
+| [02-example-game.md](./02-example-game.md) | 뒤끝매치 예제 게임 |
 | [04-architecture.md](./04-architecture.md) | 뒤끝매치 구조 |
 | [05-argument.md](./05-argument.md) | 인자/리턴 클래스 정보 |
 | [06-supervisor-and-superuser.md](./06-supervisor-and-superuser.md) | 방장 |

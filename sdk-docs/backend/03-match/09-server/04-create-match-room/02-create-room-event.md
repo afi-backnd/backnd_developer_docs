@@ -11,7 +11,7 @@ public MatchMakingCreateRoomEventHandler **OnMatchMakingRoomCreate**;
 
 | Value | Type                            | Description            |
 | :---- | :------------------------------ | :--------------------- |
-| args  | MatchMakingInteractionEventArgs | 방 생성/성공 실패 정보 |
+| args  | MatchMakingInteractionEventArgs | 대기방 생성 성공/실패 정보 |
 
 ## MatchMakingInteractionEventArgs
 
@@ -22,20 +22,31 @@ public MatchMakingCreateRoomEventHandler **OnMatchMakingRoomCreate**;
 
 ## 설명
 
-대기방을 생성하였을 때 호출되는 이벤트 핸들러입니다.  
+대기방 생성을 요청한 유저에게 호출되는 이벤트입니다.  
+대기방을 생성했을 때는 [OnMatchMakingRoomJoin](/sdk-docs/backend/match/server/join-match-room/join-room-event) 이벤트가 호출되지 않습니다.  
 
-> 이벤트가 호출되기 위해서는 반드시 [메시지 송수신 함수](/sdk-docs/backend/match/pingpong)가 호출되어야 합니다.  
+> 이벤트를 받으려면 [메시지 송수신 함수](/sdk-docs/backend/match/pingpong)를 주기적으로 호출해야 합니다.  
 
 ## Example
 
-```js
+```csharp
 Backend.Match.OnMatchMakingRoomCreate = (MatchMakingInteractionEventArgs args) =>
 {
-    // TODO
+    if (args.ErrInfo != ErrorCode.Success)
+    {
+        Debug.Log("대기방 생성 실패 : " + args.Reason);
+        return;
+    }
+
+    Debug.Log("대기방을 생성했습니다.");
 };
 ```
 
 ## ArgumentCase
 
-** 대기방 생성에 성공한 경우 **  
-ErrInfo : ErrorInfo.Success
+**대기방 생성에 성공한 경우**  
+ErrInfo : ErrorCode.Success
+
+**이미 대기방에 들어가 있는 경우**  
+ErrInfo : ErrorCode.InvalidOperation  
+Reason : You have already joined the room.

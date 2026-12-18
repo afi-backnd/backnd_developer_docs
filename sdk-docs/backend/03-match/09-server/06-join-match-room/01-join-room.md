@@ -1,11 +1,11 @@
 ---
-sidebar_label: "대기방 입장 요청"
-description: "대기방 입장 요청"
+sidebar_label: "대기방 입장 방법"
+description: "대기방 입장 방법"
 ---
 
-# 대기방 입장 요청
+# 대기방 입장 방법
 
-별도의 함수를 호출할 필요 없이 아래 상황에서 자동으로 대기방에 입장하게 됩니다.  
+대기방에 입장하는 함수는 따로 없습니다. 아래의 경우 자동으로 대기방에 입장합니다.  
 
-- 대기방을 생성
-- 다른 유저가 보낸 초대 메시지를 수락하는 경우
+- [CreateMatchRoom](/sdk-docs/backend/match/server/create-match-room/create-room)으로 대기방을 생성한 경우
+- [AcceptInvitation](/sdk-docs/backend/match/server/invite-user-match-room/accept-invitation)으로 다른 유저의 초대를 수락한 경우

@@ -21,6 +21,6 @@
 | [02-join-game-server/](./02-join-game-server/) | 인게임 서버 접속 |
 | [03-leave-game-server/](./03-leave-game-server/) | 인게임 서버 접속 종료 |
 | [04-join-session/](./04-join-session/) | 게임방 접속 |
-| [06-send-data/](./06-send-data/) | 데이터 송신 |
+| [06-send-data/](./06-send-data/) | 데이터 송수신 |
 | [07-result/](./07-result/) | 게임 결과 처리 |
 | [09-reconnect-game-server/](./09-reconnect-game-server/) | 인게임 서버 및 게임방 재접속 |

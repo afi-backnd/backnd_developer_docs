@@ -2,7 +2,7 @@
 
 > AI agent와 LLM이 TheBackend 문서를 단일 컨텍스트로 소비할 수 있도록 핵심 내용을 모은 파일입니다.
 > 전체 원본: https://github.com/afi-backnd/backnd_developer_docs
-> 생성일: 2026-12-16
+> 생성일: 2026-12-18
 
 ---
 
@@ -17,7 +17,7 @@
 |---|---|
 | [02-base/](./02-base/) | 뒤끝베이스 |
 | [03-match/](./03-match/) | 뒤끝매치 |
-| [04-chat/](./04-chat/) | [지원 종료] 뒤끝챗 |
+| [04-chat/](./04-chat/) | [Deprecated] 뒤끝챗 |
 | [05-toolkit/](./05-toolkit/) | Toolkit |
 
 # 시작하기
@@ -41,7 +41,7 @@
 ## Step1. 최신 뒤끝 SDK 다운로드
 
 아래 뒤끝 SDK를 다운로드합니다. 뒤끝 베이스 SDK는 베이스 기능 외, 뒤끝매치 기능도 포함하고 있습니다.
-- <a href="https://developer.thebackend.io/sdk/unityPackage/5.18.17/Backend-5.18.17.unitypackage" id="download-sdk">Backend-5.18.17.unitypackage</a>&nbsp;[2026-09-10]
+- <a href="https://developer.thebackend.io/sdk/unityPackage/5.18.18/Backend-5.18.18.unitypackage" id="download-sdk">Backend-5.18.18.unitypackage</a>&nbsp;[2026-12-18]
 
 **최초 설치인 경우**
 - Step2.로 이동합니다.
@@ -392,7 +392,7 @@ backend --version
 | 파일 | 설명 |
 |---|---|
 | [01-welcome.md](./01-welcome.md) | Welcome |
-| [03-example-game.md](./03-example-game.md) | 03-example-game |
+| [03-example-game.md](./03-example-game.md) | 월드 예제 게임 |
 | [07-remote-config.md](./07-remote-config.md) | 리모트 컨피그 |
 | [08-data-table.md](./08-data-table.md) | 데이터 테이블 |
 | [09-build-deploy.md](./09-build-deploy.md) | 빌드 & 배포 |

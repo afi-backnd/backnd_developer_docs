@@ -21,3 +21,4 @@
 | [07-leave-match-room/](./07-leave-match-room/) | 대기방 퇴장 |
 | [08-kick-match-room/](./08-kick-match-room/) | 대기방 강퇴 |
 | [09-request-match/](./09-request-match/) | 매칭 신청 |
+| [10-chat-match-room/](./10-chat-match-room/) | 대기방 채팅 |

@@ -1,7 +1,7 @@
 ---
-sidebar_label: "차단 목록에서 유저 조회"
-draft: "true"
-unlisted: "true"
+sidebar_label: "[Deprecated] 차단 목록에서 유저 조회"
+draft: true
+unlisted: true
 description: "IsUserBlocked"
 ---
 

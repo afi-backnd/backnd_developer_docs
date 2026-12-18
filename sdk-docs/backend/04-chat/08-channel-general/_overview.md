@@ -13,9 +13,9 @@
 
 | 디렉터리 | 설명 |
 |---|---|
-| [02-connect/](./02-connect/) | 일반 채널 접속 |
-| [03-deconnect/](./03-deconnect/) | 일반 채널 접속 종료 |
-| [04-reconnect/](./04-reconnect/) | 일반 채널 재접속 |
-| [05-pingpong/](./05-pingpong/) | 채팅메시지 송수신 |
-| [06-whisper/](./06-whisper/) | 귓속말 메시지 송수신 |
-| [07-operator-notice/](./07-operator-notice/) | 운영자 공지 메시지 송수신 |
+| [02-connect/](./02-connect/) | [Deprecated] 일반 채널 접속 |
+| [03-deconnect/](./03-deconnect/) | [Deprecated] 일반 채널 접속 종료 |
+| [04-reconnect/](./04-reconnect/) | [Deprecated] 일반 채널 재접속 |
+| [05-pingpong/](./05-pingpong/) | [Deprecated] 채팅메시지 송수신 |
+| [06-whisper/](./06-whisper/) | [Deprecated] 귓속말 메시지 송수신 |
+| [07-operator-notice/](./07-operator-notice/) | [Deprecated] 운영자 공지 메시지 송수신 |

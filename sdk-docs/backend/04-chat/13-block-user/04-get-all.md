@@ -1,7 +1,7 @@
 ---
-sidebar_label: "차단 목록 모두 불러오기"
-draft: "true"
-unlisted: "true"
+sidebar_label: "[Deprecated] 차단 목록 모두 불러오기"
+draft: true
+unlisted: true
 description: "GetBlockUserList"
 ---
 

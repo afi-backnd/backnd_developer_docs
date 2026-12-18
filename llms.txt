@@ -12,12 +12,12 @@
 ## SDK 모듈
 
 ### 베이스 SDK (sdk-docs/backend/)
-엔진: Unity | 문서 563개
+엔진: Unity | 문서 568개
 플레이어 인증, 데이터, 랭킹, 길드, 쿠폰, 푸시, 로그, 확률, 결제 등 게임 서버 핵심 기능 전반
 
 - [02-base/](./sdk-docs/backend/02-base/): 뒤끝베이스
 - [03-match/](./sdk-docs/backend/03-match/): 뒤끝매치
-- [04-chat/](./sdk-docs/backend/04-chat/): [지원 종료] 뒤끝챗
+- [04-chat/](./sdk-docs/backend/04-chat/): [Deprecated] 뒤끝챗
 - [05-toolkit/](./sdk-docs/backend/05-toolkit/): Toolkit
 
 ### 채팅 SDK (sdk-docs/chat/)
@@ -58,7 +58,7 @@
 지속형 멀티플레이어 서버, 자동 스케일링
 
 - [01-welcome.md](./sdk-docs/world/01-welcome.md): Welcome
-- [03-example-game.md](./sdk-docs/world/03-example-game.md): 03-example-game
+- [03-example-game.md](./sdk-docs/world/03-example-game.md): 월드 예제 게임
 - [07-remote-config.md](./sdk-docs/world/07-remote-config.md): 리모트 컨피그
 - [08-data-table.md](./sdk-docs/world/08-data-table.md): 데이터 테이블
 - [09-build-deploy.md](./sdk-docs/world/09-build-deploy.md): 빌드 & 배포
@@ -129,7 +129,7 @@ Unreal Engine 전용 실시간 채팅
 
 ## 릴리즈 노트 (update-note/)
 
-- Backend: 최신 Backend-5.18.17 (44개 버전) → [update-note/Backend/](./update-note/Backend/)
+- Backend: 최신 Backend-5.18.18 (45개 버전) → [update-note/Backend/](./update-note/Backend/)
 - Chat: 최신 Chat-1.4.4 (13개 버전) → [update-note/Chat/](./update-note/Chat/)
 - Function: 최신 Function-1.2.2 (11개 버전) → [update-note/Function/](./update-note/Function/)
 - World: 최신 World-0.2.7 (3개 버전) → [update-note/World/](./update-note/World/)

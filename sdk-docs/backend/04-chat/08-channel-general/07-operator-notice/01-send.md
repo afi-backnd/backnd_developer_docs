@@ -1,7 +1,7 @@
 ---
-sidebar_label: "공지 메시지 송신"
-draft: "true"
-unlisted: "true"
+sidebar_label: "[Deprecated] 공지 메시지 송신"
+draft: true
+unlisted: true
 description: "ChatToGlobal"
 ---
 
