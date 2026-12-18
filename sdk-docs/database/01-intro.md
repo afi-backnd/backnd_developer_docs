@@ -14,7 +14,7 @@ description: "시작하기"
 *   **Type-Safe**: 컴파일 시점에 타입 체크를 수행하여 런타임 오류를 방지합니다.
 *   **강력한 보안**: 테이블별 권한 설정(`ClientAccess`, `Read`, `Write`)을 통해 클라이언트 주도 개발의 보안 취약점을 해결했습니다.
 *   **목적별 테이블 지원**: 유저 데이터를 위한 `UserTable`과 공용 데이터를 위한 `FlexibleTable`을 제공합니다.
-*   **인덱스 지원**: 자주 조회되는 숫자 타입 컬럼에 인덱스를 설정하여 쿼리 성능을 최적화할 수 있습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)를 참고하세요.
+*   **인덱스 지원**: 자주 조회되는 컬럼에 인덱스를 설정하여 쿼리 성능을 최적화할 수 있습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)를 참고하세요.
 *   **운영 관리 콘솔**: [뒤끝 콘솔 데이터 에디터](/guide/console-guide/database/table-editor/)를 통해 데이터베이스 스키마와 데이터를 시각적으로 관리하고, [Query Editor](/guide/console-guide/database/query-editor/)로 **SQL**을 직접 작성하여 서비스 운영을 효율적으로 수행할 수 있습니다.
 
 ## SDK 설치
@@ -173,7 +173,7 @@ var users = await DBClient.From<User>()
 | JSON/string 컬럼    | 테이블당 최대 20개                                            |
 | 인덱스 개수         | 데이터베이스당 최대 5개(FREE), 10개(PRO, SCALE)                 |
 | 인덱스 컬럼         | 인덱스 1개당 최대 4개 컬럼까지 묶어서 생성 가능                |
-| 인덱스 컬럼 타입    | 숫자 타입(`int32`, `uint32`, `int64`, `uint64`, `float`) 컬럼만 가능 |
+| 인덱스 컬럼 타입    | 숫자(`int32`, `uint32`, `int64`, `uint64`, `float`), `string`, `datetime`, `uuid` 컬럼만 가능 (`bool`, `json` 불가) |
 | 테이블 생성         | 1개 이상의 컬럼과 primary 필수                                 |
 
 ※ 자세한 제약 및 예외 사항은 콘솔 가이드의 [테이블 에디터], [데이터베이스 설정] 문서를 참고하세요.

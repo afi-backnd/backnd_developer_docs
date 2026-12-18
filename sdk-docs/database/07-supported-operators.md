@@ -139,19 +139,19 @@ var filtered = guildMembers.Where(x => x.Nickname.Contains("드래곤")).ToList(
 
 **방법 2: 대규모 전체 유저 검색**
 
-검색할 분류를 숫자 코드 컬럼으로 저장하고 그 컬럼에 인덱스를 설정합니다. 인덱스는 숫자 타입 컬럼에만 설정할 수 있으므로, 문자열 컬럼으로 검색하면 테이블 전체를 탐색합니다.
+검색할 분류를 별도 컬럼으로 저장하고 그 컬럼에 인덱스를 설정합니다. 인덱스가 없는 컬럼으로 검색하면 테이블 전체를 탐색합니다.
 
 ```csharp
-// 분류를 숫자 코드 컬럼으로 저장 (NicknameTagId 컬럼에 인덱스 설정)
+// 분류를 별도 컬럼으로 저장 (NicknameTag 컬럼에 인덱스 설정)
 public class User : BaseModel
 {
     [Column] public string Nickname { get; set; }        // "드래곤킹"
-    [Column] public int NicknameTagId { get; set; }      // 1 = "드래곤" (검색용 분류 코드)
+    [Column] public string NicknameTag { get; set; }     // "드래곤" (검색용)
 }
 
 // 인덱스를 사용한 정확 검색
 var users = await DBClient.From<User>()
-    .Where(x => x.NicknameTagId == 1)
+    .Where(x => x.NicknameTag == "드래곤")
     .ToList();
 ```
 :::
@@ -343,7 +343,7 @@ var filtered = allUsers.Where(x => x.Level >= 50).ToList();
 | 인덱스가 없는 컬럼으로 `Where` 조회 | 테이블 전체 (풀 스캔) | 조건에 맞는 데이터 |
 | 인덱스나 기본 키 컬럼으로 `Where` 조회 | 조건에 맞는 범위 | 조건에 맞는 데이터 |
 
-서버가 읽은 데이터는 모두 읽기(Read) 사용량으로 집계됩니다. 인덱스가 없는 컬럼으로 거르는 조건은 전송량은 줄여도 테이블 전체를 읽으므로, 자주 조회하는 숫자 타입 컬럼에는 인덱스를 설정하세요.
+서버가 읽은 데이터는 모두 읽기(Read) 사용량으로 집계됩니다. 인덱스가 없는 컬럼으로 거르는 조건은 전송량은 줄여도 테이블 전체를 읽으므로, 자주 조회하는 컬럼에는 인덱스를 설정하세요.
 
 ### 불필요한 데이터 조회 방지
 
@@ -363,7 +363,7 @@ var guildMembers = await DBClient.From<User>()
 ```
 
 :::note
-인덱스는 숫자 타입 컬럼에만 설정할 수 있습니다. `bool`, `string` 등 다른 타입 컬럼만으로 거르는 조건은 테이블 전체를 탐색합니다.
+`bool`, `json` 타입 컬럼에는 인덱스를 설정할 수 없습니다. `x.IsActive == true`처럼 이런 컬럼만으로 거르는 조건은 테이블 전체를 탐색합니다.
 :::
 
 :::danger 🚨 피해야 할 위험한 대용량 조회 코드

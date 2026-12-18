@@ -9,7 +9,7 @@ description: "데이터 수정 및 삭제"
 
 :::warning 성능 주의
 `Where` 절을 사용하여 대상을 특정할 때, **인덱스(Index)**나 **기본 키(PrimaryKey)**를 사용하지 않으면 테이블 전체를 탐색하는 **풀 스캔(Full Scan)** 방식으로 처리됩니다.
-데이터가 많아질수록 작업 속도가 느려질 수 있으므로 주의가 필요합니다. 인덱스는 숫자 타입 컬럼에만 설정할 수 있습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
+데이터가 많아질수록 작업 속도가 느려질 수 있으므로 주의가 필요합니다. `bool`, `json` 타입 컬럼에는 인덱스를 설정할 수 없습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
 :::
 
 ## 데이터 수정 (Update)

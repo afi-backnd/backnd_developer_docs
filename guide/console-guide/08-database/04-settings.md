@@ -35,7 +35,7 @@ import ConsoleLinkButton from '@site/src/components/ConsoleLinkButton';
 - 데이터 조회 성능 향상을 위해 컬럼 기반 인덱스를 설정할 수 있습니다.
 - 데이터베이스 기준 요금제에 따라 **최대 5개(FREE)** 또는 **최대 10개(PRO, SCALE)**까지 생성할 수 있습니다. (모든 유저 테이블의 `user_uuid` 기본 인덱스는 제외)
 - 한 인덱스는 **최대 4개 컬럼**을 묶어서 생성할 수 있습니다.
-- 숫자 타입(int32, uint32, int64, uint64, float) 컬럼에만 인덱스를 생성할 수 있습니다. string, datetime, uuid, bool, JSON 타입 컬럼은 인덱스를 생성할 수 없습니다.
+- JSON, bool 타입 컬럼에는 인덱스를 생성할 수 없습니다.
 - 인덱스는 각 테이블의 수정 페이지에서도 설정할 수 있습니다.
 
 ## 백업

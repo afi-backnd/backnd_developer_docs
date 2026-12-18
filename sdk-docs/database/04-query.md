@@ -31,7 +31,7 @@ var user = await DBClient.From<User>()
 
 :::warning 성능 주의
 **인덱스(Index)**나 **기본 키(PrimaryKey)**를 사용하지 않는 조건 검색은 테이블 전체를 탐색하는 **풀 스캔(Full Scan)** 방식으로 처리됩니다.
-데이터가 많아질수록 조회 속도가 느려질 수 있으므로, 빈번하게 조회하는 필드는 인덱스로 설정하거나 기본 키를 활용하는 것이 좋습니다. 인덱스는 숫자 타입 컬럼에만 설정할 수 있습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
+데이터가 많아질수록 조회 속도가 느려질 수 있으므로, 빈번하게 조회하는 필드는 인덱스로 설정하거나 기본 키를 활용하는 것이 좋습니다. `bool`, `json` 타입 컬럼에는 인덱스를 설정할 수 없습니다. [인덱스 생성 가이드](/guide/console-guide/database/table-editor/#테이블-수정)
 :::
 
 ```csharp
